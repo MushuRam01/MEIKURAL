@@ -1,0 +1,14 @@
+{
+  "dataset_root": "data/raw/saraga_hindustani/saraga1.5_hindustani",
+  "output_dir": "AI_system/artifacts/audit/saraga_v1",
+  "audio_extensions": [".mp3", ".wav", ".flac", ".m4a", ".ogg", ".opus", ".mp4"],
+  "workers": 4,
+  "decode_timeout_seconds": 600,
+  "fingerprint_sample_rate": 11025,
+  "near_duplicate_duration_ratio": 0.90,
+  "near_duplicate_max_bit_error": 0.12,
+  "near_duplicate_max_offset_frames": 80,
+  "minimum_fingerprint_frames": 100,
+  "short_recording_seconds": 30,
+  "metadata_duration_tolerance_seconds": 3
+}

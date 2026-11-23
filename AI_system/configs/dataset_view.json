@@ -1,0 +1,10 @@
+{
+  "registry": "AI_system/artifacts/registry/merged_v1/assets.jsonl",
+  "destination": "data/AI_sys",
+  "storage": "relative_symlinks",
+  "unlabelled_folder": "_unlabelled",
+  "source_roots": [
+    "data/raw/saraga_hindustani/saraga1.5_hindustani",
+    "data/raw/hindustani_raag_small/8011b282187167c37c17ea548280e39518674103"
+  ]
+}

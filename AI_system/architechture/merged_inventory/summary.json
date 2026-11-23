@@ -1,0 +1,79 @@
+{
+  "schema_version": "merged-inventory-1.0",
+  "revision": "8011b282187167c37c17ea548280e39518674103",
+  "config_sha256": "b7f31296b2ab8c5fec030088e3d6f71a7a3d495e821748bfbf4b07ecbec4f503",
+  "saraga_manifest_sha256": "8ce28f4df03b94f1dbafba978e5bc00c3f1f299d08a51667bf63473896613c50",
+  "merge_script_sha256": "4c3b3840e268e5016d4dd60d8cc3166d1fc0c58a1aedc7e56769ee2cae69be64",
+  "media_audit_code_sha256": "a75686b65e074fbffbb6395421a04d11031fe56f9a707f320bc3c3f06351db59",
+  "assets": 2068,
+  "saraga_recordings": 108,
+  "hf_clips": 1960,
+  "hf_source_videos": 412,
+  "hf_original_splits": {
+    "test": 150,
+    "train": 1810
+  },
+  "source_video_split_overlap": [],
+  "hf_duration_hours": 11.685465259444443,
+  "hf_decoded_ok": 1960,
+  "hf_audio_bytes": 644951262,
+  "hf_sample_rates": {
+    "48000": 1947,
+    "44100": 13
+  },
+  "hf_channels": {
+    "2": 1960
+  },
+  "hf_decoder_warning_clips": 0,
+  "supplied_hf_labels": 50,
+  "label_mapping_status": {
+    "source_specific_unmapped": 31,
+    "exact_normalized_name": 19
+  },
+  "registered_concept_ids": 92,
+  "fingerprint_candidate_pairs": 58,
+  "cross_source_candidates": 0,
+  "role_counts": {
+    "learning_pool": 1918,
+    "evaluation_only": 150
+  },
+  "protected_original_non_test_assets": 0,
+  "failed_assets": [],
+  "sha256": "4f9d19987c082ff4a58d61852dd9677e5d80cb42d8227ed52875f201f7b01935",
+  "config": {
+    "dataset_id": "neerajaabhyankar/hindustani-raag-small",
+    "revision": "8011b282187167c37c17ea548280e39518674103",
+    "download_root": "data/raw/hindustani_raag_small/8011b282187167c37c17ea548280e39518674103",
+    "saraga_inventory": "AI_system/artifacts/audit/saraga_v1/recordings.jsonl",
+    "output_dir": "AI_system/artifacts/registry/merged_v1",
+    "download_workers": 8,
+    "audit_workers": 4,
+    "fingerprint_minimum_frames": 100,
+    "fingerprint_anchors": 32,
+    "fingerprint_offset_bucket": 4,
+    "fingerprint_minimum_votes": 6,
+    "fingerprint_max_anchor_occurrences": 5000,
+    "fingerprint_max_candidates": 20,
+    "fingerprint_max_bit_error": 0.15,
+    "fingerprint_minimum_query_coverage": 0.8,
+    "proposed_aliases": {
+      "AheerBhairav": "Ahir bhairav",
+      "Bhairavi": "Bhairabi",
+      "Bheempalasi": "Bhimpalas",
+      "Bhoopali": "Bhoop",
+      "Kalawati": "Kalavati",
+      "Keerwani": "Kirwani",
+      "Lalit": "Lalat",
+      "PuriyaDhanashri": "Puriya dhanashree",
+      "Sohani": "Sohini",
+      "Vibhas": "Bibhas"
+    },
+    "approved_aliases": {}
+  },
+  "limitations": [
+    "No artist-disjoint split certification",
+    "Subclip search is heuristic, not exhaustive",
+    "Labels are source annotations, not independently verified",
+    "No training or reference-index eligibility granted"
+  ]
+}

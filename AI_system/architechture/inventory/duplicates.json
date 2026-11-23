@@ -1,0 +1,5 @@
+{
+  "exact_groups": [],
+  "near_duplicate_candidates": [],
+  "limitation": "Heuristic similar-duration, limited-offset Chromaprint screen; does not rule out excerpts, large offsets, time stretch, or missed duplicates."
+}

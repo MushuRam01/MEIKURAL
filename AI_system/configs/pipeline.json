@@ -1,0 +1,39 @@
+{
+  "version": "stage1_v1",
+  "dataset_root": "data/AI_sys",
+  "output_root": "AI_system/artifacts/pipeline/stage1_v1",
+  "encoder_config": "AI_system/configs/encoder.json",
+  "seed": 2026,
+  "approved_spelling_aliases": {
+    "AheerBhairav": "Ahir bhairav",
+    "Bhairavi": "Bhairabi",
+    "Bheempalasi": "Bhimpalas",
+    "Bhoopali": "Bhoop",
+    "Kalawati": "Kalavati",
+    "Keerwani": "Kirwani",
+    "Lalit": "Lalat",
+    "PuriyaDhanashri": "Puriya dhanashree",
+    "Sohani": "Sohini",
+    "Vibhas": "Bibhas"
+  },
+  "ood_validation_labels": [
+    "Durga",
+    "Deshkar"
+  ],
+  "ood_test_labels": [
+    "Charukeshi",
+    "DarbariKanada"
+  ],
+  "validation_duration_fraction": 0.15,
+  "saraga_split_fractions": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "sample_rate": 24000,
+  "window_seconds": 30,
+  "stride_seconds": 15,
+  "decode_workers": 4,
+  "cache_min_free_gib": 10,
+  "cache_max_gib": 50
+}

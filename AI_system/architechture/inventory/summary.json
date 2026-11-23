@@ -1,0 +1,725 @@
+{
+  "schema_version": "inventory-1.0",
+  "source": "/home/mushu-cislab/GitHub/MEIKURAL/data/raw/saraga_hindustani/saraga1.5_hindustani",
+  "recordings": 108,
+  "source_files": 789,
+  "extensions": {
+    "<none>": 11,
+    ".txt": 561,
+    ".json": 108,
+    ".mp3": 108,
+    ".csv": 1
+  },
+  "audio_bytes": 3956076186,
+  "duration_hours": 43.55696605194444,
+  "decoded_ok": 108,
+  "labelled": 93,
+  "unlabelled": 15,
+  "multilabel": 0,
+  "sample_rates": {
+    "44100": 101,
+    "48000": 7
+  },
+  "channels": {
+    "2": 108
+  },
+  "notes": {
+    "missing_raag_label": 15,
+    "missing_lead_artist": 46,
+    "metadata_duration_disagreement": 12
+  },
+  "raags": {
+    "Abhogi": {
+      "recordings": 2,
+      "duration_seconds": 4451.813878,
+      "artists": [
+        "Ajoy Chakrabarty"
+      ],
+      "uuids": [
+        "d9c603fa-875f-4b84-b851-c6a345427898"
+      ]
+    },
+    "Ahir bhairav": {
+      "recordings": 2,
+      "duration_seconds": 2954.057143,
+      "artists": [
+        "Ajoy Chakrabarty"
+      ],
+      "uuids": [
+        "f6432fec-e9c2-4b09-9e73-c46086cbd8ea"
+      ]
+    },
+    "Bageshree": {
+      "recordings": 1,
+      "duration_seconds": 2468.078577,
+      "artists": [],
+      "uuids": [
+        "7591faad-e68a-4550-b675-8082842c6056"
+      ]
+    },
+    "Bahar": {
+      "recordings": 1,
+      "duration_seconds": 1670.19102,
+      "artists": [],
+      "uuids": [
+        "5688eac9-1196-4baf-ba57-c96bab414022"
+      ]
+    },
+    "Bairagi": {
+      "recordings": 2,
+      "duration_seconds": 3412.035919,
+      "artists": [
+        "Ajoy Chakrabarty",
+        "Brajeshwar Mukherjee"
+      ],
+      "uuids": [
+        "b143adaa-f1a6-4de4-8985-a5bd35e96279"
+      ]
+    },
+    "Basanti kedar": {
+      "recordings": 1,
+      "duration_seconds": 1001.351837,
+      "artists": [
+        "Milind Malshe"
+      ],
+      "uuids": [
+        "91cae195-e93a-4c6f-9b34-e898d0444d9e"
+      ]
+    },
+    "Bhairabi": {
+      "recordings": 5,
+      "duration_seconds": 3800.5082780000002,
+      "artists": [
+        "Brajeshwar Mukherjee",
+        "Kaustuv Kanti Ganguli"
+      ],
+      "uuids": [
+        "e6710c21-4b6c-413d-abb5-2146bad52b9d"
+      ]
+    },
+    "Bhairav": {
+      "recordings": 1,
+      "duration_seconds": 1457.632653,
+      "artists": [],
+      "uuids": [
+        "1e7de02f-e77f-405a-a033-f31117aaf955"
+      ]
+    },
+    "Bhatiyar": {
+      "recordings": 1,
+      "duration_seconds": 2278.974694,
+      "artists": [],
+      "uuids": [
+        "95dad5c5-8d27-4be8-a37d-86ddd0ccb2af"
+      ]
+    },
+    "Bhimpalas": {
+      "recordings": 2,
+      "duration_seconds": 3619.020294,
+      "artists": [],
+      "uuids": [
+        "24a85738-02e8-4b0e-9098-926f57c19a50"
+      ]
+    },
+    "Bhoop": {
+      "recordings": 1,
+      "duration_seconds": 3346.625306,
+      "artists": [],
+      "uuids": [
+        "e771a74d-545d-41d5-816b-43403a818b0c"
+      ]
+    },
+    "Bibhas": {
+      "recordings": 1,
+      "duration_seconds": 849.554286,
+      "artists": [],
+      "uuids": [
+        "179a85b3-ab72-4316-96e5-4e9e408639d7"
+      ]
+    },
+    "Bihag": {
+      "recordings": 2,
+      "duration_seconds": 6502.758143999999,
+      "artists": [
+        "Deborshee Bhattacharya"
+      ],
+      "uuids": [
+        "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6"
+      ]
+    },
+    "Bilaskhani todi": {
+      "recordings": 2,
+      "duration_seconds": 1265.612928,
+      "artists": [
+        "Ajoy Chakrabarty",
+        "Kaustuv Kanti Ganguli"
+      ],
+      "uuids": [
+        "dd59147d-8775-44ff-a36b-0d9f15b31319"
+      ]
+    },
+    "Chandrakauns": {
+      "recordings": 1,
+      "duration_seconds": 235.968798,
+      "artists": [],
+      "uuids": [
+        "4c2fc9cf-7f02-4afb-a60e-cf9f7c12f2ae"
+      ]
+    },
+    "Dagori": {
+      "recordings": 1,
+      "duration_seconds": 639.79102,
+      "artists": [
+        "Milind Malshe"
+      ],
+      "uuids": [
+        "dcbc3192-cd82-4917-9203-f55578d6196b"
+      ]
+    },
+    "Des": {
+      "recordings": 1,
+      "duration_seconds": 386.928,
+      "artists": [
+        "Kaustuv Kanti Ganguli"
+      ],
+      "uuids": [
+        "62b79291-73b0-4c77-a353-0f8bc6ed8362"
+      ]
+    },
+    "Dhani": {
+      "recordings": 2,
+      "duration_seconds": 2938.77217,
+      "artists": [],
+      "uuids": [
+        "23511a96-eb43-4d9c-ad70-491d356071b6"
+      ]
+    },
+    "Gaud malhar": {
+      "recordings": 1,
+      "duration_seconds": 1555.09551,
+      "artists": [],
+      "uuids": [
+        "ba3242d0-8d40-4d93-865e-d2e2497ea2a8"
+      ]
+    },
+    "Gauri": {
+      "recordings": 2,
+      "duration_seconds": 2059.598368,
+      "artists": [
+        "Milind Malshe"
+      ],
+      "uuids": [
+        "0e170dd7-1006-40ea-b8ce-18f406a09b58"
+      ]
+    },
+    "Gawti": {
+      "recordings": 1,
+      "duration_seconds": 1645.557551,
+      "artists": [],
+      "uuids": [
+        "1c1edb27-2f3e-49ab-9f91-3a113b4ba135"
+      ]
+    },
+    "Hameer": {
+      "recordings": 2,
+      "duration_seconds": 2032.7221220000001,
+      "artists": [],
+      "uuids": [
+        "0e57e441-ccee-4df2-9874-949a653714ef"
+      ]
+    },
+    "Hindol Pancham": {
+      "recordings": 1,
+      "duration_seconds": 727.562449,
+      "artists": [
+        "Milind Malshe"
+      ],
+      "uuids": [
+        "a960b75d-e063-4d5c-943e-b7d91586f24d"
+      ]
+    },
+    "Jait Kalyan": {
+      "recordings": 1,
+      "duration_seconds": 1468.029388,
+      "artists": [
+        "Milind Malshe"
+      ],
+      "uuids": [
+        "8e122721-165b-452a-8713-c570fe19b411"
+      ]
+    },
+    "Jog": {
+      "recordings": 3,
+      "duration_seconds": 8084.558367,
+      "artists": [
+        "Ajoy Chakrabarty",
+        "Kaustuv Kanti Ganguli"
+      ],
+      "uuids": [
+        "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3"
+      ]
+    },
+    "Jogia": {
+      "recordings": 1,
+      "duration_seconds": 416.888163,
+      "artists": [
+        "Milind Malshe"
+      ],
+      "uuids": [
+        "747969d2-97d9-4acf-82cb-8811171ddef9"
+      ]
+    },
+    "Kalavati": {
+      "recordings": 1,
+      "duration_seconds": 343.588571,
+      "artists": [
+        "Ajoy Chakrabarty"
+      ],
+      "uuids": [
+        "7c9ab484-a912-4b8e-b421-5751f9b1e104"
+      ]
+    },
+    "Kalyan": {
+      "recordings": 1,
+      "duration_seconds": 2032.091429,
+      "artists": [],
+      "uuids": [
+        "fd01b618-a48a-4a29-9a2d-8d494cdc3350"
+      ]
+    },
+    "Kedar": {
+      "recordings": 1,
+      "duration_seconds": 2727.048,
+      "artists": [
+        "Ajoy Chakrabarty"
+      ],
+      "uuids": [
+        "a9ee554f-f146-43e9-b2d0-9bb31fd4b57d"
+      ]
+    },
+    "Khamaj": {
+      "recordings": 1,
+      "duration_seconds": 1165.609796,
+      "artists": [
+        "Ajoy Chakrabarty"
+      ],
+      "uuids": [
+        "93c73081-bdf8-4eca-b325-d736b71e9b4b"
+      ]
+    },
+    "Khat": {
+      "recordings": 1,
+      "duration_seconds": 1274.801633,
+      "artists": [
+        "Milind Malshe"
+      ],
+      "uuids": [
+        "a8903336-4768-4633-9957-1a2517b2c7a7"
+      ]
+    },
+    "Khokar": {
+      "recordings": 1,
+      "duration_seconds": 824.868571,
+      "artists": [
+        "Milind Malshe"
+      ],
+      "uuids": [
+        "e85ee12c-7931-4c60-98dd-23fb22b897e1"
+      ]
+    },
+    "Kirwani": {
+      "recordings": 1,
+      "duration_seconds": 603.95102,
+      "artists": [
+        "Kaustuv Kanti Ganguli"
+      ],
+      "uuids": [
+        "aad22288-2d33-4afd-be76-1690b42dc9e2"
+      ]
+    },
+    "Komal rishabh asavari": {
+      "recordings": 1,
+      "duration_seconds": 1429.159184,
+      "artists": [
+        "Milind Malshe"
+      ],
+      "uuids": [
+        "410c8cc9-4432-4576-a5b6-f9830575a0e3"
+      ]
+    },
+    "Lagan Gandhar": {
+      "recordings": 1,
+      "duration_seconds": 2953.900408,
+      "artists": [],
+      "uuids": [
+        "b90556bf-81ef-4602-8e76-90a85a804cdb"
+      ]
+    },
+    "Lalat": {
+      "recordings": 3,
+      "duration_seconds": 6440.522342,
+      "artists": [
+        "Kaustuv Kanti Ganguli"
+      ],
+      "uuids": [
+        "a99e07d5-20a0-467b-8dcd-aa5a095177fd"
+      ]
+    },
+    "Lalit pancham": {
+      "recordings": 1,
+      "duration_seconds": 2040.084898,
+      "artists": [
+        "Kaustuv Kanti Ganguli"
+      ],
+      "uuids": [
+        "7a2f147b-5914-44bf-afb4-745631f1fe11"
+      ]
+    },
+    "Maajh khamaj": {
+      "recordings": 1,
+      "duration_seconds": 319.381631,
+      "artists": [],
+      "uuids": [
+        "c498ccc8-1f4a-4ac2-a96f-3b06b1f583b2"
+      ]
+    },
+    "Madhukauns": {
+      "recordings": 1,
+      "duration_seconds": 565.420408,
+      "artists": [
+        "Kaustuv Kanti Ganguli"
+      ],
+      "uuids": [
+        "0b3bbf97-0ec3-41da-add4-722d87329ec3"
+      ]
+    },
+    "Malkauns": {
+      "recordings": 2,
+      "duration_seconds": 2621.8337269999997,
+      "artists": [
+        "Ajoy Chakrabarty"
+      ],
+      "uuids": [
+        "64e5fb9e-5569-4e80-8e6c-f543af9469c7"
+      ]
+    },
+    "Marubihag": {
+      "recordings": 1,
+      "duration_seconds": 961.097143,
+      "artists": [
+        "Ajoy Chakrabarty"
+      ],
+      "uuids": [
+        "54c4214c-05b9-4acc-8f77-6d5786e43a2e"
+      ]
+    },
+    "Marwa": {
+      "recordings": 3,
+      "duration_seconds": 4370.20446,
+      "artists": [
+        "Kaustuv Kanti Ganguli"
+      ],
+      "uuids": [
+        "3eb7ba30-4b94-432e-9618-875ee57e01ab"
+      ]
+    },
+    "Megh": {
+      "recordings": 1,
+      "duration_seconds": 1766.922449,
+      "artists": [],
+      "uuids": [
+        "cd0f0430-a499-4f38-8d50-adf3435cf1e3"
+      ]
+    },
+    "Mishra kalingada": {
+      "recordings": 1,
+      "duration_seconds": 787.826939,
+      "artists": [],
+      "uuids": [
+        "97af40c5-8537-4128-a18f-fe10d8aebdf0"
+      ]
+    },
+    "Mishra piloo": {
+      "recordings": 1,
+      "duration_seconds": 765.257143,
+      "artists": [],
+      "uuids": [
+        "eedc8258-2270-4da4-b7a6-388c842ae77a"
+      ]
+    },
+    "Miya malhar": {
+      "recordings": 3,
+      "duration_seconds": 7030.758257,
+      "artists": [
+        "Kaustuv Kanti Ganguli"
+      ],
+      "uuids": [
+        "1b05a564-059f-445b-b325-cf26318367e3"
+      ]
+    },
+    "Multani": {
+      "recordings": 2,
+      "duration_seconds": 3192.737959,
+      "artists": [
+        "Ajoy Chakrabarty"
+      ],
+      "uuids": [
+        "d3be1a2a-ad82-495b-b738-b5e3dd664a0c"
+      ]
+    },
+    "Nat Kamod": {
+      "recordings": 1,
+      "duration_seconds": 546.586122,
+      "artists": [
+        "Milind Malshe"
+      ],
+      "uuids": [
+        "95b82215-d23e-49bd-a1f2-549ec5b3684b"
+      ]
+    },
+    "Nat bhairav": {
+      "recordings": 1,
+      "duration_seconds": 637.779592,
+      "artists": [
+        "Ajoy Chakrabarty"
+      ],
+      "uuids": [
+        "9571385f-2743-41a1-9c6d-3db0545a6773"
+      ]
+    },
+    "Puriya dhanashree": {
+      "recordings": 1,
+      "duration_seconds": 392.472,
+      "artists": [
+        "Kaustuv Kanti Ganguli"
+      ],
+      "uuids": [
+        "fa28470c-d413-44c7-94da-181f530cbfdd"
+      ]
+    },
+    "Rageshri": {
+      "recordings": 2,
+      "duration_seconds": 2602.6840819999998,
+      "artists": [
+        "Ajoy Chakrabarty"
+      ],
+      "uuids": [
+        "f7fddfc0-8c1d-4dd2-90d5-5d51a99d61f8"
+      ]
+    },
+    "Ramdasi malhar": {
+      "recordings": 2,
+      "duration_seconds": 1309.089072,
+      "artists": [],
+      "uuids": [
+        "91d1601a-bffc-44ce-b862-e8e5cb7ba8db"
+      ]
+    },
+    "Saraswati": {
+      "recordings": 1,
+      "duration_seconds": 790.047347,
+      "artists": [
+        "Brajeshwar Mukherjee"
+      ],
+      "uuids": [
+        "81b63c29-8e30-4de6-b929-a4ba060a1cf6"
+      ]
+    },
+    "Shree": {
+      "recordings": 5,
+      "duration_seconds": 16121.199288,
+      "artists": [
+        "Deborshee Bhattacharya",
+        "Kaustuv Kanti Ganguli"
+      ],
+      "uuids": [
+        "46997b02-f09c-4969-8138-4e1861f61967"
+      ]
+    },
+    "Shuddh sarang": {
+      "recordings": 1,
+      "duration_seconds": 804.754286,
+      "artists": [
+        "Ajoy Chakrabarty"
+      ],
+      "uuids": [
+        "40dbe1db-858f-4366-bef8-9076eb67340d"
+      ]
+    },
+    "Shuddha kalyan": {
+      "recordings": 1,
+      "duration_seconds": 902.844082,
+      "artists": [
+        "Ajoy Chakrabarty"
+      ],
+      "uuids": [
+        "fc39cd87-6396-44e5-be57-7d25f6144589"
+      ]
+    },
+    "Sohini": {
+      "recordings": 1,
+      "duration_seconds": 87.614694,
+      "artists": [
+        "Milind Malshe"
+      ],
+      "uuids": [
+        "3b18e6fe-5ea0-4326-8d3d-c1fbcbe1cc9e"
+      ]
+    },
+    "Suha": {
+      "recordings": 1,
+      "duration_seconds": 971.232653,
+      "artists": [
+        "Milind Malshe"
+      ],
+      "uuids": [
+        "faa182a5-687f-4c12-8ef7-616c537e10b0"
+      ]
+    },
+    "Todi": {
+      "recordings": 3,
+      "duration_seconds": 5862.8440820000005,
+      "artists": [
+        "Ajoy Chakrabarty"
+      ],
+      "uuids": [
+        "6f13484e-6fdd-402d-baf3-3835835454d0"
+      ]
+    },
+    "Triveni gauri": {
+      "recordings": 1,
+      "duration_seconds": 1508.675918,
+      "artists": [
+        "Milind Malshe"
+      ],
+      "uuids": [
+        "27b5ec64-1c40-41f6-8324-023bc54fd90d"
+      ]
+    },
+    "Yaman kalyan": {
+      "recordings": 2,
+      "duration_seconds": 1432.822717,
+      "artists": [
+        "Kaustuv Kanti Ganguli"
+      ],
+      "uuids": [
+        "48b37bed-e847-4882-8a01-5c721e07f07d"
+      ]
+    }
+  },
+  "artists": {
+    "Ajoy Chakrabarty": {
+      "recordings": 20,
+      "duration_seconds": 20833.745144999997,
+      "raags": [
+        "Abhogi",
+        "Ahir bhairav",
+        "Bairagi",
+        "Bilaskhani todi",
+        "Jog",
+        "Kalavati",
+        "Kedar",
+        "Khamaj",
+        "Malkauns",
+        "Marubihag",
+        "Multani",
+        "Nat bhairav",
+        "Rageshri",
+        "Shuddh sarang",
+        "Shuddha kalyan",
+        "Todi"
+      ]
+    },
+    "Brajeshwar Mukherjee": {
+      "recordings": 5,
+      "duration_seconds": 6386.333715,
+      "raags": [
+        "Bairagi",
+        "Bhairabi",
+        "Saraswati"
+      ]
+    },
+    "Deborshee Bhattacharya": {
+      "recordings": 2,
+      "duration_seconds": 7116.600697,
+      "raags": [
+        "Bihag",
+        "Shree"
+      ]
+    },
+    "Kaustuv Kanti Ganguli": {
+      "recordings": 13,
+      "duration_seconds": 14115.516942999999,
+      "raags": [
+        "Bhairabi",
+        "Bilaskhani todi",
+        "Des",
+        "Jog",
+        "Kirwani",
+        "Lalat",
+        "Lalit pancham",
+        "Madhukauns",
+        "Marwa",
+        "Miya malhar",
+        "Puriya dhanashree",
+        "Shree",
+        "Yaman kalyan"
+      ]
+    },
+    "Milind Malshe": {
+      "recordings": 14,
+      "duration_seconds": 12956.16,
+      "raags": [
+        "Basanti kedar",
+        "Dagori",
+        "Gauri",
+        "Hindol Pancham",
+        "Jait Kalyan",
+        "Jogia",
+        "Khat",
+        "Khokar",
+        "Komal rishabh asavari",
+        "Nat Kamod",
+        "Sohini",
+        "Suha",
+        "Triveni gauri"
+      ]
+    },
+    "Sameehan Kashalkar": {
+      "recordings": 6,
+      "duration_seconds": 11134.458775,
+      "raags": []
+    },
+    "Ulhas Kashalkar": {
+      "recordings": 2,
+      "duration_seconds": 2005.551021,
+      "raags": []
+    }
+  },
+  "orphan_metadata": [],
+  "raw_size_mtime_unchanged": true,
+  "manifest_sha256": "8ce28f4df03b94f1dbafba978e5bc00c3f1f299d08a51667bf63473896613c50",
+  "config": {
+    "dataset_root": "data/raw/saraga_hindustani/saraga1.5_hindustani",
+    "output_dir": "AI_system/artifacts/audit/saraga_v1",
+    "audio_extensions": [
+      ".mp3",
+      ".wav",
+      ".flac",
+      ".m4a",
+      ".ogg",
+      ".opus",
+      ".mp4"
+    ],
+    "workers": 4,
+    "decode_timeout_seconds": 600,
+    "fingerprint_sample_rate": 11025,
+    "near_duplicate_duration_ratio": 0.9,
+    "near_duplicate_max_bit_error": 0.12,
+    "near_duplicate_max_offset_frames": 80,
+    "minimum_fingerprint_frames": 100,
+    "short_recording_seconds": 30,
+    "metadata_duration_tolerance_seconds": 3
+  },
+  "ffmpeg_version": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+}

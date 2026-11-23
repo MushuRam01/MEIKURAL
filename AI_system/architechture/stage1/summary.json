@@ -1,0 +1,86 @@
+{
+  "assets": 2068,
+  "chunks": 12474,
+  "split_groups": 410,
+  "coverage": {
+    "primary_split": {
+      "counts": {
+        "test": 19,
+        "train": 60,
+        "unlabelled_pool": 15,
+        "validation": 14,
+        "excluded_missing_artist": 1960
+      },
+      "training_concepts": 39,
+      "heldout_known_assets": 9,
+      "heldout_unseen_assets": [
+        "saraga-02a8ac8bf0fe684ace634e04",
+        "saraga-83d4f4bc7a35e11e921ad214",
+        "saraga-41f358b35972c932bd12933a",
+        "saraga-bc5b8f3c95ab37d816708607",
+        "saraga-3865445685bcf64f78c31475",
+        "saraga-55d035a54dcfa439612bebec",
+        "saraga-ea34c5bc90703a2ab29f4461",
+        "saraga-f77b58d7083d1cc907c04799",
+        "saraga-45c6045bd6a05a7bb81db578",
+        "saraga-008fa7fca5c36986354ae656",
+        "saraga-a93abda6a9efe5d4ca5cd68f",
+        "saraga-2cf677de5c9b67a36900ebba",
+        "saraga-aac49f7fbf47077b9f700d6f",
+        "saraga-1a0492b0079af9d57214610c",
+        "saraga-e59594a680346f250b3a9755",
+        "saraga-b557d72bdaa94005d9fe65fb",
+        "saraga-710d9287e7c81d43d63931bc",
+        "saraga-8a5370261671841c50daaa4a",
+        "saraga-d377eeba4a53219e9da98ef0",
+        "saraga-dbbc19a6e49fb9691c2042b8",
+        "saraga-93ee69dbe1fbeba26ad80d12",
+        "saraga-bfbbdc513cdb463aa3d9e85f",
+        "saraga-6e37b0b37142b827dad7cf95",
+        "saraga-c55133e6757e61b6c4d164dd"
+      ]
+    },
+    "combined_split": {
+      "counts": {
+        "test": 19,
+        "train": 1465,
+        "unlabelled_pool": 15,
+        "validation": 259,
+        "external_test": 138,
+        "ood_test": 66,
+        "ood_validation_test_reserved": 6,
+        "ood_validation": 100
+      },
+      "training_concepts": 61,
+      "heldout_known_assets": 398,
+      "heldout_unseen_assets": [
+        "saraga-02a8ac8bf0fe684ace634e04",
+        "saraga-83d4f4bc7a35e11e921ad214",
+        "saraga-41f358b35972c932bd12933a",
+        "saraga-bc5b8f3c95ab37d816708607",
+        "saraga-3865445685bcf64f78c31475",
+        "saraga-55d035a54dcfa439612bebec",
+        "saraga-ea34c5bc90703a2ab29f4461",
+        "saraga-f77b58d7083d1cc907c04799",
+        "saraga-45c6045bd6a05a7bb81db578",
+        "saraga-008fa7fca5c36986354ae656",
+        "saraga-a93abda6a9efe5d4ca5cd68f",
+        "saraga-aac49f7fbf47077b9f700d6f",
+        "saraga-1a0492b0079af9d57214610c",
+        "saraga-e59594a680346f250b3a9755",
+        "saraga-dbbc19a6e49fb9691c2042b8",
+        "saraga-93ee69dbe1fbeba26ad80d12",
+        "saraga-bfbbdc513cdb463aa3d9e85f",
+        "saraga-6e37b0b37142b827dad7cf95"
+      ]
+    }
+  },
+  "config_hash": "313a8d1b8e49908dc5033fd530893d4e7cd3089568e1b7916810efcb5f8a0892",
+  "chunk_index_sha256": "75b822f9b998cb5ae32c540b3f8c6737c495d803df1894909c918b6a9d29bf92",
+  "recordings_sha256": "51e5b3f15036e03000657c434c579a572667a40063e5ee68a6af88bfabff669e",
+  "limitations": [
+    "Combined experiment is not artist-disjoint because HF artists are unknown",
+    "Heldout unseen concepts must not enter closed-set accuracy",
+    "No musical label correctness inferred from metadata rules"
+  ]
+}

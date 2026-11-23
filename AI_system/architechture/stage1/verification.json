@@ -1,0 +1,20 @@
+{
+  "tests": 19,
+  "strict_train_assets": 60,
+  "strict_validation_assets": 14,
+  "strict_test_assets": 19,
+  "strict_known_validation_assets": 8,
+  "strict_known_test_assets": 1,
+  "combined_train_assets": 1465,
+  "indexed_chunks": 12474,
+  "real_full_window_cache_smoke": 2,
+  "resume_hits": 2,
+  "real_short_hf_cache_smoke": 1,
+  "short_hf_valid_token_frames": 500,
+  "aligned_zero_padding_verified": true,
+  "active_cache_protocol": "18c45aac1a230abcd202b63b4861efc400f5867544ae8464db502668b8844cea",
+  "device": "cuda",
+  "no_full_extraction_or_training": true,
+  "git_base_commit": "c907165a73cb3d48d3004c075d42cf97a3598e52",
+  "source_state": "uncommitted; explicit source hashes in frozen identity and cache protocol"
+}

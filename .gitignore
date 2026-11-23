@@ -29,3 +29,6 @@ __pycache__/
 Thumbs.db
 *.egg-info/
 .ruff_cache/
+
+# AI-native generated artifacts
+AI_system/artifacts/

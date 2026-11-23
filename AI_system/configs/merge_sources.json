@@ -1,0 +1,30 @@
+{
+  "dataset_id": "neerajaabhyankar/hindustani-raag-small",
+  "revision": "8011b282187167c37c17ea548280e39518674103",
+  "download_root": "data/raw/hindustani_raag_small/8011b282187167c37c17ea548280e39518674103",
+  "saraga_inventory": "AI_system/artifacts/audit/saraga_v1/recordings.jsonl",
+  "output_dir": "AI_system/artifacts/registry/merged_v1",
+  "download_workers": 8,
+  "audit_workers": 4,
+  "fingerprint_minimum_frames": 100,
+  "fingerprint_anchors": 32,
+  "fingerprint_offset_bucket": 4,
+  "fingerprint_minimum_votes": 6,
+  "fingerprint_max_anchor_occurrences": 5000,
+  "fingerprint_max_candidates": 20,
+  "fingerprint_max_bit_error": 0.15,
+  "fingerprint_minimum_query_coverage": 0.8,
+  "proposed_aliases": {
+    "AheerBhairav": "Ahir bhairav",
+    "Bhairavi": "Bhairabi",
+    "Bheempalasi": "Bhimpalas",
+    "Bhoopali": "Bhoop",
+    "Kalawati": "Kalavati",
+    "Keerwani": "Kirwani",
+    "Lalit": "Lalat",
+    "PuriyaDhanashri": "Puriya dhanashree",
+    "Sohani": "Sohini",
+    "Vibhas": "Bibhas"
+  },
+  "approved_aliases": {}
+}

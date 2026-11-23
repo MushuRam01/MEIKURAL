@@ -1,0 +1,11 @@
+{
+  "AI_system/audit_misc_tmp_scripts/audit_saraga.py": "b27b164715cb9b1d0f8acec3ff41db0655dfff61d0e936353ed0c80c96884eb5",
+  "AI_system/audit_misc_tmp_scripts/setup_encoder.py": "8395f7d7f439f97934bf30634f548c1a363d40a0b6dfda994f31995bf209b416",
+  "AI_system/audit_misc_tmp_scripts/smoke_encoder.py": "4ae8d367f52c34cdb97de3008d9d31d210bf1832ede37e08892177cc6f834535",
+  "AI_system/audit_misc_tmp_scripts/write_inventory_report.py": "a03f2c1d44cbc50e6d7e8572fd65f294c2b9bf4042db266bc0b3d24e08199e9b",
+  "AI_system/configs/audit.json": "91eaee7fd1ce79beefeb490b50172eb6aa8d8391fd063c429a9d5ca8cec727d5",
+  "AI_system/configs/encoder.json": "c7d80f8a31b77f7bdcf7e6a69046c37406ab8bf229290766f45b5f9cff7d8248",
+  "AI_system/requirements.txt": "975951f1ce258c37dd53c3f39bbbccf6b1fa94729f5ed5b9f76b4d867194ead9",
+  "AI_system/src/ragsense/encoders/mert.py": "309e645fd9da97c026af0a7755b04bf87bfa7a47dd97d5392ccbaff4cbf487dd",
+  "AI_system/tests/test_foundation.py": "8b0b38197e2305150d9cfb3ceb84f764bc928ee242eef8d72e22076bc8771540"
+}

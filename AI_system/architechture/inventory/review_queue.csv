@@ -1,0 +1,70 @@
+relative_path,issues,decoder_messages,artist_candidate,candidate_source
+Geetinandan : Part-3 by Ajoy Chakrabarty/Lyrics of all the Bandishes/Lyrics of all the Bandishes.mp3.mp3,missing_raag_label,,Ajoy Chakrabarty,explicit_lead
+Geetinandan : Part-3 by Ajoy Chakrabarty/Shrutinandan Concept - an Introduction by Pandit Ajoy Chakrabarty/Shrutinandan Concept - an Introduction by Pandit Ajoy Chakrabarty.mp3.mp3,missing_raag_label,,Ajoy Chakrabarty,explicit_lead
+Geetinandan : Part-3 by Ajoy Chakrabarty/Taal and Sur of Thekas/Taal and Sur of Thekas.mp3.mp3,missing_raag_label,,Ajoy Chakrabarty,explicit_lead
+Hindustani Alaps by Kaustuv Kanti Ganguli/Raag Bilaskhani Todi/Raag Bilaskhani Todi.mp3.mp3,,"[mp3 @ 0x5dce9630f000] Estimating duration from bitrate, this may be inaccurate",Kaustuv Kanti Ganguli,explicit_lead
+Hindustani Alaps by Kaustuv Kanti Ganguli/Raag Lalit/Raag Lalit.mp3.mp3,,"[mp3 @ 0x572ca9801000] Estimating duration from bitrate, this may be inaccurate",Kaustuv Kanti Ganguli,explicit_lead
+Hindustani Alaps by Kaustuv Kanti Ganguli/Raag Marwa/Raag Marwa.mp3.mp3,,"[mp3 @ 0x5f56e9c50000] Estimating duration from bitrate, this may be inaccurate",Kaustuv Kanti Ganguli,explicit_lead
+Hindustani Alaps by Kaustuv Kanti Ganguli/Raag Miyan Malhar/Raag Miyan Malhar.mp3.mp3,,"[mp3 @ 0x59f8617fb000] Estimating duration from bitrate, this may be inaccurate",Kaustuv Kanti Ganguli,explicit_lead
+Hindustani Alaps by Kaustuv Kanti Ganguli/Raag Yaman/Raag Yaman.mp3.mp3,,"[mp3 @ 0x62ec26c01000] Estimating duration from bitrate, this may be inaccurate",Kaustuv Kanti Ganguli,explicit_lead
+Raag Abhogi & Megh by Anol Chatterjee/Raag Abhogi/Raag Abhogi.mp3.mp3,missing_lead_artist,,Anol Chatterjee,sole_credited_voice_review_required
+Raag Abhogi & Megh by Anol Chatterjee/Raag Megh/Raag Megh.mp3.mp3,missing_lead_artist,,Anol Chatterjee,sole_credited_voice_review_required
+Raag Ahir Bhairon & Todi by Omkar Dadarkar/Raag Ahir Bhairon/Raag Ahir Bhairon.mp3.mp3,missing_lead_artist,"[mp3float @ 0x624834ac7080] Header missing
+[aist#0:0/mp3 @ 0x624834ac1c00] Error submitting packet to decoder: Invalid data found when processing input
+[aist#0:0/mp3 @ 0x624834ac1c00] Error processing packet in decoder: Invalid data found when processing input
+[aist#0:0/mp3 @ 0x624834ac1c00] Decoder thread returned error: Invalid data found when processing input",Omkar Dadarkar,album_artist_review_required
+Raag Ahir Bhairon & Todi by Omkar Dadarkar/Raag Todi/Raag Todi.mp3.mp3,missing_lead_artist,,Omkar Dadarkar,album_artist_review_required
+Raag Bageshree & Bhairavi Bhajan by Satyasheel Deshpande/Bhairavi Bhajan/Bhairavi Bhajan.mp3.mp3,missing_lead_artist; metadata_duration_disagreement,"[mp3 @ 0x591b88c0a000] Estimating duration from bitrate, this may be inaccurate",Satyasheel Deshpande,sole_credited_voice_review_required
+Raag Bageshree & Bhairavi Bhajan by Satyasheel Deshpande/Raag Bageshree/Raag Bageshree.mp3.mp3,missing_lead_artist; metadata_duration_disagreement,"[mp3 @ 0x5e3e65dc3000] Estimating duration from bitrate, this may be inaccurate",Satyasheel Deshpande,sole_credited_voice_review_required
+"Raag Bahar, Gaud Malhar & Yaman by Omkar Dadarkar/Raag Bahar/Raag Bahar.mp3.mp3",missing_lead_artist,,Omkar Dadarkar,sole_credited_voice_review_required
+"Raag Bahar, Gaud Malhar & Yaman by Omkar Dadarkar/Raag Gaud Malhar/Raag Gaud Malhar.mp3.mp3",missing_lead_artist,,Omkar Dadarkar,sole_credited_voice_review_required
+"Raag Bahar, Gaud Malhar & Yaman by Omkar Dadarkar/Raag Yaman/Raag Yaman.mp3.mp3",missing_lead_artist,,Omkar Dadarkar,sole_credited_voice_review_required
+Raag Bhairav & Dhani by Kumar Gandharva/Raag Bhairav/Raag Bhairav.mp3.mp3,missing_lead_artist,,Kumar Gandharva,sole_credited_voice_review_required
+Raag Bhairav & Dhani by Kumar Gandharva/Raag Dhani/Raag Dhani.mp3.mp3,missing_lead_artist,,Kumar Gandharva,sole_credited_voice_review_required
+Raag Bhatiyar & Bhairavi Thumri by Kaustuv Kanti Ganguli/Bhairavi Thumri/Bhairavi Thumri.mp3.mp3,missing_lead_artist,,Kaustuv Kanti Ganguli,sole_credited_voice_review_required
+Raag Bhatiyar & Bhairavi Thumri by Kaustuv Kanti Ganguli/Raag Bhatiyar/Raag Bhatiyar.mp3.mp3,missing_lead_artist,,Kaustuv Kanti Ganguli,sole_credited_voice_review_required
+Raag Bhimpalasi & Multani by Omkar Dadarkar/Raag Bhimpalasi/Raag Bhimpalasi.mp3.mp3,missing_lead_artist,,Omkar Dadarkar,sole_credited_voice_review_required
+Raag Bhimpalasi & Multani by Omkar Dadarkar/Raag Multani/Raag Multani.mp3.mp3,missing_lead_artist,,Omkar Dadarkar,sole_credited_voice_review_required
+Raag Bhoopali & Gavti by Omkar Dadarkar/Raag Bhoopali/Raag Bhoopali.mp3.mp3,missing_lead_artist,,Omkar Dadarkar,sole_credited_voice_review_required
+Raag Bhoopali & Gavti by Omkar Dadarkar/Raag Gavti/Raag Gavti.mp3.mp3,missing_lead_artist,,Omkar Dadarkar,sole_credited_voice_review_required
+Raag Bhoopali & Paraj by Sameehan Kashalkar/Raag Bhoopali/Raag Bhoopali.mp3.mp3,missing_raag_label,,Sameehan Kashalkar,explicit_lead
+Raag Bhoopali & Paraj by Sameehan Kashalkar/Raag Paraj/Raag Paraj.mp3.mp3,missing_raag_label,,Sameehan Kashalkar,explicit_lead
+Raag Bihag & Bhairavi Dadra by Omkar Dadarkar/Bhairavi Dadra/Bhairavi Dadra.mp3.mp3,missing_lead_artist,,Omkar Dadarkar,sole_credited_voice_review_required
+Raag Bihag & Bhairavi Dadra by Omkar Dadarkar/Raag Bihag/Raag Bihag.mp3.mp3,missing_lead_artist,,Omkar Dadarkar,sole_credited_voice_review_required
+Raag Bihag by Deborshee Bhattacharya/Raag Bihag/Raag Bihag.mp3.mp3,metadata_duration_disagreement,"[mp3 @ 0x602fb8ac4000] Estimating duration from bitrate, this may be inaccurate",Deborshee Bhattacharya,explicit_lead
+Raag Jog & Hameer by Brajeshwar Mukherjee/Raag Hameer/Raag Hameer.mp3.mp3,missing_lead_artist,,Brajeshwar Mukherjee,sole_credited_voice_review_required
+Raag Jog & Hameer by Brajeshwar Mukherjee/Raag Jog/Raag Jog.mp3.mp3,missing_lead_artist,,Brajeshwar Mukherjee,sole_credited_voice_review_required
+"Raag Kalyan, Bhimpalasi & Dhani by Satyasheel Deshpande/Raag Bhimpalasi/Raag Bhimpalasi.mp3.mp3",missing_lead_artist; metadata_duration_disagreement,"[mp3 @ 0x5e6f475d5000] Estimating duration from bitrate, this may be inaccurate",Satyasheel Deshpande,sole_credited_voice_review_required
+"Raag Kalyan, Bhimpalasi & Dhani by Satyasheel Deshpande/Raag Dhani/Raag Dhani.mp3.mp3",missing_lead_artist; metadata_duration_disagreement,"[mp3 @ 0x5ff1b6328000] Estimating duration from bitrate, this may be inaccurate",Satyasheel Deshpande,sole_credited_voice_review_required
+"Raag Kalyan, Bhimpalasi & Dhani by Satyasheel Deshpande/Raag Kalyan/Raag Kalyan.mp3.mp3",missing_lead_artist,,Satyasheel Deshpande,sole_credited_voice_review_required
+Raag Kedar & Sohani by Sameehan Kashalkar/Raag Kedar/Raag Kedar.mp3.mp3,missing_raag_label,,Sameehan Kashalkar,explicit_lead
+Raag Kedar & Sohani by Sameehan Kashalkar/Raag Sohani/Raag Sohani.mp3.mp3,missing_raag_label,,Sameehan Kashalkar,explicit_lead
+Raag Lagan Gandhar & Nirgun Bhajan by Kumar Gandharva/Nirgun Bhajan/Nirgun Bhajan.mp3.mp3,missing_lead_artist,,Kumar Gandharva,sole_credited_voice_review_required
+Raag Lagan Gandhar & Nirgun Bhajan by Kumar Gandharva/Raag Lagan Gandhar/Raag Lagan Gandhar.mp3.mp3,missing_lead_artist,,Kumar Gandharva,sole_credited_voice_review_required
+Raag Lalit & Bibhas by Omkar Dadarkar/Raag Bibhas/Raag Bibhas.mp3.mp3,missing_lead_artist,,Omkar Dadarkar,sole_credited_voice_review_required
+Raag Lalit & Bibhas by Omkar Dadarkar/Raag Lalit/Raag Lalit.mp3.mp3,missing_lead_artist,,Omkar Dadarkar,sole_credited_voice_review_required
+"Raag Malkauns, Chandrakauns & Majh Khamaj Thumri by Satyasheel Deshpande/Majh Khamaj Thumri/Majh Khamaj Thumri.mp3.mp3",missing_lead_artist; metadata_duration_disagreement,"[mp3 @ 0x5d8b13e8d000] Estimating duration from bitrate, this may be inaccurate",Satyasheel Deshpande,sole_credited_voice_review_required
+"Raag Malkauns, Chandrakauns & Majh Khamaj Thumri by Satyasheel Deshpande/Raag Chandrakauns/Raag Chandrakauns.mp3.mp3",missing_lead_artist; metadata_duration_disagreement,"[mp3 @ 0x5f20aa499000] Estimating duration from bitrate, this may be inaccurate",Satyasheel Deshpande,sole_credited_voice_review_required
+"Raag Malkauns, Chandrakauns & Majh Khamaj Thumri by Satyasheel Deshpande/Raag Malkauns/Raag Malkauns.mp3.mp3",missing_lead_artist; metadata_duration_disagreement,"[mp3 @ 0x5e9ac7fa2000] Estimating duration from bitrate, this may be inaccurate",Satyasheel Deshpande,sole_credited_voice_review_required
+Raag Marwa & Hameer by Sameehan Kashalkar/Raag Hameer/Raag Hameer.mp3.mp3,missing_lead_artist,,Sameehan Kashalkar,sole_credited_voice_review_required
+Raag Marwa & Hameer by Sameehan Kashalkar/Raag Marwa/Raag Marwa.mp3.mp3,missing_lead_artist,,Sameehan Kashalkar,sole_credited_voice_review_required
+Raag Marwa & Shree by Omkar Dadarkar/Raag Marwa/Raag Marwa.mp3.mp3,missing_lead_artist,,Omkar Dadarkar,sole_credited_voice_review_required
+Raag Marwa & Shree by Omkar Dadarkar/Raag Shree/Raag Shree.mp3.mp3,missing_lead_artist,,Omkar Dadarkar,sole_credited_voice_review_required
+Raag Mian Malhar & Ramdasi Malhar by Deborshee Bhattacharya/Raag Mian Malhar/Raag Mian Malhar.mp3.mp3,missing_lead_artist; metadata_duration_disagreement,"[mp3 @ 0x55a0d7670000] Estimating duration from bitrate, this may be inaccurate",Deborshee Bhattacharya,sole_credited_voice_review_required
+Raag Mian Malhar & Ramdasi Malhar by Deborshee Bhattacharya/Raag Ramdasi Malhar/Raag Ramdasi Malhar.mp3.mp3,missing_lead_artist; metadata_duration_disagreement,"[mp3 @ 0x6243d28f4000] Estimating duration from bitrate, this may be inaccurate",Deborshee Bhattacharya,album_artist_review_required
+Raag Mian Malhar & Ramdasi Malhar by Satyasheel Deshpande/Raag Mian Malhar/Raag Mian Malhar.mp3.mp3,missing_lead_artist,,Satyasheel Deshpande,sole_credited_voice_review_required
+Raag Mian Malhar & Ramdasi Malhar by Satyasheel Deshpande/Raag Ramdasi Malhar/Raag Ramdasi Malhar.mp3.mp3,missing_lead_artist; metadata_duration_disagreement,"[mp3 @ 0x5a4de44ce000] Estimating duration from bitrate, this may be inaccurate",Satyasheel Deshpande,sole_credited_voice_review_required
+Raag Poorva & Gaud Malhar by Sameehan Kashalkar/Raag Gaud Malhar/Raag Gaud Malhar.mp3.mp3,missing_raag_label,,Sameehan Kashalkar,explicit_lead
+Raag Poorva & Gaud Malhar by Sameehan Kashalkar/Raag Poorva/Raag Poorva.mp3.mp3,missing_raag_label,,Sameehan Kashalkar,explicit_lead
+Raag Puriya & Bhimpalasi by Brajeshwar Mukherjee/Raag Bhimpalasi/Raag Bhimpalasi.mp3.mp3,missing_raag_label,,Brajeshwar Mukherjee,explicit_lead
+Raag Puriya & Bhimpalasi by Brajeshwar Mukherjee/Raag Puriya/Raag Puriya.mp3.mp3,missing_raag_label,,Brajeshwar Mukherjee,explicit_lead
+Raag Sawani & Bahar by Ulhas Kashalkar/Raag Bahar/Raag Bahar.mp3.mp3,missing_raag_label,,Ulhas Kashalkar,explicit_lead
+Raag Sawani & Bahar by Ulhas Kashalkar/Raag Sawani/Raag Sawani.mp3.mp3,missing_raag_label,,Ulhas Kashalkar,explicit_lead
+Raag Shree by Deborshee Bhattacharya/Raag Shree/Raag Shree.mp3.mp3,metadata_duration_disagreement,"[mp3 @ 0x5e81360af000] Estimating duration from bitrate, this may be inaccurate",Deborshee Bhattacharya,explicit_lead
+Raag Shree by Kaustuv Kanti Ganguli/Raag Shree/Raag Shree.mp3.mp3,missing_lead_artist,,Kaustuv Kanti Ganguli,sole_credited_voice_review_required
+Raag Todi by Kumar Gandharva/Raag Todi/Raag Todi.mp3.mp3,missing_lead_artist,,Kumar Gandharva,sole_credited_voice_review_required
+Subha Chale Sham Dhale by Ajoy Chakrabarty/Introduction about Ajoy Chakrabarty/Introduction about Ajoy Chakrabarty.mp3.mp3,missing_raag_label; missing_lead_artist,,Ajoy Chakrabarty,album_artist_review_required
+Subha Chale Sham Dhale by Ajoy Chakrabarty/Introductory speech by Ajoy Chakrabarty/Introductory speech by Ajoy Chakrabarty.mp3.mp3,missing_raag_label; missing_lead_artist,,Ajoy Chakrabarty,album_artist_review_required
+Subha Chale Sham Dhale by Ajoy Chakrabarty/Raga Lalit - Khayal/Raga Lalit - Khayal.mp3.mp3,missing_lead_artist,,Ajoy Chakrabarty,album_artist_review_required
+Subha Chale Sham Dhale by Ajoy Chakrabarty/Raga Shree - Khayal/Raga Shree - Khayal.mp3.mp3,missing_lead_artist,,Ajoy Chakrabarty,album_artist_review_required
+Subha Chale Sham Dhale by Ajoy Chakrabarty/Thumri in Piloo/Thumri in Piloo.mp3.mp3,missing_lead_artist,,Ajoy Chakrabarty,album_artist_review_required

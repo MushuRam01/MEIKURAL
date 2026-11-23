@@ -1,0 +1,71 @@
+
+## 2026-11-23 — AI system foundation
+
+- Scope: read-only audit of all Saraga recordings, architectural inventory decisions, and a bounded frozen-encoder setup/smoke test. No training, bulk feature extraction, relabelling, source cleanup, or dataset copying.
+- Environment: user-mentioned `.ruff_cache` is a Ruff cache, not a virtual environment; existing `.venv` is the usable Python environment. CUDA Torch 2.9.0+cu126 detects the RTX 4070. No administrator access is required; no secrets were read.
+- Storage: approximately 71 GiB free at start. Keep new model downloads/cache under ignored `AI_system/artifacts`; do not duplicate old STFT features.
+- Model choice: verified that `m-a-p/MERT-v2-30s` exists. Use its pinned revision `0c0c8c6f6e04dcc39d96f94e0be9978a74848906`, matching the architectural target, rather than substituting MERT-v1. Model licence is CC BY-NC 4.0; research setup only, commercial use requires reconsideration.
+- Audit: match audio to metadata by recording directory, not suffix stripping (`.mp3.mp3` exists). Preserve missing raag labels and explicit metadata identities; folder names never override JSON. Inventory every recording, not only the previous seven raags.
+- Audit outputs are discovery artifacts, not an approved training/split manifest. Do not assign OOD raags or pretend independent test coverage before the coverage report is examined.
+
+### Completed findings and implementation decisions
+
+- Full audit completed: 108 MP3 assets, 43.556966 hours, 93 labelled / 15 unlabelled, 61 supplied raag identities, all 108 fully decodable. 40 raags have only one labelled recording. No raw files were renamed, cleaned, copied, or edited; source size/mtime inventory unchanged.
+- No exact repeated MBIDs/file hashes/canonical PCM hashes and no similar-duration Chromaprint candidates found. This heuristic does not exclude excerpt/large-offset/time-stretch duplicates. Fingerprint comparisons are review evidence, not automatic musical identity decisions.
+- Missing lead flags on 46 assets are retained. For coverage only, report 62 explicit leads, 38 sole-Voice candidates and 8 album-artist candidates. Do not silently promote candidates to reviewed identities. All credited-musician grouping yields seven components, largest 75 assets; separate vocalist-disjoint claims from all-musician-disjoint claims.
+- Keep all records, all raag UUIDs and missing labels; no automatic exclusions from titles. Numeric annotation confidence and licence remain null. Existing tonic/pitch files may be diagnostics, never a raw-inference requirement.
+- Proposed new chunk start is 0 seconds, unlike old STFT negative starts, to match MERT right-padding mask semantics. Exact sample chunk index is a future block; approximately 10,398 windows would require 31.94 GB selected float16 tokens. No full extraction run.
+- Selected actual MERT-v2 blocks L4 and final L24 (zero-based hidden indices 3,23), explicitly reconciling the PDF layer-number ambiguity. This is an initial setting, not a validated raag-specific choice. No waveform RMS standardisation: model processor requires do_normalize=false; only attenuate peaks above 0.99 after resampling.
+- Installed Transformers 4.53.2, huggingface-hub 0.36.0, safetensors 0.7.0, PyArrow 22.0.0 and CUDA-matched torchaudio 2.9.0+cu126 in existing .venv; Torch 2.9.0+cu126 retained. pip check passed. No administrator access or .env access used.
+- Downloaded pinned 632,295,808-parameter safetensors checkpoint (2.53 GB); verified publisher SHA-256 and reviewed pinned model source before execution. Normal adapter loading is local-only with source/config/checkpoint integrity checks. No source audio or metadata uploaded.
+- Real 30-second CUDA smoke passed: selected tokens [2,750,1024], summary [4096], trajectory [30,2048], zero trainable weights; repeat summary error 0.0, peak allocated VRAM 2.519 GiB. One-second CPU forward passed, cosine against CUDA 0.999980807. No raag model was trained and no accuracy claim is made.
+- Five focused tests pass; Ruff and git diff whitespace checks pass. JSONL/CSV/Parquet row counts, completion SHA, unique IDs, fingerprint existence and all-unassigned roles/splits verified. Exact source/environment records and next-block planning are under AI_system/architechture.
+- Full audit was rerun after adding explicit vocal/album artist fields, ensuring published manifests match the final audit schema. Audit output directories remain discovery snapshots, not immutable experiment manifests; freeze a new version before experiment use.
+- Intentionally deferred: reviewed canonical performance registry, split/role enforcement, full feature cache, melody estimator, retrieval, temporal/open-set models, active-learning policy, consolidation, local LLM and deployment docs. Their interfaces, acceptance criteria, risks and unresolved assumptions are documented.
+
+## 2026-11-23 — Candidate additional dataset
+
+Inspected neerajaabhyankar/hindustani-raag-small at pinned revision 8011b282187167c37c17ea548280e39518674103. Metadata confirms 1,960 clips, 50 raags, 362 training video IDs and 50 test video IDs, no shared video IDs across supplied splits. Artist/offset fields absent; no claim of artist disjointness. Recommend logical registry integration with parent-video grouping and subclip-aware cross-Saraga duplicate checks, not blind merging. Supplied tonic stays diagnostic under raw-audio inference contract. Curated layer and third-party audio have distinct licence status. Saved metadata-only assessment in architecture/05 (actual directory spelling architechture); no audio downloaded or merged.
+
+## 2026-11-23 — Authorised additional-source integration
+
+- User authorised incorporation. Downloading pinned individual MP3 assets to a separate raw source directory, preserving Saraga and avoiding Parquet duplication.
+- Unified registry will preserve asset checksums, parent video IDs, supplied splits, source annotations and separate curated/audio licence fields. Only exact normalised name matches share a Saraga UUID initially; spelling aliases are proposed in configuration, not auto-approved.
+- Added arbitrary-offset subclip candidate search using Chromaprint anchor votes and Hamming verification; candidates conservatively constrain leakage groups. This remains heuristic, not a certificate of no duplicates. Supplied test protection propagates to any linked parent-video/candidate group.
+- Integration is not model fitting: learning_pool indicates candidate data role, with explicit fitting/reference eligibility false until reviewed experiment splits are generated. No automatic class expansion, training, feature extraction or encoder modification.
+
+### Integration completed and checked
+
+- Downloaded all 1,960 individual MP3s at the pinned revision (644,951,262 audio bytes); no duplicate Parquet payload. Full decode success 1,960/1,960; 11.685465 excerpt-hours. Source videos 412, supplied train/test clips 1,810/150.
+- Unified registry has 2,068 unique assets referencing Saraga and HF raw audio. JSONL/CSV/Parquet agree; completion hash 4f9d19987c082ff4a58d61852dd9677e5d80cb42d8227ed52875f201f7b01935. Saraga original manifest hash remains unchanged.
+- 19 exact-normalised label matches share Saraga UUIDs; 31 source-specific labels retained, with ten reviewable spelling proposals. 92 IDs remain provisional; do not claim 92 verified distinct raags.
+- Fingerprint screen found 58 candidates, including 38 cross-parent passage matches across 9 video-ID pairs, and zero cross-Saraga candidates. 511 conservative leakage components. No files deleted or matches silently confirmed. All test clips remain protected; no linked additional holdbacks detected.
+- Eight tests pass; lint/dependency/whitespace checks pass. Verified all paths, unique IDs, asset counts, hashes, group role homogeneity and test protection. No training/full encoder extraction or experiment eligibility granted. Results and reproduction commands are in architechture/06_merged_dataset_inventory.md.
+
+## 2026-11-23 — Authorised coherent dataset layout
+
+- User requested data/AI_sys/<raag>/<performance>/audio-and-related-files and delegated paths-vs-copy decision. Chose relative symbolic links: avoid duplicate audio storage, preserve provenance/source trees, and make normal decoder paths available. No hard links, source relocation or deletion. Raw backing trees must remain; linked files are read-only by convention.
+- Created 520 source-performance folders under 93 label folders, with 2,068 audio links and all 669 Saraga recording sidecars (2,737 total links). HF clips grouped by parent video. Missing labels retained in _unlabelled; unapproved aliases remain distinct.
+- Every performance has generated performance.json with full source metadata. Root manifest.jsonl preserves parent/leakage groups, source splits, evaluation roles and eligibility. All 150 supplied test clips remain protected; no independent-performance count or validated musical label claim is inferred from folder counts.
+- Config: AI_system/configs/dataset_view.json. Downstream canonical root is data/AI_sys; enumerate its manifest only, not raw plus view. Audit scripts continue to reference original source bytes.
+- Atomic staging build and checksum verification completed, then idempotent verification rerun. Manifest SHA-256 e5833c88255be2783c3e4451948cb9050664199e5ee706036607302424c8f3e8. Ten tests, Ruff and whitespace checks pass. No model changes, training, extraction, or audio copying/transcoding.
+- Updated AGENTS.md and architechture/07_coherent_dataset_layout.md with the storage decision, commands and explicit warning that deleting/moving raw independently breaks links and writing through links changes originals.
+
+## 2026-11-23 — Requested current-state execution check
+
+- Ran idempotent dataset-view verification (all 2,737 linked related-file checksums), ten focused tests, Ruff, pip check and whitespace check: all passed. Also checked every performance.json against original registry rows and role/eligibility preservation across all 2,068 assets.
+- Reran frozen MERT Saraga GPU/CPU smoke successfully. Independently decoded and encoded a 20-second learning-pool HF clip through its data/AI_sys symlink path; expected [2,500,1024] selected tokens, [4096] summary, [20,2048] trajectory, no annotated tonic used. No model fitting or prediction.
+- Did not rerun downloads, unchanged full decoding/fingerprint audits, or merge generation unnecessarily. No training/full extraction launched. Updated architecture index's stale split wording to acknowledge the 150 protected external clips while experiment training/validation assignments remain pending.
+- Exact results and next-block prerequisites: AI_system/architechture/08_current_state_check.md; machine-readable results under ignored artifacts/current_state. Remaining work is reviewed identities/splits, sample-exact chunks and resumable feature cache before retrieval/model evaluation.
+
+## 2026-11-23 — First pipeline stage implemented
+
+- User authorised final label/performer grouping, experiment splits, sample-exact chunk index and feature-cache implementation. Final rules/config in AI_system/configs/pipeline.json; source audio/view remains unchanged. Ten spelling aliases accepted as administrative metadata normalisation, not expert musical verification. Broad raags remain separate; 15 unlabelled assets stay outside supervised fitting.
+- All 108 Saraga principal identities are supported by explicit lead or concordant credited-voice/album metadata. Every credited musician MBID joins conservative split components. HF artist identities remain unknown; no guesses or falsely artist-disjoint combined claims. Primary Saraga-only and exploratory combined splits are explicit separate columns/eligibility flags.
+- Predeclared OOD calibration Durga/Deshkar from original training material only; final OOD Charukeshi/DarbariKanada entirely withheld. All 150 original supplied test clips remain protected across known, final-OOD and reserved-calibration-test roles.
+- Completed final full streaming sample count/index for all 2,068 files: 12,474 windows, zero-start, 30-second window/15-second stride, right-padding metadata, exact integer boundaries. Source hashes checked and snapshot frozen under artifacts/pipeline/stage1_v1; independent checks found no crossings for known Saraga artists, parent IDs, hashes or conservative components.
+- Primary labelled split 60 train/14 validation/19 test, with only 8 known validation and 1 known test examples (39 train concepts): unsuitable for a broad closed-set headline claim. Combined 1,465 train/259 validation/19 Saraga test/138 external-known test/100 OOD validation/66 final OOD/6 reserved/15 unlabelled, 61 train concepts. Separate incidental unseen evaluation scope is mandatory.
+- A synthetic equality test caught FFmpeg default -ac downmix amplification; replaced it with explicit arithmetic channel-mean pan before continuous resampling. An unpublished initial draft is archived as stage1_v1_initial_draft, never used for active features. JSON ffprobe parsing also handles MP3 channel metadata robustly.
+- Implemented content-addressed cache with pinned model/source/package/device/decoder identity, aligned zero-padded float16 tokens/trajectories, float32 summaries, validity masks/real durations, atomic writes/status-last, corruption refusal, negative insufficient-audio records, single-writer lock, 50-GiB quota and 10-GiB free reserve. All-hit resume avoids model load. No annotation tonic input.
+- Nineteen focused tests, Ruff, pip and whitespace checks pass. Two real CUDA windows cached; rerun hit both. One 20-second HF clip cached with 500/750 valid token frames and 20/30 valid trajectory steps; zero padding and feature SHA verified. Source protocol hashes match current implementation. No full extraction, model fitting, new encoder installation or active-learning update launched.
+- Finalised-block implementation commands and limits in AI_system/docs/stage1.md; architecture update 09 plus split coverage/verification under architechture/stage1; AGENTS.md updated. Next is user-launched bulk frozen-encoder extraction, then retrieval baseline; melody/reliability and learned models remain later blocks.

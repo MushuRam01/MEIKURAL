@@ -1,0 +1,21 @@
+{
+  "model_id": "m-a-p/MERT-v2-30s",
+  "revision": "0c0c8c6f6e04dcc39d96f94e0be9978a74848906",
+  "local_model_dir": "AI_system/artifacts/encoder/mert-v2-30s",
+  "allow_download": false,
+  "device": "auto",
+  "cuda_autocast_dtype": "bfloat16",
+  "sample_rate": 24000,
+  "maximum_seconds": 30,
+  "minimum_samples": 1025,
+  "silence_rms": 0.00001,
+  "peak_ceiling": 0.99,
+  "selected_layers_one_based": [4, 24],
+  "expected_hidden_size": 1024,
+  "expected_num_layers": 24,
+  "expected_frame_rate": 25,
+  "seed": 2026,
+  "trajectory_step_seconds": 1,
+  "summary_pooling": "per_layer_mean_population_std_concatenate_l2",
+  "level_policy": "attenuate_only_above_peak_ceiling_no_rms_standardization"
+}

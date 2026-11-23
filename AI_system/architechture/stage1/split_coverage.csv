@@ -1,0 +1,14 @@
+experiment,split,assets,groups,hours,known_evaluation_assets,unseen_evaluation_assets
+primary,excluded_missing_artist,1960,403,11.685465259444443,0,0
+primary,test,19,2,6.797177324444444,1,18
+primary,train,60,1,25.88886129472222,0,0
+primary,unlabelled_pool,15,1,4.818799728055556,0,0
+primary,validation,14,4,6.052127704722222,8,6
+combined,external_test,138,46,0.8190765983333333,138,0
+combined,ood_test,66,13,0.3986,0,66
+combined,ood_validation,100,18,0.5701999999999999,0,100
+combined,ood_validation_test_reserved,6,2,0.0334,0,6
+combined,test,19,2,6.797177324444444,4,15
+combined,train,1465,276,34.25498328916667,0,0
+combined,unlabelled_pool,15,1,4.818799728055556,0,0
+combined,validation,259,53,7.550194371388889,256,3
