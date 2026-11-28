@@ -1,6 +1,6 @@
 # MEIKURAL
 
-**V3 design:** [End-to-end musical intelligence architecture](AI_system_v3/README.md) — detailed models, LLM tools, unfamiliar-raag discovery, reviewed learning, diagrams and evaluation plan. V3 is a specification; the working application below remains V2.
+**V3 is implemented and ready for training:** [V3 guide](AI_system_v3/README.md) · [Training commands](AI_system_v3/docs/training.md) · [Implementation status](AI_system_v3/docs/implementation.md). Start the local V3 Studio with `.venv/bin/python3 AI_system_v3/run.py serve` at **http://127.0.0.1:8767**. Launch full preparation/training/basic evaluation with `bash AI_system_v3/scripts/train.sh`. Only bounded V3 mechanics checks have run; the trained demonstration below remains V2.
 
 **[Open Raag Studio v2 → http://127.0.0.1:8766](http://127.0.0.1:8766)**
 

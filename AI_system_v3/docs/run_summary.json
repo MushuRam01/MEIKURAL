@@ -1,0 +1,130 @@
+{
+  "date": "2026-11-29",
+  "status": "experimental_training_ready",
+  "main_profile": "raag_v3_001",
+  "full_training_started": false,
+  "registry": {
+    "identity": "5651bc97f41c5d6b82a0998f19feecd34e3c5af7d27898bbff304cfa5d6b6bee",
+    "assets": 1802,
+    "classes": 61,
+    "roles": {
+      "fit": 1450,
+      "selection": 136,
+      "calibration_fit": 113,
+      "development_unknown": 103
+    },
+    "group_roles": {
+      "fit": 332,
+      "selection": 28,
+      "calibration_fit": 29,
+      "development_unknown": 21
+    },
+    "policy_validation_groups": 0,
+    "release_audit_groups": 0,
+    "limitations": [
+      "Combined exploratory profile; HF artists unresolved",
+      "No independent policy/release-audit support; supported identity disabled",
+      "Original final/OOD and handpicked sources remain nonlearning"
+    ]
+  },
+  "model": {
+    "frozen_backbone": "pinned existing MERT-v2-30s",
+    "custom_parameters_at_61_classes": 18648046,
+    "ensemble_seeds": [
+      2026,
+      2027,
+      2028
+    ],
+    "encoder_finetuned": false
+  },
+  "automated_tests": {
+    "command": ".venv/bin/python3 -m pytest -q AI_system_v3/tests AI_system_v2/tests AI_system/tests",
+    "passed": 98,
+    "failed": 0,
+    "elapsed_seconds": 6.45
+  },
+  "bounded_cuda_smoke": {
+    "version": "smoke_1795905765414973392",
+    "fit_groups": 4,
+    "selection_groups": 2,
+    "labels": 2,
+    "epochs": 1,
+    "seeds": 1,
+    "model_parameters": 18632942,
+    "training_references": 4,
+    "selection_correct": 1,
+    "selection_known_groups": 2,
+    "selection_top1": 0.5,
+    "failures": 0,
+    "schema_valid": true,
+    "accepted_identity": null,
+    "scope": "Bounded real-data optimisation/reload/inference mechanics, not V3 accuracy",
+    "release_sha256": "a7696282ca292bc7a348c64ab6e629dd5f6178f0063b03c95d67a01d9d10d8e6"
+  },
+  "raw_audio_check": {
+    "duration_s": 12,
+    "derivation": "Read-only fitting-source excerpt, not independent evaluation",
+    "cold_raw_seconds": 4.715718362996995,
+    "raw_cached_ranking_and_identity_equal": true,
+    "schema_valid": true,
+    "pitch_tool_status": "ok",
+    "analysis_id": "fa54c953608fa1aea640b1e7",
+    "accepted_identity": null,
+    "frozen_encoder_device": "cuda",
+    "hierarchy_inference_device": "cpu"
+  },
+  "live_http_check": {
+    "main_profile_untrained": true,
+    "trained_profile": "isolated smoke fixture",
+    "upload_job_result_export": true,
+    "static_assets": true,
+    "host_and_token_refusals": true,
+    "source_range_status": 206,
+    "reference_wav": true,
+    "contour_points": 259,
+    "evidence_question": "deterministic",
+    "learning_default_off": true,
+    "accepted_identity": null,
+    "llm_transport": {
+      "controlled_http_fixture": true,
+      "requests": 2,
+      "read_only_tool_calls": 1,
+      "actual_qwen_model_run": false
+    }
+  },
+  "other_checks": {
+    "pip_check": "No broken requirements found",
+    "shell_syntax": "passed for both launchers",
+    "javascript_syntax": "passed",
+    "static_dom_bindings": "32 unique IDs, all 32 bound IDs present",
+    "ruff_check": "passed",
+    "ruff_format": "36 files already formatted",
+    "design_consistency": "11 JSON files, 81 local links, 3 schema/example pairs, 6 negative cases, 6 rendered diagrams, exact parameter count",
+    "git_whitespace": "passed",
+    "interactive_browser_visual_qa": false,
+    "browser_limitation": "Browser host unavailable"
+  },
+  "learning": {
+    "default_enabled": false,
+    "real_feedback_consolidated": false,
+    "tested": "Numeric distillation/fitting and controlled transaction/refusal fixtures; no active-learning benefit claim"
+  },
+  "not_run": [
+    "Full feature preparation and three-seed V3 fitting",
+    "Full cross-fitted novelty campaign",
+    "Final/OOD or handpicked V3 evaluation",
+    "Actual Qwen3-32B service/weights",
+    "Independent musical section/role/pitch validation",
+    "Full-performance throughput/VRAM benchmark"
+  ],
+  "limitations": [
+    "Smoke scores verify mechanics only and do not establish V3 accuracy",
+    "Main profile remains untrained; no random-weight fallback",
+    "Supported identity disabled without independent policy/audit roles",
+    "Structure/role/rhythm/quality outputs unavailable without independently reviewed task manifests",
+    "Automatic melody/Sa is experimental silver evidence",
+    "Novel groups are provisional; no automatic naming/promotion",
+    "Actual BF16 Qwen3-32B needs larger hardware than observed 12-GiB GPU",
+    "Fresh checkouts need the existing ignored corpus and frozen upstream artifacts in place"
+  ]
+}

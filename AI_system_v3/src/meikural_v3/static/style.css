@@ -1,0 +1,102 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #20323a;
+  background: #f4f5ef;
+  line-height: 1.55;
+}
+body {
+  margin: 0;
+}
+header,
+main,
+footer {
+  max-width: 1040px;
+  margin: auto;
+  padding: 28px;
+}
+header {
+  padding-top: 54px;
+}
+header > p:first-child {
+  letter-spacing: 0.18em;
+  color: #386d6b;
+  font-weight: 700;
+}
+h1 {
+  font-size: clamp(2.3rem, 6vw, 4rem);
+  margin: 0.2em 0;
+}
+h2 {
+  color: #285b59;
+}
+section {
+  background: white;
+  border: 1px solid #d6dfd7;
+  border-radius: 16px;
+  padding: 26px;
+  margin-bottom: 24px;
+}
+form {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+}
+label {
+  font-weight: 600;
+}
+input,
+select,
+button {
+  font: inherit;
+  padding: 12px;
+  border: 1px solid #99aba3;
+  border-radius: 8px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+button {
+  background: #285b59;
+  color: white;
+  cursor: pointer;
+  font-weight: 650;
+}
+button:disabled {
+  opacity: 0.5;
+}
+input:focus-visible,
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid #e5a34f;
+  outline-offset: 3px;
+}
+input[type="checkbox"] {
+  width: auto;
+}
+audio {
+  width: 100%;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f1f4f0;
+  padding: 16px;
+}
+li {
+  margin: 10px 0;
+}
+footer {
+  font-size: 0.9rem;
+  color: #526660;
+}
+[hidden] {
+  display: none !important;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #f4f7f2;
+  border-radius: 8px;
+}

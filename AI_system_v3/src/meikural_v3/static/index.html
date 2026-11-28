@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MEIKURAL V3 Studio</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header>
+      <p>MEIKURAL · V3</p>
+      <h1>Listen, compare, learn.</h1>
+      <p>Musical evidence and reviewed learning, with uncertainty in view.</p>
+      <p id="state" role="status">Loading system state…</p>
+    </header>
+    <main>
+      <section>
+        <h2>Analyse a performance</h2>
+        <form id="upload">
+          <label for="audio">Audio file</label
+          ><input
+            id="audio"
+            name="audio"
+            type="file"
+            accept="audio/*"
+            required
+          /><button>Analyse</button>
+        </form>
+        <p id="progress" aria-live="polite"></p>
+        <button id="cancel" type="button">Cancel current analysis</button
+        ><label for="saved">Saved analyses</label
+        ><select id="saved">
+          <option value="">Choose an analysis</option>
+        </select>
+      </section>
+      <section id="result" hidden>
+        <h2 id="summary">Evidence</h2>
+        <audio id="player" controls></audio>
+        <p id="decision"></p>
+        <h3>Raag candidates</h3>
+        <ol id="ranking"></ol>
+        <h3>Estimated lead-pitch timeline</h3>
+        <canvas
+          id="contour"
+          width="900"
+          height="240"
+          aria-label="Automatic pitch over time in Hz; click to seek playback"
+        ></canvas>
+        <p id="tonic"></p>
+        <p>
+          Pitch and Sa are automatic experimental estimates. Section and role
+          outputs require reviewed training annotations.
+        </p>
+        <h3>Musical observations</h3>
+        <ul id="evidence"></ul>
+        <p id="limitations"></p>
+        <a id="export" download>Download analysis JSON</a>
+        <h3>Ask about the evidence</h3>
+        <form id="question">
+          <label for="questionText">Question</label
+          ><input id="questionText" maxlength="4000" required /><label
+            ><input id="useLlm" type="checkbox" />Use configured local
+            LLM</label
+          ><button>Ask</button>
+        </form>
+        <pre id="answer"></pre>
+      </section>
+      <section>
+        <h2>Review and learning</h2>
+        <p>
+          Review is opt-in. Publishing a candidate starts replay training and
+          regression checks. Evaluation recordings cannot train.
+        </p>
+        <label><input id="enabled" type="checkbox" />Enable review</label>
+        <form id="review">
+          <label for="reviewer">Reviewer</label
+          ><input id="reviewer" required /><label for="label"
+            >Existing concept ID</label
+          ><input id="label" /><label for="newLabel"
+            >Or provisional new concept name</label
+          ><input id="newLabel" maxlength="100" /><button>
+            Stage whole-performance label
+          </button>
+        </form>
+        <p id="feedback" role="status"></p>
+        <form id="consolidate">
+          <label for="feedbackIds"
+            >Staged feedback IDs, separated by commas</label
+          ><input id="feedbackIds" required /><label
+            ><input id="authorised" type="checkbox" required />I authorise
+            candidate training and activation after checks pass</label
+          ><button>Consolidate reviewed labels</button>
+        </form>
+        <button id="observe" type="button">
+          Save this eligible observation for unfamiliar-pattern review
+        </button>
+        <p id="discovery"></p>
+        <details>
+          <summary>Release history</summary>
+          <ul id="releases"></ul>
+        </details>
+      </section>
+    </main>
+    <footer>
+      Experimental research profile. Untrained or unsupported tasks are shown as
+      unavailable. Scores are comparative.
+    </footer>
+    <script>
+      window.v3Token = "__TOKEN__";
+    </script>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
