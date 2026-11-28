@@ -197,3 +197,82 @@ def test_changed_decision_settings_cannot_reuse_old_calibration(tmp_path):
     cfg["decision"]["maximum_ood_false_known"] = 0.2
     with pytest.raises(ValueError, match="Calibration settings changed"):
         fit(cfg, "combined")
+
+
+@pytest.mark.parametrize(
+    "splits,groups,status,message",
+    [
+        (["validation"], ["parent-a"], "protected", "reserved role(s): validation"),
+        (
+            ["train", "validation"],
+            ["parent-a", "parent-b"],
+            "protected",
+            "reserved role(s): validation",
+        ),
+        (
+            ["train", "train"],
+            ["parent-a", "parent-b"],
+            "review_required",
+            "2 different recording groups",
+        ),
+        (
+            ["train"],
+            ["parent-a"],
+            "screened_learning_candidate",
+            "not certified independence",
+        ),
+    ],
+)
+def test_fingerprint_screen_explains_admission(
+    tmp_path, monkeypatch, splits, groups, status, message
+):
+    from ragsense.feedback.screen import screen
+
+    fp = tmp_path / "fingerprint.bin"
+    np.arange(4096, dtype="<u4").tofile(fp)
+    fingerprint = {"path": str(fp), "sha256": file_hash(fp)}
+    monkeypatch.setitem(
+        sys.modules,
+        "audit_saraga",
+        SimpleNamespace(
+            inspect_media=lambda *a: {
+                "decode_ok": True,
+                "audio_fingerprint": fingerprint,
+            }
+        ),
+    )
+    monkeypatch.setitem(
+        sys.modules, "merge_sources", SimpleNamespace(find_subclip=lambda *a: None)
+    )
+    records = {
+        str(i): {
+            "inventory_id": "source-" + str(i),
+            "audio_fingerprint": fingerprint,
+            "combined_split": split,
+            "leakage_group": group,
+        }
+        for i, (split, group) in enumerate(zip(splits, groups))
+    }
+    monkeypatch.setattr("ragsense.feedback.screen.inverted", lambda *a: {})
+    monkeypatch.setattr(
+        "ragsense.feedback.screen.tile_matches",
+        lambda *a: [
+            {"reference_index": i, "minimum_bit_error": 0.01, "tiles": 2}
+            for i in range(len(records))
+        ],
+    )
+    engine = SimpleNamespace(
+        origin=lambda path: {
+            "protected": False,
+            "learning_eligibility": "unregistered",
+            "file_checksum": "a" * 64,
+            "evidence_group": "new-parent",
+        },
+        external=None,
+        catalog=SimpleNamespace(records=records, allowed=lambda r: True),
+    )
+    result = screen(tmp_path / "query.mp3", engine, tmp_path / "screen")
+    assert result["status"] == status and message in result["reason"]
+    assert [m["experiment_split"] for m in result["matches"]] == splits
+    if status == "protected":
+        assert "source-" in result["reason"] and "cannot train" in result["reason"]

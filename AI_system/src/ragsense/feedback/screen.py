@@ -119,10 +119,30 @@ def screen(path, engine, folder):
                 "inventory_id": r["inventory_id"],
                 "evidence_group": group,
                 "protected": blocked,
+                "experiment_split": r.get("combined_split"),
                 "minimum_bit_error": hit["minimum_bit_error"],
                 "matching_tiles": hit["tiles"],
             }
         )
+    if protected:
+        blocked_matches = [m for m in matches if m["protected"]]
+        roles = sorted(
+            {m["experiment_split"] or "external evaluation" for m in blocked_matches}
+        )
+        sources = ", ".join(dict.fromkeys(m["inventory_id"] for m in blocked_matches))
+        reason = (
+            f"Audio fingerprint matches {len(blocked_matches)} protected source excerpt(s) "
+            f"in reserved role(s): {', '.join(roles)}. Matched sources: {sources}. "
+            "This recording cannot train the model without contaminating evaluation. "
+            "Keep the correction as a review record; use a separate learning recording."
+        )
+    elif len(groups) > 1:
+        reason = (
+            f"Audio fingerprint matches {len(groups)} different recording groups; "
+            "resolve their identities before learning."
+        )
+    else:
+        reason = "Conservative heuristic fingerprint screen; not certified independence"
     result = dict(
         identity,
         status="protected"
@@ -134,7 +154,7 @@ def screen(path, engine, folder):
         evidence_group=next(iter(groups))
         if groups and not protected
         else identity["evidence_group"],
-        reason="Conservative heuristic fingerprint screen; not certified independence",
+        reason=reason,
         audio_fingerprint=row["audio_fingerprint"],
     )
     save_json(folder / (identity["file_checksum"] + ".json"), result)
