@@ -1,0 +1,28 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.30", ranksep="0.48", fontname="DejaVu Sans", fontsize=18, labelloc=t];
+ node [shape=box, style="rounded,filled", fillcolor="#edf4ff", color="#8098b8", fontname="DejaVu Sans", fontsize=12, margin="0.16,0.11"];
+ edge [color="#5d6f86", arrowsize=0.7, fontname="DejaVu Sans", fontsize=10];
+
+ label="Open-world observation and reviewed learning lifecycle";
+ analysis [label="Analysis from pinned release\nQuality + known/novelty evidence"];
+ poor [label="Poor / ambiguous evidence\nRequest better passage or defer",fillcolor="#fff1d5"];
+ identity [label="Source/protection admission\nProtected → evaluation only; never learning",fillcolor="#ffe4e8"];
+ observe [label="Eligible + explicit opt-in\nPersist unresolved parent-level observation"];
+ cluster_graph [label="Mutual 10-NN graph + cutoff + stability\n≥5 parents / ≥2 reviewed artists to suggest concept"];
+ provisional [label="Provisional group with stable ID\nNot a verified new raag"];
+ review [label="Human review\nKnown / new / merge / split / mixture / noise / defer"];
+ staged [label="Staged reviewed evidence\nProvenance, task scope and permission checks"];
+ auth [label="Explicit consolidation authorisation\nBase-release guard + withdrawal recheck",fillcolor="#fff1d5"];
+ fit [label="Inactive candidate fit\n75% old replay / 25% new; optional distillation"];
+ gate [label="Regression + new-concept tests + recalibration\nReindex all dependent memory if embedding changed"];
+ active [label="Authorised atomic activation\nVersioned bundle + history",fillcolor="#e4f4eb"];
+ fail [label="Failed candidate retained inactive\nCurrent model unchanged",fillcolor="#ffe7dd"];
+ rollback [label="Rollback / withdrawal\nAffected weights need clean retrain or unaffected release"];
+ analysis -> poor [label="inadequate"];
+ analysis -> identity [label="unfamiliar or review-worthy"];
+ identity -> observe [label="eligible"];
+ observe -> cluster_graph -> provisional -> review -> staged -> auth -> fit -> gate;
+ gate -> active [label="pass"];
+ gate -> fail [label="fail"];
+ active -> rollback; active -> analysis [label="next observations",style=dashed];
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": "v3.analysis.0.1",
+  "synthetic": true,
+  "analysis_id": "synthetic:analysis_01",
+  "release_id": "synthetic:release_01",
+  "input_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "duration_s": 120,
+  "protected": true,
+  "permissions": {
+    "fit": false,
+    "reference_memory": false,
+    "discovery_memory": false
+  },
+  "decision": {
+    "state": "known_candidate_unvalidated",
+    "accepted_identity": null,
+    "calibrated_confidence": null,
+    "calibration_scope": null,
+    "reasons": [
+      "Synthetic example only; no V3 model was run.",
+      "Independent calibration support is unavailable."
+    ]
+  },
+  "ranking": [
+    {
+      "concept_id": "synthetic:known_a",
+      "display_name": "Synthetic candidate A",
+      "comparative_score": 0.37,
+      "support_tier": "known_provisional",
+      "training_parent_groups": 3
+    },
+    {
+      "concept_id": "synthetic:known_b",
+      "display_name": "Synthetic candidate B",
+      "comparative_score": 0.28,
+      "support_tier": "known_provisional",
+      "training_parent_groups": 2
+    }
+  ],
+  "segments": [
+    {
+      "span": {
+        "start_s": 0,
+        "end_s": 30
+      },
+      "axis": "section",
+      "label": "alap",
+      "status": "automatic",
+      "evidence_ids": [
+        "synthetic:evidence_01"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "synthetic:evidence_01",
+      "claim_type": "model_estimate",
+      "measurement": "Hypothetical section label; not measured audio.",
+      "span": {
+        "start_s": 0,
+        "end_s": 30
+      },
+      "value": "alap",
+      "units": null,
+      "source_id": "synthetic:input_01",
+      "release_id": "synthetic:release_01",
+      "quality": "unreviewed"
+    }
+  ],
+  "explanation": {
+    "summary": "Synthetic illustration of a candidate with insufficient calibration.",
+    "claims": [
+      {
+        "text": "The synthetic example contains an unreviewed section hypothesis.",
+        "claim_type": "hypothesis",
+        "evidence_ids": [
+          "synthetic:evidence_01"
+        ]
+      }
+    ],
+    "limitations": [
+      "All labels, scores and timestamps in this file are illustrative."
+    ],
+    "next_action": "inspect_evidence"
+  }
+}

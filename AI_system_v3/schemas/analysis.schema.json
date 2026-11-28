@@ -1,0 +1,436 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://meikural.local/schemas/analysis.schema.json",
+  "title": "Proposed V3 analysis contract",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "v3.analysis.0.1"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "analysis_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "release_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "duration_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "protected": {
+      "type": "boolean"
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fit": {
+          "type": "boolean"
+        },
+        "reference_memory": {
+          "type": "boolean"
+        },
+        "discovery_memory": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "fit",
+        "reference_memory",
+        "discovery_memory"
+      ]
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "analysis_failed",
+            "insufficient_evidence",
+            "ambiguous_or_mixed",
+            "unfamiliar_candidate",
+            "known_candidate_unvalidated",
+            "ambiguous_known",
+            "supported_known"
+          ]
+        },
+        "accepted_identity": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "calibrated_confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "calibration_scope": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "state",
+        "accepted_identity",
+        "calibrated_confidence",
+        "calibration_scope",
+        "reasons"
+      ]
+    },
+    "ranking": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "concept_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "comparative_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "support_tier": {
+            "enum": [
+              "known_supported",
+              "known_provisional",
+              "knowledge_only"
+            ]
+          },
+          "training_parent_groups": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "concept_id",
+          "display_name",
+          "comparative_score",
+          "support_tier",
+          "training_parent_groups"
+        ]
+      }
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "span": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "start_s": {
+                "type": "number",
+                "minimum": 0
+              },
+              "end_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "start_s",
+              "end_s"
+            ]
+          },
+          "axis": {
+            "enum": [
+              "section",
+              "role",
+              "rhythm"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "automatic",
+              "reviewed",
+              "unavailable"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            }
+          }
+        },
+        "required": [
+          "span",
+          "axis",
+          "label",
+          "status",
+          "evidence_ids"
+        ]
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "claim_type": {
+            "enum": [
+              "measured",
+              "model_estimate",
+              "reviewed_annotation",
+              "theory_statement",
+              "hypothesis"
+            ]
+          },
+          "measurement": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "span": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "start_s": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "end_s": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "start_s",
+                  "end_s"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "value": {
+            "type": [
+              "number",
+              "string",
+              "boolean",
+              "null"
+            ]
+          },
+          "units": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "release_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "quality": {
+            "enum": [
+              "unreviewed",
+              "automatic",
+              "reviewed",
+              "unavailable"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "claim_type",
+          "measurement",
+          "span",
+          "value",
+          "units",
+          "source_id",
+          "release_id",
+          "quality"
+        ]
+      }
+    },
+    "explanation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "claim_type": {
+                "enum": [
+                  "measured",
+                  "model_estimate",
+                  "reviewed_annotation",
+                  "theory_statement",
+                  "hypothesis"
+                ]
+              },
+              "evidence_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                }
+              }
+            },
+            "required": [
+              "text",
+              "claim_type",
+              "evidence_ids"
+            ]
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "next_action": {
+          "enum": [
+            "none",
+            "inspect_evidence",
+            "request_review",
+            "request_better_audio",
+            "defer"
+          ]
+        }
+      },
+      "required": [
+        "summary",
+        "claims",
+        "limitations",
+        "next_action"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "synthetic",
+    "analysis_id",
+    "release_id",
+    "input_sha256",
+    "duration_s",
+    "protected",
+    "permissions",
+    "decision",
+    "ranking",
+    "segments",
+    "evidence",
+    "explanation"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "state": {
+                "const": "supported_known"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "accepted_identity": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "accepted_identity": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "protected": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "permissions": {
+            "properties": {
+              "fit": {
+                "const": false
+              },
+              "reference_memory": {
+                "const": false
+              },
+              "discovery_memory": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "status": "exact_for_proposed_modules_not_a_fitted_model",
+  "reference_classes": 61,
+  "custom_parameters_per_member": 18648046,
+  "custom_parameters_three_members": 55944138,
+  "modules": {
+    "acoustic_projection": 393600,
+    "melody_stem": 152192,
+    "rhythm_stem": 131648,
+    "fusion_gate": 3468,
+    "modality_embeddings": 1152,
+    "local_transformer": 10646784,
+    "performance_transformer": 7097856,
+    "embedding_projection": 99072,
+    "phrase_and_performance_pool": 770,
+    "section_head": 50312,
+    "role_head": 50570,
+    "boundary_head": 770,
+    "rhythm_head": 2310,
+    "quality_head": 1925,
+    "known_class_weights": 15616,
+    "cosine_log_scale": 1
+  },
+  "transformer_parameters_per_layer_formula": "12*d_model^2 + 13*d_model; biased QKV/out/FFN and two affine layer norms; RoPE has zero parameters",
+  "excluded": [
+    "pretrained backbone checkpoint and frontend",
+    "nonlearned tonic proposal/DTW/novelty calibration",
+    "optional backbone adapters",
+    "LLM",
+    "optimizer states"
+  ],
+  "count_method": "PyTorch meta-device module shapes; no model inference or training",
+  "adapter_query_value_four_layers_rank8_parameters": 131072,
+  "checkpoint_counts_are_not_runtime_encoder_counts": true
+}

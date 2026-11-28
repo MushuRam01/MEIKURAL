@@ -1,0 +1,27 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.30", ranksep="0.48", fontname="DejaVu Sans", fontsize=18, labelloc=t];
+ node [shape=box, style="rounded,filled", fillcolor="#edf4ff", color="#8098b8", fontname="DejaVu Sans", fontsize=12, margin="0.16,0.11"];
+ edge [color="#5d6f86", arrowsize=0.7, fontname="DejaVu Sans", fontsize=10];
+
+ label="Runtime and release deployment — proposed local research profile";
+ ui [label="Browser Studio\n127.0.0.1:8767\nUpload / timeline / evidence / review",fillcolor="#e4f4eb"];
+ api [label="API + schema/Host/token checks\nOpaque asset IDs; no arbitrary LLM paths"];
+ jobs [label="Durable queue + one default worker\nLeases / cancellation / quotas / progress"];
+ audio [label="Audio + feature worker\nCPU melody/rhythm; GPU frozen encoder"];
+ model [label="Perception + decision + exact evidence search\nRequest pins one immutable release"];
+ llm [label="Isolated Qwen service\n127.0.0.1:8768\nBounded tools; network egress off",fillcolor="#efe6ff"];
+ sqlite [label="SQLite registry / reviews / jobs / knowledge\nRole-aware transactions + append-only release history"];
+ files [label="Ignored content-addressed artifacts\nFeatures / analyses / uploads / checkpoints\nAtomic payloads and complete markers"];
+ train [label="Explicit authorised training job\nSeparate GPUs / experiment snapshots / replay"];
+ audit [label="Frozen-policy calibration + release audit\nNumerical, role and grounding gates",fillcolor="#fff1d5"];
+ bundle [label="Immutable release bundle\nWeights + protocols + labels + memory + policy + receipts"];
+ pointer [label="Atomic active pointer\nRollback with withdrawn-evidence checks",fillcolor="#e4f4eb"];
+ ui -> api -> jobs -> audio -> model;
+ model -> llm [label="typed evidence"];
+ llm -> model [label="allowlisted tools",style=dashed];
+ model -> files; api -> sqlite; jobs -> sqlite;
+ train -> files; train -> audit -> bundle -> pointer;
+ pointer -> model [label="next request only",style=dashed];
+ sqlite -> train [label="authorised eligible snapshot"];
+ bundle -> files;
+}

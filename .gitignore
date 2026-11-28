@@ -41,3 +41,6 @@ AI_system/artifacts/
 # Second-generation models, caches, user audio and feedback
 AI_system_v2/artifacts/
 AI_system_v2/presentation/.build/
+
+# Third-generation generated data, weights, uploads and local previews
+AI_system_v3/artifacts/

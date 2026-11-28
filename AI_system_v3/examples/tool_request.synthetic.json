@@ -1,0 +1,11 @@
+{
+  "call_id": "synthetic:call_01",
+  "tool": "inspect_interval",
+  "arguments": {
+    "analysis_id": "synthetic:analysis_01",
+    "start_s": 0,
+    "end_s": 30,
+    "measurement": "pitch",
+    "refine": false
+  }
+}

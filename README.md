@@ -1,5 +1,7 @@
 # MEIKURAL
 
+**V3 design:** [End-to-end musical intelligence architecture](AI_system_v3/README.md) — detailed models, LLM tools, unfamiliar-raag discovery, reviewed learning, diagrams and evaluation plan. V3 is a specification; the working application below remains V2.
+
 **[Open Raag Studio v2 → http://127.0.0.1:8766](http://127.0.0.1:8766)**
 
 A local workspace for raag candidates, pitch and movement evidence, playable reference passages and reviewed model updates.

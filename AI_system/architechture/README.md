@@ -36,3 +36,7 @@ Small tracked reports live in `inventory/`. Full local inventory and model artif
 18. **[Current target AI architecture and full build order](16_target_ai_architecture.md)** — proposed redesign; existing frozen experiments retained.
 
 19. **[Implemented end-to-end research prototype, fitting/evaluation and remaining gates](17_system_implementation.md)** — current application entry: `../README.md`.
+
+20. [Repository review and discussion directions for V3](18_v3_repository_review.md) — generation comparison, support constraints and open scope; no V3 model selected.
+
+21. [V3 musical intelligence target](19_v3_product_target.md) — user requirements for familiar/unfamiliar raags, structural evidence and learning; implementation choices remain open.

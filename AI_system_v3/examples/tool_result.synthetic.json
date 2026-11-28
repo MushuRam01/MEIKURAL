@@ -1,0 +1,14 @@
+{
+  "call_id": "synthetic:call_01",
+  "tool": "inspect_interval",
+  "analysis_id": "synthetic:analysis_01",
+  "release_id": "synthetic:release_01",
+  "scope": "evaluation_nonlearning",
+  "status": "unavailable",
+  "evidence": [],
+  "limitations": [
+    "Synthetic envelope; no audio measurement has been performed."
+  ],
+  "error_code": "synthetic_no_measurement",
+  "data": null
+}
