@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MEIKURAL · Raag evidence</title>
+    <meta name="meikural-token" content="__TOKEN__" />
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>MEIKURAL</h1>
+          <div class="brand-subtitle">Raag evidence workspace</div>
+        </div>
+        <div class="session-status">
+          <span class="status-dot" aria-hidden="true"></span
+          ><span id="connection">Connecting…</span
+          ><span id="version" class="pill">Loading model…</span>
+        </div>
+      </header>
+      <section class="hero" aria-label="Welcome">
+        <div>
+          <p class="eyebrow">Explore the music. Inspect the evidence.</p>
+          <h2>Listen beyond a label.</h2>
+          <p>
+            Choose a performance, follow its raag candidates through time, and
+            compare the passages behind each result.
+          </p>
+        </div>
+        <svg class="wave-mark" viewBox="0 0 240 100" aria-hidden="true">
+          <path
+            d="M10 50h15m10-15v30m15-47v64m15-37v10m15-50v90m15-72v54m15-39v24m15-49v74m15-58v42m15-30v18m15-44v70m15-53v36m15-25v14m10-7h15"
+          />
+        </svg>
+      </section>
+      <div class="overview" aria-label="Workspace overview">
+        <div>
+          <span class="metric-label">Candidate raags</span
+          ><strong id="class-count">—</strong><span>in the active model</span>
+        </div>
+        <div>
+          <span class="metric-label">Recent analyses</span
+          ><strong id="recent-count">—</strong><span>ready to inspect</span>
+        </div>
+        <div>
+          <span class="metric-label">Learning</span
+          ><strong id="learning-status">Off</strong
+          ><span>you control every update</span>
+        </div>
+      </div>
+      <div class="warning" role="note">
+        Experimental: measured recognition accuracy is weak. Candidate scores
+        are not verified musical identity. Pitch/phrase evidence and unknown
+        rejection have limited validation.
+      </div>
+      <nav class="workspace-nav" role="tablist" aria-label="Workspace">
+        <button
+          id="tab-analyse"
+          role="tab"
+          aria-controls="panel-analyse"
+          aria-selected="true"
+          tabindex="0"
+          data-tab="analyse"
+        >
+          Analyse audio
+        </button>
+        <button
+          id="tab-saved"
+          role="tab"
+          aria-controls="panel-saved"
+          aria-selected="false"
+          tabindex="-1"
+          data-tab="saved"
+        >
+          Saved analyses
+        </button>
+        <button
+          id="tab-learning"
+          role="tab"
+          aria-controls="panel-learning"
+          aria-selected="false"
+          tabindex="-1"
+          data-tab="learning"
+        >
+          Review &amp; learning
+        </button>
+      </nav>
+      <div class="activity" aria-live="polite">
+        <p id="progress" role="status"></p>
+        <p id="error" class="error" role="alert"></p>
+      </div>
+      <div
+        id="panel-analyse"
+        class="workspace-panel"
+        role="tabpanel"
+        aria-labelledby="tab-analyse"
+      >
+        <section class="card">
+          <p class="eyebrow">01 / Your audio</p>
+          <h2>Analyse a performance</h2>
+          <label class="upload-zone" for="upload"
+            ><strong>Choose an audio file</strong
+            ><span>MP3, WAV, FLAC and other supported audio formats</span
+            ><input id="upload" type="file" accept="audio/*,.mp4"
+          /></label>
+          <p id="selected-file" class="selected-file">No audio selected yet.</p>
+          <details class="advanced-input">
+            <summary>Use a path on this computer</summary>
+            <label for="path">Local audio path</label
+            ><input
+              id="path"
+              type="text"
+              placeholder="/path/to/performance.mp3"
+            />
+          </details>
+          <label class="inline option"
+            ><input id="melody" type="checkbox" />Include experimental melody,
+            Sa and phrase comparisons
+            <span class="muted">Adds processing time</span></label
+          >
+          <div class="row">
+            <button id="analyse">Analyse audio</button
+            ><span class="muted"
+              >Audio only; no raag, artist or tonic input required.</span
+            >
+          </div>
+        </section>
+        <section id="result" class="card" hidden>
+          <p class="eyebrow">02 / Your evidence</p>
+          <h2 id="result-title">Result</h2>
+          <p id="explanation"></p>
+          <div class="row">
+            <span id="decision" class="pill"></span
+            ><span id="coverage" class="muted"></span>
+          </div>
+          <p class="muted">
+            The leading classifier candidate is shown even when the decision
+            abstains. A duration-constrained decoder is experimental; changing
+            labels do not prove a mixed raag.
+          </p>
+          <audio id="input-audio" controls preload="metadata"></audio>
+          <div class="grid">
+            <div>
+              <h3>Overall candidate ranking</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Raag</th>
+                    <th>Model score</th>
+                  </tr>
+                </thead>
+                <tbody id="ranking"></tbody>
+              </table>
+            </div>
+            <div>
+              <h3>Musical evidence</h3>
+              <div id="music"></div>
+            </div>
+          </div>
+          <h3>Score timeline</h3>
+          <img
+            id="plot"
+            alt="Timeline of comparative model scores and overall candidate ranking"
+          />
+          <div class="row">
+            <a id="download" class="button">Download evidence JSON</a
+            ><a id="plot-download">Open plot</a>
+          </div>
+          <details>
+            <summary>Interval decisions and unresolved evidence</summary>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Interval</th>
+                    <th>Decision</th>
+                    <th>Candidate</th>
+                  </tr>
+                </thead>
+                <tbody id="timeline"></tbody>
+              </table>
+            </div>
+          </details>
+          <details>
+            <summary>Playable retrieved reference passages</summary>
+            <p class="muted">
+              Similar training examples, not independent proof of a raag.
+              References exclude the same known checksum/parent group.
+            </p>
+            <div id="references"></div>
+          </details>
+          <details>
+            <summary>Experimental source-phrase comparisons</summary>
+            <div id="phrases"></div>
+          </details>
+        </section>
+      </div>
+      <div
+        id="panel-learning"
+        class="workspace-panel"
+        role="tabpanel"
+        aria-labelledby="tab-learning"
+        hidden
+      >
+        <section class="card">
+          <p class="eyebrow">Reviewed changes, reversible versions</p>
+          <h2>Review and controlled learning</h2>
+          <p id="review-context" class="context-note">
+            Open an analysis first, then return here to review it.
+          </p>
+          <label class="inline"
+            ><input id="learning" type="checkbox" />Enable an opt-in learning
+            review pool</label
+          >
+          <p class="muted">
+            Feedback is staged. Evaluation/calibration/quarantined material
+            cannot become learning evidence through this interface. New audio
+            requires a duplicate screen. A consolidation retrains a candidate
+            small model, recalibrates and checks old development performance
+            before publication.
+          </p>
+          <div class="grid">
+            <div>
+              <label
+                >Reviewer<input
+                  id="reviewer"
+                  type="text"
+                  placeholder="Your name" /></label
+              ><label
+                >Feedback kind<select id="kind">
+                  <option value="raag">Raag label for an interval</option>
+                  <option value="sa">Human tonic observation</option>
+                  <option value="feature">
+                    Musical feature / correction note
+                  </option>
+                  <option value="unsure">Unsure — do not learn a label</option>
+                </select></label
+              >
+              <div data-feedback-kind="raag">
+                <label>Raag concept<select id="label"></select></label
+                ><label
+                  >Or explicit provisional new concept name<input
+                    id="new-label"
+                    type="text"
+                    placeholder="Optional; never automatically validated"
+                /></label>
+                <div class="row">
+                  <label
+                    >Start seconds<input
+                      id="start"
+                      type="number"
+                      min="0"
+                      value="0" /></label
+                  ><label
+                    >End seconds<input id="end" type="number" min="0"
+                  /></label>
+                </div>
+              </div>
+              <div data-feedback-kind="sa" hidden>
+                <label
+                  >Human Sa (Hz, only for tonic feedback)<input
+                    id="sa"
+                    type="number"
+                    min="30"
+                    max="1000"
+                /></label>
+              </div>
+              <label>Notes<textarea id="notes" rows="2"></textarea></label
+              ><button id="stage" class="secondary" disabled>
+                Stage feedback for current analysis
+              </button>
+            </div>
+            <div>
+              <h3>Staged feedback</h3>
+              <div id="staged"></div>
+              <label class="inline"
+                ><input id="authorise" type="checkbox" />I authorise
+                consolidation of the selected feedback.</label
+              ><button id="consolidate">Build candidate learning release</button
+              ><button id="withdraw" class="secondary">
+                Withdraw selected feedback
+              </button>
+              <p class="muted">
+                A failed admission or regression gate leaves the active release
+                unchanged. Tonic/feature notes remain review records; they do
+                not automatically become gold annotations.
+              </p>
+              <h3>Published versions / rollback</h3>
+              <select id="releases"></select
+              ><label class="inline"
+                ><input id="rollback-auth" type="checkbox" />I authorise
+                rollback to the selected published version.</label
+              ><button id="rollback" class="secondary">
+                Activate selected version
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div
+        id="panel-saved"
+        class="workspace-panel"
+        role="tabpanel"
+        aria-labelledby="tab-saved"
+        hidden
+      >
+        <section class="card">
+          <p class="eyebrow">Return to a performance</p>
+          <h2>Saved analyses and useful next reviews</h2>
+          <div class="grid">
+            <div id="history" class="history-list"></div>
+            <div id="acquisition" class="history-list"></div>
+          </div>
+          <details>
+            <summary>Model, calibration and annotation diagnostics</summary>
+            <pre id="diagnostics"></pre>
+            <button id="review-annotations" class="secondary">
+              Show annotation review queue
+            </button>
+            <pre id="annotation-review"></pre>
+          </details>
+        </section>
+      </div>
+      <footer>
+        MEIKURAL research preview
+        <span>Local audio · Traceable evidence · Controlled learning</span>
+      </footer>
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

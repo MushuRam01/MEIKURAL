@@ -32,3 +32,8 @@ Thumbs.db
 
 # AI-native generated artifacts
 AI_system/artifacts/
+
+# Temporary LaTeX build intermediates
+/play_tmp/*.aux
+/play_tmp/*.log
+/play_tmp/*.out

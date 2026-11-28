@@ -1,0 +1,62 @@
+{
+  "version": "system_v3",
+  "output_root": "AI_system/artifacts/system/system_v3",
+  "retrieval_config": "AI_system/configs/retrieval_handpicked_v2.json",
+  "handpicked_config": "AI_system/configs/handpicked_v2.json",
+  "experiment": "combined",
+  "device": "auto",
+  "seed": 2026,
+  "cpu_threads": 8,
+  "training": {
+    "epochs": 60,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 0.1,
+    "feature_clip": 8.0,
+    "scale_floor": 0.0001,
+    "selection_fraction": 0.5,
+    "method": "ridge",
+    "ridge_penalties": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ]
+  },
+  "decision": {
+    "maximum_ood_false_known": 0.1,
+    "minimum_calibration_groups": 10,
+    "minimum_class_parent_groups": 2,
+    "timeline_seconds": 5.0,
+    "switch_penalty": 1.5,
+    "minimum_state_seconds": 15.0,
+    "ambiguity_margin": 0.1
+  },
+  "melody": {
+    "sample_rate": 44100,
+    "hop_size": 256,
+    "frame_size": 2048,
+    "block_seconds": 20.0,
+    "min_frequency": 65.0,
+    "max_frequency": 1200.0,
+    "min_tonic": 65.0,
+    "max_tonic": 500.0,
+    "voicing_threshold": 0.0,
+    "maximum_tonic_observations": 12,
+    "tonic_cluster_cents": 50.0,
+    "minimum_match_seconds": 2.0,
+    "maximum_match_seconds": 20.0,
+    "dtw_band_fraction": 0.2,
+    "trusted_gold_manifest": null
+  },
+  "feedback": {
+    "enabled": false,
+    "minimum_free_gib": 10,
+    "maximum_upload_mib": 2048,
+    "maximum_regression_drop": 0.02
+  },
+  "ui": {
+    "host": "127.0.0.1",
+    "port": 8765
+  }
+}

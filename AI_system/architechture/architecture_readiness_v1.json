@@ -1,0 +1,1417 @@
+{
+  "version": "architecture_readiness_v1",
+  "stage_recordings_sha256": "51e5b3f15036e03000657c434c579a572667a40063e5ee68a6af88bfabff669e",
+  "feature_protocol": "b9e0ead2618bde6591cc66e850483da97d7a1f2829b8c9cdfe86ca83dcb8cba4",
+  "protection": {
+    "path": "AI_system/artifacts/handpicked/handpicked_v2/protection.json",
+    "sha256": "677b3e1aba446050a1b1c18d26eb24906be33e3798d0de4a42ba2b2bcf5c1898"
+  },
+  "sources": {
+    "neerajaabhyankar/hindustani-raag-small": {
+      "assets": 1960,
+      "parents": 412,
+      "evidence_groups": 403,
+      "hours": 11.685465259444443,
+      "median_duration_s": 20.04,
+      "unknown_principal_assets": 1960,
+      "null_asset_licenses": 1960
+    },
+    "saraga_hindustani_1.5": {
+      "assets": 108,
+      "parents": 108,
+      "evidence_groups": 108,
+      "hours": 43.55696605194444,
+      "median_duration_s": 1028.767347,
+      "unknown_principal_assets": 0,
+      "null_asset_licenses": 108
+    }
+  },
+  "class_support_summary": {
+    "all_saraga": {
+      "concepts": 61,
+      "single_evidence_group_classes": 40,
+      "classes_at_least_two_known_principals": 19,
+      "classes_at_least_three_known_principals": 7,
+      "classes_no_known_principal": 0
+    },
+    "primary_training": {
+      "concepts": 39,
+      "single_evidence_group_classes": 26,
+      "classes_at_least_two_known_principals": 12,
+      "classes_at_least_three_known_principals": 5,
+      "classes_no_known_principal": 0
+    },
+    "combined_training": {
+      "concepts": 61,
+      "single_evidence_group_classes": 11,
+      "classes_at_least_two_known_principals": 12,
+      "classes_at_least_three_known_principals": 5,
+      "classes_no_known_principal": 22
+    }
+  },
+  "class_support": {
+    "all_saraga": [
+      {
+        "concept_id": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+        "name": "Jog",
+        "assets": 3,
+        "evidence_groups": 3,
+        "known_principal_artists": 3,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "0b3bbf97-0ec3-41da-add4-722d87329ec3",
+        "name": "Madhukauns",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "0e170dd7-1006-40ea-b8ce-18f406a09b58",
+        "name": "Gauri",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "0e57e441-ccee-4df2-9874-949a653714ef",
+        "name": "Hameer",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "179a85b3-ab72-4316-96e5-4e9e408639d7",
+        "name": "Bibhas",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "1b05a564-059f-445b-b325-cf26318367e3",
+        "name": "Miya malhar",
+        "assets": 3,
+        "evidence_groups": 3,
+        "known_principal_artists": 3,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "1c1edb27-2f3e-49ab-9f91-3a113b4ba135",
+        "name": "Gawti",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "1e7de02f-e77f-405a-a033-f31117aaf955",
+        "name": "Bhairav",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "23511a96-eb43-4d9c-ad70-491d356071b6",
+        "name": "Dhani",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "24a85738-02e8-4b0e-9098-926f57c19a50",
+        "name": "Bhimpalas",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "27b5ec64-1c40-41f6-8324-023bc54fd90d",
+        "name": "Triveni gauri",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "3b18e6fe-5ea0-4326-8d3d-c1fbcbe1cc9e",
+        "name": "Sohini",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+        "name": "Marwa",
+        "assets": 3,
+        "evidence_groups": 3,
+        "known_principal_artists": 3,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "40dbe1db-858f-4366-bef8-9076eb67340d",
+        "name": "Shuddh sarang",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "410c8cc9-4432-4576-a5b6-f9830575a0e3",
+        "name": "Komal rishabh asavari",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "46997b02-f09c-4969-8138-4e1861f61967",
+        "name": "Shree",
+        "assets": 5,
+        "evidence_groups": 5,
+        "known_principal_artists": 4,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "48b37bed-e847-4882-8a01-5c721e07f07d",
+        "name": "Yaman kalyan",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "4c2fc9cf-7f02-4afb-a60e-cf9f7c12f2ae",
+        "name": "Chandrakauns",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "54c4214c-05b9-4acc-8f77-6d5786e43a2e",
+        "name": "Marubihag",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "5688eac9-1196-4baf-ba57-c96bab414022",
+        "name": "Bahar",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "62b79291-73b0-4c77-a353-0f8bc6ed8362",
+        "name": "Des",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "64e5fb9e-5569-4e80-8e6c-f543af9469c7",
+        "name": "Malkauns",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "6f13484e-6fdd-402d-baf3-3835835454d0",
+        "name": "Todi",
+        "assets": 3,
+        "evidence_groups": 3,
+        "known_principal_artists": 3,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "747969d2-97d9-4acf-82cb-8811171ddef9",
+        "name": "Jogia",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "7591faad-e68a-4550-b675-8082842c6056",
+        "name": "Bageshree",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "7a2f147b-5914-44bf-afb4-745631f1fe11",
+        "name": "Lalit pancham",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "7c9ab484-a912-4b8e-b421-5751f9b1e104",
+        "name": "Kalavati",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "81b63c29-8e30-4de6-b929-a4ba060a1cf6",
+        "name": "Saraswati",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "8e122721-165b-452a-8713-c570fe19b411",
+        "name": "Jait Kalyan",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "91cae195-e93a-4c6f-9b34-e898d0444d9e",
+        "name": "Basanti kedar",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "91d1601a-bffc-44ce-b862-e8e5cb7ba8db",
+        "name": "Ramdasi malhar",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "93c73081-bdf8-4eca-b325-d736b71e9b4b",
+        "name": "Khamaj",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "9571385f-2743-41a1-9c6d-3db0545a6773",
+        "name": "Nat bhairav",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "95b82215-d23e-49bd-a1f2-549ec5b3684b",
+        "name": "Nat Kamod",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "95dad5c5-8d27-4be8-a37d-86ddd0ccb2af",
+        "name": "Bhatiyar",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "97af40c5-8537-4128-a18f-fe10d8aebdf0",
+        "name": "Mishra kalingada",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6",
+        "name": "Bihag",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "a8903336-4768-4633-9957-1a2517b2c7a7",
+        "name": "Khat",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "a960b75d-e063-4d5c-943e-b7d91586f24d",
+        "name": "Hindol Pancham",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+        "name": "Lalat",
+        "assets": 3,
+        "evidence_groups": 3,
+        "known_principal_artists": 3,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "a9ee554f-f146-43e9-b2d0-9bb31fd4b57d",
+        "name": "Kedar",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "aad22288-2d33-4afd-be76-1690b42dc9e2",
+        "name": "Kirwani",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "b143adaa-f1a6-4de4-8985-a5bd35e96279",
+        "name": "Bairagi",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "b90556bf-81ef-4602-8e76-90a85a804cdb",
+        "name": "Lagan Gandhar",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "ba3242d0-8d40-4d93-865e-d2e2497ea2a8",
+        "name": "Gaud malhar",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "c498ccc8-1f4a-4ac2-a96f-3b06b1f583b2",
+        "name": "Maajh khamaj",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "cd0f0430-a499-4f38-8d50-adf3435cf1e3",
+        "name": "Megh",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "d3be1a2a-ad82-495b-b738-b5e3dd664a0c",
+        "name": "Multani",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "d9c603fa-875f-4b84-b851-c6a345427898",
+        "name": "Abhogi",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "dcbc3192-cd82-4917-9203-f55578d6196b",
+        "name": "Dagori",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "dd59147d-8775-44ff-a36b-0d9f15b31319",
+        "name": "Bilaskhani todi",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+        "name": "Bhairabi",
+        "assets": 5,
+        "evidence_groups": 5,
+        "known_principal_artists": 4,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "e771a74d-545d-41d5-816b-43403a818b0c",
+        "name": "Bhoop",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "e85ee12c-7931-4c60-98dd-23fb22b897e1",
+        "name": "Khokar",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "eedc8258-2270-4da4-b7a6-388c842ae77a",
+        "name": "Mishra piloo",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "f6432fec-e9c2-4b09-9e73-c46086cbd8ea",
+        "name": "Ahir bhairav",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "f7fddfc0-8c1d-4dd2-90d5-5d51a99d61f8",
+        "name": "Rageshri",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "fa28470c-d413-44c7-94da-181f530cbfdd",
+        "name": "Puriya dhanashree",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "faa182a5-687f-4c12-8ef7-616c537e10b0",
+        "name": "Suha",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "fc39cd87-6396-44e5-be57-7d25f6144589",
+        "name": "Shuddha kalyan",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "fd01b618-a48a-4a29-9a2d-8d494cdc3350",
+        "name": "Kalyan",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      }
+    ],
+    "primary_training": [
+      {
+        "concept_id": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+        "name": "Jog",
+        "assets": 3,
+        "evidence_groups": 3,
+        "known_principal_artists": 3,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "0b3bbf97-0ec3-41da-add4-722d87329ec3",
+        "name": "Madhukauns",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "0e57e441-ccee-4df2-9874-949a653714ef",
+        "name": "Hameer",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "179a85b3-ab72-4316-96e5-4e9e408639d7",
+        "name": "Bibhas",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "1b05a564-059f-445b-b325-cf26318367e3",
+        "name": "Miya malhar",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "1c1edb27-2f3e-49ab-9f91-3a113b4ba135",
+        "name": "Gawti",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "24a85738-02e8-4b0e-9098-926f57c19a50",
+        "name": "Bhimpalas",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+        "name": "Marwa",
+        "assets": 3,
+        "evidence_groups": 3,
+        "known_principal_artists": 3,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "40dbe1db-858f-4366-bef8-9076eb67340d",
+        "name": "Shuddh sarang",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "46997b02-f09c-4969-8138-4e1861f61967",
+        "name": "Shree",
+        "assets": 5,
+        "evidence_groups": 5,
+        "known_principal_artists": 4,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "48b37bed-e847-4882-8a01-5c721e07f07d",
+        "name": "Yaman kalyan",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "54c4214c-05b9-4acc-8f77-6d5786e43a2e",
+        "name": "Marubihag",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "5688eac9-1196-4baf-ba57-c96bab414022",
+        "name": "Bahar",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "62b79291-73b0-4c77-a353-0f8bc6ed8362",
+        "name": "Des",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "64e5fb9e-5569-4e80-8e6c-f543af9469c7",
+        "name": "Malkauns",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "6f13484e-6fdd-402d-baf3-3835835454d0",
+        "name": "Todi",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "7a2f147b-5914-44bf-afb4-745631f1fe11",
+        "name": "Lalit pancham",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "7c9ab484-a912-4b8e-b421-5751f9b1e104",
+        "name": "Kalavati",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "81b63c29-8e30-4de6-b929-a4ba060a1cf6",
+        "name": "Saraswati",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "91d1601a-bffc-44ce-b862-e8e5cb7ba8db",
+        "name": "Ramdasi malhar",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "93c73081-bdf8-4eca-b325-d736b71e9b4b",
+        "name": "Khamaj",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "9571385f-2743-41a1-9c6d-3db0545a6773",
+        "name": "Nat bhairav",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "95dad5c5-8d27-4be8-a37d-86ddd0ccb2af",
+        "name": "Bhatiyar",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6",
+        "name": "Bihag",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+        "name": "Lalat",
+        "assets": 3,
+        "evidence_groups": 3,
+        "known_principal_artists": 3,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "a9ee554f-f146-43e9-b2d0-9bb31fd4b57d",
+        "name": "Kedar",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "aad22288-2d33-4afd-be76-1690b42dc9e2",
+        "name": "Kirwani",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "b143adaa-f1a6-4de4-8985-a5bd35e96279",
+        "name": "Bairagi",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "ba3242d0-8d40-4d93-865e-d2e2497ea2a8",
+        "name": "Gaud malhar",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "d3be1a2a-ad82-495b-b738-b5e3dd664a0c",
+        "name": "Multani",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "d9c603fa-875f-4b84-b851-c6a345427898",
+        "name": "Abhogi",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "dd59147d-8775-44ff-a36b-0d9f15b31319",
+        "name": "Bilaskhani todi",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+        "name": "Bhairabi",
+        "assets": 4,
+        "evidence_groups": 4,
+        "known_principal_artists": 3,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "e771a74d-545d-41d5-816b-43403a818b0c",
+        "name": "Bhoop",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "eedc8258-2270-4da4-b7a6-388c842ae77a",
+        "name": "Mishra piloo",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "f6432fec-e9c2-4b09-9e73-c46086cbd8ea",
+        "name": "Ahir bhairav",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "f7fddfc0-8c1d-4dd2-90d5-5d51a99d61f8",
+        "name": "Rageshri",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "fa28470c-d413-44c7-94da-181f530cbfdd",
+        "name": "Puriya dhanashree",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "fc39cd87-6396-44e5-be57-7d25f6144589",
+        "name": "Shuddha kalyan",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      }
+    ],
+    "combined_training": [
+      {
+        "concept_id": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+        "name": "Jog",
+        "assets": 28,
+        "evidence_groups": 8,
+        "known_principal_artists": 3,
+        "unknown_principal_assets": 25
+      },
+      {
+        "concept_id": "0b3bbf97-0ec3-41da-add4-722d87329ec3",
+        "name": "Madhukauns",
+        "assets": 46,
+        "evidence_groups": 10,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 45
+      },
+      {
+        "concept_id": "0e57e441-ccee-4df2-9874-949a653714ef",
+        "name": "Hameer",
+        "assets": 22,
+        "evidence_groups": 6,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 20
+      },
+      {
+        "concept_id": "179a85b3-ab72-4316-96e5-4e9e408639d7",
+        "name": "Bibhas",
+        "assets": 26,
+        "evidence_groups": 6,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 25
+      },
+      {
+        "concept_id": "1b05a564-059f-445b-b325-cf26318367e3",
+        "name": "Miya malhar",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "1c1edb27-2f3e-49ab-9f91-3a113b4ba135",
+        "name": "Gawti",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "1e7de02f-e77f-405a-a033-f31117aaf955",
+        "name": "Bhairav",
+        "assets": 30,
+        "evidence_groups": 5,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 30
+      },
+      {
+        "concept_id": "23511a96-eb43-4d9c-ad70-491d356071b6",
+        "name": "Dhani",
+        "assets": 50,
+        "evidence_groups": 10,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 50
+      },
+      {
+        "concept_id": "24a85738-02e8-4b0e-9098-926f57c19a50",
+        "name": "Bhimpalas",
+        "assets": 36,
+        "evidence_groups": 8,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 35
+      },
+      {
+        "concept_id": "3b18e6fe-5ea0-4326-8d3d-c1fbcbe1cc9e",
+        "name": "Sohini",
+        "assets": 40,
+        "evidence_groups": 8,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 40
+      },
+      {
+        "concept_id": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+        "name": "Marwa",
+        "assets": 18,
+        "evidence_groups": 6,
+        "known_principal_artists": 3,
+        "unknown_principal_assets": 15
+      },
+      {
+        "concept_id": "40dbe1db-858f-4366-bef8-9076eb67340d",
+        "name": "Shuddh sarang",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "46997b02-f09c-4969-8138-4e1861f61967",
+        "name": "Shree",
+        "assets": 35,
+        "evidence_groups": 11,
+        "known_principal_artists": 4,
+        "unknown_principal_assets": 30
+      },
+      {
+        "concept_id": "48b37bed-e847-4882-8a01-5c721e07f07d",
+        "name": "Yaman kalyan",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "4c2fc9cf-7f02-4afb-a60e-cf9f7c12f2ae",
+        "name": "Chandrakauns",
+        "assets": 40,
+        "evidence_groups": 8,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 40
+      },
+      {
+        "concept_id": "54c4214c-05b9-4acc-8f77-6d5786e43a2e",
+        "name": "Marubihag",
+        "assets": 36,
+        "evidence_groups": 8,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 35
+      },
+      {
+        "concept_id": "5688eac9-1196-4baf-ba57-c96bab414022",
+        "name": "Bahar",
+        "assets": 16,
+        "evidence_groups": 3,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 15
+      },
+      {
+        "concept_id": "62b79291-73b0-4c77-a353-0f8bc6ed8362",
+        "name": "Des",
+        "assets": 31,
+        "evidence_groups": 7,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 30
+      },
+      {
+        "concept_id": "64e5fb9e-5569-4e80-8e6c-f543af9469c7",
+        "name": "Malkauns",
+        "assets": 31,
+        "evidence_groups": 7,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 30
+      },
+      {
+        "concept_id": "6f13484e-6fdd-402d-baf3-3835835454d0",
+        "name": "Todi",
+        "assets": 26,
+        "evidence_groups": 6,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 25
+      },
+      {
+        "concept_id": "7591faad-e68a-4550-b675-8082842c6056",
+        "name": "Bageshree",
+        "assets": 25,
+        "evidence_groups": 5,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 25
+      },
+      {
+        "concept_id": "7a2f147b-5914-44bf-afb4-745631f1fe11",
+        "name": "Lalit pancham",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "7c9ab484-a912-4b8e-b421-5751f9b1e104",
+        "name": "Kalavati",
+        "assets": 16,
+        "evidence_groups": 4,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 15
+      },
+      {
+        "concept_id": "81b63c29-8e30-4de6-b929-a4ba060a1cf6",
+        "name": "Saraswati",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "91d1601a-bffc-44ce-b862-e8e5cb7ba8db",
+        "name": "Ramdasi malhar",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "93c73081-bdf8-4eca-b325-d736b71e9b4b",
+        "name": "Khamaj",
+        "assets": 36,
+        "evidence_groups": 8,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 35
+      },
+      {
+        "concept_id": "9571385f-2743-41a1-9c6d-3db0545a6773",
+        "name": "Nat bhairav",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "95dad5c5-8d27-4be8-a37d-86ddd0ccb2af",
+        "name": "Bhatiyar",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6",
+        "name": "Bihag",
+        "assets": 42,
+        "evidence_groups": 10,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 40
+      },
+      {
+        "concept_id": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+        "name": "Lalat",
+        "assets": 28,
+        "evidence_groups": 8,
+        "known_principal_artists": 3,
+        "unknown_principal_assets": 25
+      },
+      {
+        "concept_id": "a9ee554f-f146-43e9-b2d0-9bb31fd4b57d",
+        "name": "Kedar",
+        "assets": 41,
+        "evidence_groups": 9,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 40
+      },
+      {
+        "concept_id": "aad22288-2d33-4afd-be76-1690b42dc9e2",
+        "name": "Kirwani",
+        "assets": 21,
+        "evidence_groups": 5,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 20
+      },
+      {
+        "concept_id": "b143adaa-f1a6-4de4-8985-a5bd35e96279",
+        "name": "Bairagi",
+        "assets": 37,
+        "evidence_groups": 8,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 35
+      },
+      {
+        "concept_id": "ba3242d0-8d40-4d93-865e-d2e2497ea2a8",
+        "name": "Gaud malhar",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "d3be1a2a-ad82-495b-b738-b5e3dd664a0c",
+        "name": "Multani",
+        "assets": 22,
+        "evidence_groups": 6,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 20
+      },
+      {
+        "concept_id": "d9c603fa-875f-4b84-b851-c6a345427898",
+        "name": "Abhogi",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "dd59147d-8775-44ff-a36b-0d9f15b31319",
+        "name": "Bilaskhani todi",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 2,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+        "name": "Bhairabi",
+        "assets": 19,
+        "evidence_groups": 7,
+        "known_principal_artists": 3,
+        "unknown_principal_assets": 15
+      },
+      {
+        "concept_id": "e771a74d-545d-41d5-816b-43403a818b0c",
+        "name": "Bhoop",
+        "assets": 36,
+        "evidence_groups": 8,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 35
+      },
+      {
+        "concept_id": "eedc8258-2270-4da4-b7a6-388c842ae77a",
+        "name": "Mishra piloo",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "f6432fec-e9c2-4b09-9e73-c46086cbd8ea",
+        "name": "Ahir bhairav",
+        "assets": 51,
+        "evidence_groups": 11,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 50
+      },
+      {
+        "concept_id": "f7fddfc0-8c1d-4dd2-90d5-5d51a99d61f8",
+        "name": "Rageshri",
+        "assets": 2,
+        "evidence_groups": 2,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "fa28470c-d413-44c7-94da-181f530cbfdd",
+        "name": "Puriya dhanashree",
+        "assets": 36,
+        "evidence_groups": 8,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 35
+      },
+      {
+        "concept_id": "fc39cd87-6396-44e5-be57-7d25f6144589",
+        "name": "Shuddha kalyan",
+        "assets": 1,
+        "evidence_groups": 1,
+        "known_principal_artists": 1,
+        "unknown_principal_assets": 0
+      },
+      {
+        "concept_id": "hf:AlhaiyaBilawal",
+        "name": "AlhaiyaBilawal",
+        "assets": 30,
+        "evidence_groups": 6,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 30
+      },
+      {
+        "concept_id": "hf:Basant",
+        "name": "Basant",
+        "assets": 25,
+        "evidence_groups": 5,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 25
+      },
+      {
+        "concept_id": "hf:HansDhwani",
+        "name": "HansDhwani",
+        "assets": 20,
+        "evidence_groups": 4,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 20
+      },
+      {
+        "concept_id": "hf:Hindol",
+        "name": "Hindol",
+        "assets": 30,
+        "evidence_groups": 6,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 30
+      },
+      {
+        "concept_id": "hf:Jaijaivanti",
+        "name": "Jaijaivanti",
+        "assets": 40,
+        "evidence_groups": 7,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 40
+      },
+      {
+        "concept_id": "hf:Kafi",
+        "name": "Kafi",
+        "assets": 35,
+        "evidence_groups": 6,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 35
+      },
+      {
+        "concept_id": "hf:KaushikDhwani",
+        "name": "KaushikDhwani",
+        "assets": 30,
+        "evidence_groups": 6,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 30
+      },
+      {
+        "concept_id": "hf:Madhuvanti",
+        "name": "Madhuvanti",
+        "assets": 40,
+        "evidence_groups": 8,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 40
+      },
+      {
+        "concept_id": "hf:Malhar",
+        "name": "Malhar",
+        "assets": 25,
+        "evidence_groups": 5,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 25
+      },
+      {
+        "concept_id": "hf:Pilu",
+        "name": "Pilu",
+        "assets": 25,
+        "evidence_groups": 5,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 25
+      },
+      {
+        "concept_id": "hf:PuriyaKalyan",
+        "name": "PuriyaKalyan",
+        "assets": 30,
+        "evidence_groups": 6,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 30
+      },
+      {
+        "concept_id": "hf:Sarang",
+        "name": "Sarang",
+        "assets": 45,
+        "evidence_groups": 8,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 45
+      },
+      {
+        "concept_id": "hf:Shankara",
+        "name": "Shankara",
+        "assets": 65,
+        "evidence_groups": 13,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 65
+      },
+      {
+        "concept_id": "hf:Shivranjani",
+        "name": "Shivranjani",
+        "assets": 15,
+        "evidence_groups": 3,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 15
+      },
+      {
+        "concept_id": "hf:TilakKamod",
+        "name": "TilakKamod",
+        "assets": 15,
+        "evidence_groups": 3,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 15
+      },
+      {
+        "concept_id": "hf:Tilang",
+        "name": "Tilang",
+        "assets": 15,
+        "evidence_groups": 3,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 15
+      },
+      {
+        "concept_id": "hf:Yaman",
+        "name": "Yaman",
+        "assets": 25,
+        "evidence_groups": 5,
+        "known_principal_artists": 0,
+        "unknown_principal_assets": 25
+      }
+    ]
+  },
+  "annotation_availability": {
+    "all_saraga_metadata_only": {
+      "ctonic": 108,
+      "pitch": 108,
+      "bpm-manual": 67,
+      "mphrases-manual": 53,
+      "sama-manual": 75,
+      "sections-manual-p": 75,
+      "tempo-manual": 75
+    },
+    "approved_saraga_training": {
+      "bpm-manual": 42,
+      "ctonic": 60,
+      "mphrases-manual": 38,
+      "pitch": 60,
+      "sama-manual": 42,
+      "sections-manual-p": 42,
+      "tempo-manual": 42
+    }
+  },
+  "training_phrase_totals": {
+    "files": 38,
+    "annotated_instances": 2369,
+    "flag_2_instances": 64,
+    "represented_concepts": 28,
+    "issue_count": 1,
+    "undocumented_flag_counts": {
+      "0": 1895,
+      "0.5": 7,
+      "1.05": 1
+    }
+  },
+  "training_embedding_diagnostic": {
+    "assets": 60,
+    "selection": "one midpoint window per approved Saraga train asset",
+    "pair_statistics": {
+      "different_label": {
+        "pairs": 1737,
+        "median": 0.894312858581543,
+        "p10": 0.8400771021842957,
+        "p90": 0.9344915390014649
+      },
+      "same_principal": {
+        "pairs": 405,
+        "median": 0.9148312211036682,
+        "p10": 0.852819275856018,
+        "p90": 0.9630077004432679
+      },
+      "different_principal": {
+        "pairs": 1365,
+        "median": 0.8891041874885559,
+        "p10": 0.8370244979858399,
+        "p90": 0.9243309736251831
+      },
+      "same_label": {
+        "pairs": 33,
+        "median": 0.8949131965637207,
+        "p10": 0.8294034242630005,
+        "p90": 0.9387644767761231
+      }
+    },
+    "limits": "Descriptive, confounded pair comparisons; not accuracy or causal attribution"
+  },
+  "limits": [
+    "No raw audio decoded, no encoder run, no training or new evaluation",
+    "Held-out annotations inventoried by metadata only; contents not read",
+    "Pitch/tonic sidecars are derived estimates, not expert ground truth",
+    "Existing protected split roles unchanged; audit does not approve future resplitting"
+  ]
+}

@@ -1,0 +1,553 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{xurl}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\newcommand{\R}{\mathbb{R}}
+\title{MEIKURAL: the mathematics so far, and the next two steps}
+\author{Working explanation, checked against the implementation}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+
+\textbf{Read this distinction throughout:} Sections 1--6 describe the data/encoder/cache foundation. Section 7 now
+describes an implemented exact-retrieval baseline, verified only on bounded
+examples; full extraction and scientific validation remain pending. Section 8
+describes the next unimplemented branch. Proposed equations are labelled as
+such; implementation is not proof of raag recognition accuracy.
+
+The intended system takes raw music, finds trustworthy musical evidence,
+compares it with known examples, and can remain uncertain. At present we have
+prepared the data, indexed the audio, connected a frozen pretrained encoder,
+and implemented a small tested feature cache. Exact reference retrieval is now implemented, but the calibrated raag
+decision engine and musical-feature explanations are not.
+
+\section{Data identities and splits: what is an example?}
+
+The coherent dataset view has 2,068 audio assets: 108 full Saraga recordings and
+1,960 excerpts associated with 412 YouTube video IDs. These are not 2,068
+independent performances. Several excerpts may belong to the same recording;
+several uploads may contain the same performance. The view uses relative
+symbolic links, so organising the data does not copy or change audio samples.
+
+Let an asset be
+\[
+ a=(\text{audio checksum},\ \text{parent recording},\ \text{source label},
+       \ \text{artist evidence},\ \text{provenance}).
+\]
+A spelling-alias mapping maps a supplied label to an existing identity:
+\[
+ A(\text{source label})=\text{canonical concept ID}.
+\]
+Ten explicit spelling mappings are applied in the final stage manifest.
+Broad labels are not automatically equated with narrower raags. This is
+administrative normalisation, not independent verification of musical content.
+
+\subsection{Why split groups rather than chunks?}
+Construct a graph whose vertices are assets. Connect assets if they share a
+parent recording, belong to an exact/suspected duplicate component, or share a
+credited Saraga musician ID. The connected components are indivisible split
+groups. Thus, for any assets $a,b$ in the same component,
+\[
+ g(a)=g(b)\quad\Longrightarrow\quad s(a)=s(b)
+\]
+for the applicable supervised experiment. Unlabelled material remains a separate,
+non-fitting pool. Suspected duplicates are grouped conservatively without
+claiming that every candidate is a confirmed duplicate.
+
+The Saraga components are allocated greedily toward duration fractions
+$(0.70,0.15,0.15)$. If $D$ is total candidate duration and $D_s$ has already
+been assigned to split $s$, the next unprotected component goes to the split
+with the largest remaining target deficit:
+\[
+ s^*=\operatorname*{arg\,max}_{s\in\{\mathrm{train,val,test}\}}
+             (\rho_sD-D_s).
+\]
+Components are considered in descending duration, with deterministic seeded
+ordering for ties. This is not a guarantee of per-raag coverage or exactly
+70/15/15 after exclusions. A component containing protected test material
+cannot be assigned to training.
+
+There are two explicit experiments:
+\begin{itemize}
+\item \textbf{Primary:} strict Saraga artist grouping. Labelled assets are
+60 train, 14 validation, 19 test; 15 unlabelled assets are excluded from
+supervised fitting. Unknown-artist HF assets are excluded.
+\item \textbf{Combined:} exploratory mixed-source experiment. There are
+1,465 train, 259 validation, 19 Saraga test, 138 known-label external test,
+100 OOD validation, 66 OOD final test, six reserved supplied-test assets from
+OOD-validation raags, and 15 unlabelled assets.
+\end{itemize}
+OOD means a raag deliberately kept outside concept fitting. Durga and Deshkar
+are reserved for OOD validation using original training material only;
+Charukeshi and DarbariKanada are reserved for final OOD testing. The original
+150 supplied test clips remain protected across their applicable roles.
+
+\textbf{Coverage limit:} the primary training set has 39 concepts, but its
+validation contains only eight known-concept recordings and its test only
+one. Other held-out classes are unseen relative to training. The combined
+training set has 61 concepts, but HF artist identities are unknown, so the
+combined experiment cannot establish artist-disjoint generalisation.
+
+If $\mathcal C_{\rm train}$ is the set of training concept IDs, then a held-out
+example is a known-class evaluation example only if
+\[
+ y\in\mathcal C_{\rm train}.
+\]
+An unseen class must not silently enter a closed-set accuracy denominator.
+
+\section{Audio preparation: actual numerical samples}
+
+\subsection{Mono and resampling}
+For a decoded $C$-channel signal, the pipeline takes the arithmetic mean:
+\[
+ x[n]=\frac{1}{C}\sum_{c=1}^{C}x_c[n].
+\]
+For stereo this is $(x_L[n]+x_R[n])/2$, not a different downmix weighting.
+The decoder explicitly implements this mean before continuously resampling
+the recording to $f_s=24,000$ samples per second.
+
+Write resampling symbolically as
+\[
+ u=\mathcal R_{f_{\rm original}\rightarrow 24000}(x).
+\]
+$\mathcal R$ includes filtering and sampling-rate conversion; it is not simply
+discarding samples. FFmpeg supplies the continuous dataset decoder. The
+standalone encoder adapter also supports SciPy polyphase resampling when
+called directly with another sample rate. Indexed extraction supplies 24-kHz
+audio already, so it does not resample each window a second time.
+
+Sample counts are measured from the fully decoded working waveform rather
+than inferred by rounding a container's advertised duration. Full continuous
+resampling also avoids using a different filter boundary at every overlapping
+window.
+
+\subsection{Window starts, real samples and padding}
+Let $N>0$ be the decoded sample count. The window and stride are
+\[
+ W=30f_s=720,000,\qquad H=15f_s=360,000.
+\]
+The number of windows is
+\[
+ K=\max\left(1,\left\lceil\frac{N-W}{H}\right\rceil+1\right).
+\]
+For $i=0,\ldots,K-1$,
+\[
+ a_i=iH,\qquad V_i=\min(W,N-a_i),\qquad P_i=W-V_i.
+\]
+Here $a_i$ is the start sample, $V_i$ is the number of real samples, and $P_i$
+is right padding. The conceptual full window is
+\[
+ w_i[m]=\begin{cases}
+ u[a_i+m],&0\leq m<V_i,\\
+ 0,&V_i\leq m<W.
+ \end{cases}
+\]
+Its validity mask is $b_i[m]=\mathbf 1\{0\leq m<V_i\}$, stored compactly as
+$[0,V_i)$. Its real duration is $d_i=V_i/f_s$.
+
+Starts are $0,15,30,\ldots$ seconds; there is no negative initial window in
+this version. Stop at the first window whose nominal end reaches the end of
+the audio. For a 70-second recording:
+\[
+ [0,30],\ [15,45],\ [30,60],\ [45,75].
+\]
+The last window has 25 seconds of real audio and five seconds of conceptual
+right padding. A 20-second excerpt has one window with 20 real seconds.
+The current completed index contains 12,474 windows across both sources.
+
+\textbf{Implementation detail:} MERT receives only the real waveform portion.
+The cache adds masked, zero feature slots afterward. Artificial waveform
+padding is therefore not included as musical evidence in the encoder's
+frontend or summary statistics.
+
+\subsection{Silence checks and conservative gain}
+For the $V_i$ real samples, compute
+\[
+ R_i=\sqrt{\frac{1}{V_i}\sum_{m=0}^{V_i-1}u[a_i+m]^2},\qquad
+ B_i=\max_{0\leq m<V_i}|u[a_i+m]|.
+\]
+Reject near silence if $R_i<10^{-5}$. Reject fewer than 1,025 working-rate
+samples, the checkpoint's minimum. Nonfinite input is an error, not guessed
+musical evidence. For usable input the gain is
+\[
+ \gamma_i=\min\left(1,\frac{0.99}{B_i}\right),\qquad
+ \widetilde w_i[m]=\gamma_i u[a_i+m].
+\]
+For example, a peak of $1.2$ gives $\gamma=0.825$, reducing the peak to 0.99.
+A quiet usable signal is not amplified.
+
+\textbf{This differs from the historical CNN pipeline.} The current MERT
+adapter does not force every window to a target RMS or standardise its
+waveform to unit variance. Its pinned processor specifies no waveform
+normalisation. Respecting this frontend contract is distinct from the
+feature-vector normalisation below.
+
+\section{The frozen encoder: waveform to learned features}
+
+\subsection{What pretrained means here}
+The selected checkpoint is MERT-v2-30s, pinned to revision
+\begin{center}
+\texttt{0c0c8c6f6e04dcc39d96f94e0be9978a74848906}.
+\end{center}
+It has 632,295,808 parameters. Denote its pretrained weights by $\theta_0$.
+During our extraction,
+\[
+ H=F_{\theta_0}(\widetilde w),\qquad \theta=\theta_0\text{ throughout}.
+\]
+There are no raag-loss gradients and no parameter updates. The currently
+implemented AI-native pipeline has no newly fitted classifier.
+
+\subsection{Its own spectral frontend}
+The checkpoint internally computes power spectra using a 2,048-sample
+window and a 240-sample hop. A schematic STFT frame is
+\[
+ S[k,\tau]=\sum_{m=0}^{2047}\widetilde w_\tau[m]h[m]
+                   e^{-j2\pi km/2048},\qquad A[k,\tau]=|S[k,\tau]|^2.
+\]
+$\widetilde w_\tau$ includes the frontend's own centring/boundary handling,
+and $h$ is the analysis window. A fixed bank of 128 mel filters gives
+\[
+ E[b,\tau]=\sum_k M_{bk}A[k,\tau],\qquad b=1,\ldots,128.
+\]
+The frontend converts power to decibels and applies checkpoint-specific
+normalisation:
+\[
+ L[b,\tau]=10\log_{10}\max(E[b,\tau],\epsilon),\qquad
+ \widehat L[b,\tau]=\frac{L[b,\tau]-\mu_b^{\rm ckpt}}
+                         {\max(\sigma_b^{\rm ckpt},10^{-5})}.
+\]
+$\epsilon$ is the numerical floor of the library decibel conversion;
+$\mu_b^{\rm ckpt}$ and $\sigma_b^{\rm ckpt}$ are loaded frontend buffers.
+They are not fitted using our validation or test music. The implementation
+also removes the last frontend time frame as prescribed by the checkpoint.
+
+This internal representation is part of the pretrained encoder. We do not
+render spectrogram pictures or train the old image CNN on it.
+
+\subsection{Context and the selected layers}
+The encoder has 24 blocks of width 1,024. Its convolutional subsampling gives
+approximately 25 feature frames per second, or one frame per 960 waveform
+samples. Its attention relates positions through operations of the form
+\[
+ \operatorname{Attention}(Q,K,V)=
+       \operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V.
+\]
+This is an explanatory attention equation, not the full checkpoint
+implementation: actual blocks also include position transformations,
+convolution, feed-forward operations and normalisation. Those weights are
+already pretrained and remain fixed.
+
+For a usable input of $V$ samples, the output validity convention is
+$T=\lfloor V/960\rfloor$ frames. We retain blocks L4 and L24:
+\[
+ H^{(4)},H^{(24)}\in\R^{T\times1024}.
+\]
+The checkpoint's indexing starts at block L1 in \texttt{hidden\_states[0]},
+so our array indices are 3 and 23. A full 30 seconds gives $T=750$.
+A 20-second excerpt gives $T=500$.
+
+Each row is a learned description of the passage in context. Coordinate 17,
+for example, is not automatically a named note or raag feature. That
+interpretation would need independent validation.
+
+\section{Two outputs: a summary and an ordered trajectory}
+
+\subsection{The summary used for future retrieval}
+For layer $\ell\in\{4,24\}$ and coordinate $j$, calculate statistics over
+valid feature frames only:
+\[
+ \mu_j^{(\ell)}=\frac1T\sum_{t=1}^T H_{tj}^{(\ell)},\qquad
+ \sigma_j^{(\ell)}=
+ \sqrt{\frac1T\sum_{t=1}^T(H_{tj}^{(\ell)}-\mu_j^{(\ell)})^2}.
+\]
+This is population standard deviation: the denominator is $T$, not $T-1$.
+Concatenate in the implemented order:
+\[
+ v=[\mu^{(4)};\sigma^{(4)};\mu^{(24)};\sigma^{(24)}]\in\R^{4096},
+ \qquad z=\frac{v}{\|v\|_2}.
+\]
+A nonfinite or zero-norm summary is rejected. For a tiny two-coordinate
+illustration, rows $(1,2)$ and $(3,4)$ have mean $(2,3)$ and standard deviation
+$(1,1)$. The real calculation does this for 1,024 coordinates in each layer.
+
+Mean summarises typical activation; standard deviation summarises variation.
+Concatenation retains both selected layers. Unit-length normalisation makes
+future cosine comparisons simple. It does not give the vector named musical
+meaning and does not turn it into a probability distribution.
+
+\subsection{The trajectory retained for future temporal reasoning}
+At each feature time, concatenate the two layers:
+\[
+ q_t=[H_t^{(4)};H_t^{(24)}]\in\R^{2048}.
+\]
+Let $I_s$ be the valid frames within the $s$th consecutive one-second group.
+The pooled step is
+\[
+ Q_s=\frac1{|I_s|}\sum_{t\in I_s}q_t,\qquad
+ \delta_s=\frac{|I_s|}{25}.
+\]
+For a full window there are 30 steps and $Q\in\R^{30\times2048}$.
+The ordering is retained. An incomplete final group is averaged only over its
+valid frames. The real waveform duration remains $V/24000$; the feature-frame
+coverage $T/25$ can be shorter by less than 0.04 seconds because of frame
+quantisation.
+
+Averaging the entire trajectory would discard order. For instance,
+$(A,B,C)$ and $(C,B,A)$ can have the same mean but different development.
+We preserve order now; we have not yet built a model that reasons over it.
+
+\section{What exactly is cached?}
+
+The stored numerical arrays are:
+\begin{center}
+\begin{tabular}{lll}
+Array & Stored shape & Type\\\hline
+Summary $z$ & $4096$ & float32\\
+Selected token layers & $2\times750\times1024$ & float16\\
+Trajectory $Q$ & $30\times2048$ & float16\\
+Token mask & $750$ & Boolean\\
+Trajectory mask & $30$ & Boolean\\
+Trajectory valid durations & $30$ & float32\\
+Real sample interval & $[0,V)$ & integer bounds
+\end{tabular}
+\end{center}
+
+For short input, unused token/trajectory entries are zero and masks are false.
+For example, the tested 20-second HF excerpt has 500 valid token positions
+and 20 valid trajectory positions; the remaining 250 and ten positions are
+masked zero padding. The summary was computed before this padding.
+
+Float16 reduces storage. It does not change the intended semantics; consumers
+should convert numerical features to float32 for subsequent fitting/scoring.
+
+The cache key is conceptually
+\[
+ k=\operatorname{SHA256}\bigl(\text{protocol},\text{audio SHA},
+            a,V,W,f_s\bigr).
+\]
+The protocol includes encoder revision/configuration/checkpoint identity,
+source hashes, decoder version, package versions and device/precision policy.
+Labels do not enter the encoder. A changed protocol or input creates another
+key rather than silently mixing incompatible features.
+
+Feature files are written to a temporary location, atomically renamed, then
+published with a status marker and payload checksum. A file without completed
+status is recomputable. A corrupt completed entry is refused. Near-silent or
+too-short input has an explicit insufficient-audio outcome. A matching complete
+entry is reused; an all-hit run does not load the large model.
+
+\section{What has actually been demonstrated?}
+The data/index/cache code is implemented. Recorded verification includes
+the original 19-test milestone and, after retrieval implementation, 31 passing
+focused tests. The retrieval smoke cached five real windows, resumed all five,
+loaded a three-reference index, queried one validation window, and checked raw
+versus cached agreement. Earlier short CPU/GPU and mask checks also passed.
+Full corpus feature extraction has not run.
+
+These checks establish execution, shapes, masks, grouping and cache behaviour.
+They do not establish raag accuracy, calibration, pitch accuracy, phrase
+recognition or successful active learning. The named source labels remain
+annotations, not newly verified musical truth.
+
+\section{Exact retrieval: now implemented; bulk execution pending}
+\textbf{Update, 28 November 2026:} the exact index, query and validation code
+below is implemented and smoke-tested. The immediate remaining execution is
+to populate train/validation features, build complete indexes, and measure the
+baseline before freezing settings. No full baseline result is available.
+
+\subsection{Construct the permitted reference memory}
+For training passages only, build
+\[
+ \mathcal M_{\rm train}=\{(z_j,y_j,p_j,g_j,\text{time}_j,
+                                  \text{provenance}_j)\}_{j=1}^{J}.
+\]
+Here $y_j$ is the concept ID, $p_j$ the parent performance and $g_j$ the
+conservative split group. Validation/test audio may be encoded as queries,
+but its episodes must never enter this reference memory. Exclude matching source checksums, parent performances and duplicate-linked
+evidence groups. The broad artist-connected split components enforce
+experiment separation; they are not the neighbour-voting unit.
+
+\subsection{Cosine similarity and exact neighbour search}
+With unit-length query and reference summaries,
+\[
+ s_j=z_q^\top z_j=\cos(\angle(z_q,z_j)),\qquad -1\leq s_j\leq1.
+\]
+Collect references as rows of $Z\in\R^{J\times4096}$. All similarities are
+\[
+ s=Zz_q\in\R^J.
+\]
+Exact search sorts these scores without an approximate search index. For
+example, a toy query $(1,0)$ has cosine similarity $0.8$ to $(0.8,0.6)$ and
+$0$ to $(0,1)$. The first is closer, but $0.8$ is not an 80-percent probability
+of sharing a raag.
+
+Return reference IDs, raag annotations, artists when known, timings and
+playable audio paths. The first question is whether these neighbours follow
+raag across unfamiliar performances rather than mainly timbre or singer.
+
+Do not let five overlapping excerpts from one performance behave like five
+independent confirmations. The implemented baseline limits each duplicate-linked parent evidence group
+to one neighbour, using its best passage score. Here $g$ is that evidence group,
+not the broad musician-connected split component from Section 1:
+\[
+ s_g=\max_{j:g_j=g} s_j.
+\]
+After selecting up to $k$ distinct groups, the implemented unweighted class vote is
+\[
+ e_r(q)=\frac{1}{|\mathcal N_k(q)|}\sum_{g\in\mathcal N_k(q)}\mathbf1\{y_g=r\}.
+\]
+If no permitted neighbours remain, return no ranking instead of dividing
+by zero. Candidate values are $k\in\{1,3,5\}$; choose using full validation
+only. Neither
+these vote fractions nor similarities are calibrated confidence. Do not attach
+named musical features to distances alone.
+
+\subsection{Recording aggregation and evaluation}
+The implemented descriptive recording score is
+\[
+ E_r=\frac{\sum_i d_i e_r(q_i)}{\sum_i d_i},\qquad d_i=V_i/f_s.
+\]
+This prevents artificial padding from receiving full weight, but overlapping
+windows are still correlated and interior times occur more often. It is not
+independent-evidence accumulation.
+
+For coverage-corrected averaging one can instead define
+\[
+ c[n]=\sum_i\mathbf1\{n\in\text{real interval }i\},\qquad
+ \omega_i=\sum_{n\in\text{real interval }i}\frac1{c[n]}.
+\]
+Then $\sum_i\omega_i=N$ when the windows cover the recording, and $\omega_i$
+can replace $d_i$ in the average. Coverage-corrected weighting is still proposed, not current code;
+it corrects coverage counting, not statistical dependence or musical meaning.
+The ordered trajectory and interval-level results should remain available.
+
+Evaluate recording-level retrieval, top-$k$ results, class support and artist
+diversity. Separate known-label classification from unseen-class queries;
+bootstrap recordings/groups rather than overlapping chunks. Compare simple
+baselines before adding capacity. Our primary test coverage is too small for
+a broad closed-set performance claim.
+
+\textbf{Implemented deliverable:} given a query interval, retrieve permitted reference
+passages with provenance and produce an honest retrieval report. Complete
+corpus indexes and validation reports are still pending.
+This does not yet explain a pakad or establish unknown rejection.
+
+\section{Build after retrieval: melody and musical-feature evidence}
+\textbf{This section is also proposed.}
+This branch is needed for the user's request to say which raag-related
+features were found even if the whole song remains unknown.
+
+\subsection{Tonic-relative pitch with reliability}
+Let $\widehat f_{\rm Sa}>0$ be an audio-estimated reference and $f_t>0$ a
+reliably voiced predominant pitch. Relative pitch in cents is
+\[
+ c_t=1200\log_2\left(\frac{f_t}{\widehat f_{\rm Sa}}\right).
+\]
+For instance, $f_t=\widehat f_{\rm Sa}$ gives zero cents, and twice that
+frequency gives 1,200 cents. These examples define the scale; they do not
+identify a raag. If the estimated tonic is one octave too high, every relative
+pitch shifts downward by 1,200 cents. Preserve tonic candidates, confidence,
+absolute frequency and register instead of hiding this failure.
+
+Pitch class $c_t\bmod1200$ may be useful as an additional descriptor, but it
+must not replace the full register-bearing trajectory. Use confidence/voicing
+weights $a_t\in[0,1]$; missing/unvoiced estimates are masked, not interpreted
+as a zero-cent note. An estimator score is not automatically a calibrated
+probability.
+
+Bollywood music may change tuning between sections. A single recording tonic
+is an initial baseline, not a guarantee. Flag changes and evaluate local tonic
+evidence before claiming modulation support. Independently retuning every
+phrase to fit a hypothesis would erase relevant evidence.
+
+\subsection{Examples of explicit measurements}
+For a cents bin $B_b$, confidence-weighted occupancy could be
+\[
+ P_b=\frac{\sum_t a_t\,\Delta t\,\mathbf1\{c_t\in B_b\}}
+            {\sum_t a_t\,\Delta t}.
+\]
+If the denominator is zero, there is no pitch histogram, not a guessed one.
+Occupancy describes which pitch regions appeared. It does not describe the
+order or uniquely identify a raag.
+
+Successive reliable movement can be described by
+\[
+ \Delta c_t=c_{t+1}-c_t,
+\]
+only across valid, sufficiently close observations. Do not bridge a long
+unvoiced gap as a musical interval. Dwell time near a region $B$ could be
+\[
+ D_B=\sum_t a_t\,\Delta t\,\mathbf1\{c_t\in B\}.
+\]
+Dwell, movement direction, register and recurrence supply more detail than
+one average embedding. Fine-resolution pitch must be retained because
+one-second pooling can lose short ornaments.
+
+For query and reference pitch contours $a_1,\ldots,a_m$ and
+$b_1,\ldots,b_n$, a proposed phrase matcher can use dynamic time warping:
+\[
+ D(i,j)=|a_i-b_j|+
+       \min\{D(i-1,j),D(i,j-1),D(i-1,j-1)\}.
+\]
+Initialise boundaries appropriately and constrain permitted warping.
+Compare length-normalised path costs, with voiced masks, tonic/register
+uncertainty and false-match tests. A small cost means an aligned contour
+resembles another; it does not by itself prove that a named pakad occurred.
+
+\subsection{From measured pattern to a named musical claim}
+A named-feature record should link
+\[
+ (\text{input interval},\ \text{measured pattern},\ \text{reliability},
+   \ \text{reference interval},\ \text{curated annotation/source}).
+\]
+A trustworthy musical-feature detector needs annotated examples and tests
+for false detections. Curated rules should distinguish shared patterns from
+features useful for discriminating allied raags. The encoder's unnamed
+coordinates cannot replace those sources, and an LLM must not invent them.
+
+An eventual unknown decision can coexist with supported observations:
+\begin{quote}
+No known raag is sufficiently supported overall. This interval contains a
+reliably matched contour associated with references from Raag A and Raag B;
+the distinguishing evidence is not established.
+\end{quote}
+This is illustrative target behaviour, not an analysed-song result. Poor
+pitch extraction may justify no named-feature claims. Failure to detect a
+feature does not prove that it is musically absent.
+
+\textbf{Deliverable:} a reliable melody stream plus measured, reference-linked
+features, with explicit unavailable/uncertain outcomes and validation against
+trusted annotations. Temporal concept models, calibrated open-set decisions
+and a grounded language interface follow later. Active learning will then
+choose useful review questions; authorised consolidation will update memory
+and small models with regression checks. None of those later blocks exists
+merely because we already have an encoder.
+
+\section*{Where the current mathematics lives}
+\begin{itemize}
+\item \path{AI_system/src/ragsense/data/stage1.py}:\\
+Final labels, grouping,
+splits and sample-exact chunk index.
+\item \path{AI_system/src/ragsense/audio/stream.py}:\\
+Arithmetic mono,
+continuous decoding/resampling, counts and overlapping windows.
+\item \path{AI_system/src/ragsense/encoders/mert.py}:\\
+Frozen encoder,
+waveform validation/gain, summary and trajectory pooling.
+\item \path{AI_system/src/ragsense/features/cache.py}:\\
+Keys, masked padding,
+storage, integrity and resume.
+\item \path{AI_system/configs/pipeline.json} and
+\path{AI_system/configs/encoder.json}: active settings.
+\end{itemize}
+
+\textbf{Execution record:} this note was updated after bounded real-audio
+retrieval smoke checks. No bulk extraction, fitted raag model, full validation
+selection or protected final evaluation has run. See \path{play_tmp/running_record.md}
+for actual checks. Section 8 and coverage-corrected weighting remain proposals.
+\end{document}

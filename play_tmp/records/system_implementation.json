@@ -1,0 +1,734 @@
+{
+  "version": "system_v3",
+  "profiles": {
+    "primary": {
+      "classes": 39,
+      "architecture": "parent_balanced_ridge_linear",
+      "training_groups": 60,
+      "selection_metrics": {
+        "status": "ok",
+        "groups": 2,
+        "accuracy": 0.0,
+        "top3_label_recall": 0.0,
+        "macro_f1": 0.0,
+        "balanced_accuracy": 0.0,
+        "no_prediction_groups": 0,
+        "per_class": {
+          "24a85738-02e8-4b0e-9098-926f57c19a50": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "91d1601a-bffc-44ce-b862-e8e5cb7ba8db": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          }
+        },
+        "confusion": [
+          {
+            "truth": "24a85738-02e8-4b0e-9098-926f57c19a50",
+            "predicted": "91d1601a-bffc-44ce-b862-e8e5cb7ba8db",
+            "count": 1
+          },
+          {
+            "truth": "91d1601a-bffc-44ce-b862-e8e5cb7ba8db",
+            "predicted": "dd59147d-8775-44ff-a36b-0d9f15b31319",
+            "count": 1
+          }
+        ],
+        "macro_definition": "Mean over labels with truth support in original known-query groups"
+      },
+      "selected_control": {
+        "view": "full",
+        "ridge_penalty": 0.01
+      },
+      "device": "cuda",
+      "calibration": {
+        "status": "insufficient_groups",
+        "model_sha256": "d7147bb4719640e972e3980f45721535e9764fce0997587b8033afb55f11204e",
+        "development_identity": "74e0c6314936b7fdda5441241551db929b73263f8f0662f6c75b4b21788805f5",
+        "temperature": 0.25,
+        "known_groups": 4,
+        "ood_groups": 6,
+        "known_class_support": {
+          "64e5fb9e-5569-4e80-8e6c-f543af9469c7": 1,
+          "e6710c21-4b6c-413d-abb5-2146bad52b9d": 1,
+          "1b05a564-059f-445b-b325-cf26318367e3": 1,
+          "d9c603fa-875f-4b84-b851-c6a345427898": 1
+        },
+        "known_nll_after_temperature": 3.552035856382363,
+        "minimum_centroid_similarity": 0.9449896637750933,
+        "minimum_top_score_exclusive": 0.09497519098888897,
+        "ood_target_false_known_rate": 0.1,
+        "ood_threshold_fit_false_known_rate": 0.0,
+        "known_threshold_fit_coverage": 0.0,
+        "confidence_is_probability": false,
+        "decision_settings": {
+          "maximum_ood_false_known": 0.1,
+          "minimum_calibration_groups": 10,
+          "minimum_class_parent_groups": 2,
+          "timeline_seconds": 5.0,
+          "switch_penalty": 1.5,
+          "minimum_state_seconds": 15.0,
+          "ambiguity_margin": 0.1
+        },
+        "limitations": [
+          "Calibration groups separate from epoch selection; no untouched calibration performance estimate",
+          "OOD fit covers only designated calibration identities/domains",
+          "Per-window threshold application and domain shift not independently validated",
+          "Temperature-scaled scores are comparative; no universal unknown guarantee"
+        ]
+      },
+      "external_metrics": {
+        "status": "ok",
+        "groups": 20,
+        "accuracy": 0.3,
+        "top3_label_recall": 0.3,
+        "macro_f1": 0.41428571428571426,
+        "balanced_accuracy": 0.33809523809523806,
+        "no_prediction_groups": 0,
+        "per_class": {
+          "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3": {
+            "support": 2,
+            "f1": 0.6666666666666666,
+            "recall": 0.5
+          },
+          "1b05a564-059f-445b-b325-cf26318367e3": {
+            "support": 5,
+            "f1": 0.3333333333333333,
+            "recall": 0.2
+          },
+          "3eb7ba30-4b94-432e-9618-875ee57e01ab": {
+            "support": 3,
+            "f1": 0.4,
+            "recall": 0.3333333333333333
+          },
+          "46997b02-f09c-4969-8138-4e1861f61967": {
+            "support": 3,
+            "f1": 0.3333333333333333,
+            "recall": 0.3333333333333333
+          },
+          "6f13484e-6fdd-402d-baf3-3835835454d0": {
+            "support": 3,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "a99e07d5-20a0-467b-8dcd-aa5a095177fd": {
+            "support": 2,
+            "f1": 0.6666666666666666,
+            "recall": 0.5
+          },
+          "e6710c21-4b6c-413d-abb5-2146bad52b9d": {
+            "support": 2,
+            "f1": 0.5,
+            "recall": 0.5
+          }
+        },
+        "confusion": [
+          {
+            "truth": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+            "predicted": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+            "count": 1
+          },
+          {
+            "truth": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+            "predicted": "d3be1a2a-ad82-495b-b738-b5e3dd664a0c",
+            "count": 1
+          },
+          {
+            "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+            "predicted": "1b05a564-059f-445b-b325-cf26318367e3",
+            "count": 1
+          },
+          {
+            "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+            "predicted": "1c1edb27-2f3e-49ab-9f91-3a113b4ba135",
+            "count": 1
+          },
+          {
+            "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+            "predicted": "aad22288-2d33-4afd-be76-1690b42dc9e2",
+            "count": 1
+          },
+          {
+            "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+            "predicted": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+            "count": 1
+          },
+          {
+            "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+            "predicted": "fc39cd87-6396-44e5-be57-7d25f6144589",
+            "count": 1
+          },
+          {
+            "truth": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+            "predicted": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+            "count": 1
+          },
+          {
+            "truth": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+            "predicted": "40dbe1db-858f-4366-bef8-9076eb67340d",
+            "count": 1
+          },
+          {
+            "truth": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+            "predicted": "fc39cd87-6396-44e5-be57-7d25f6144589",
+            "count": 1
+          },
+          {
+            "truth": "46997b02-f09c-4969-8138-4e1861f61967",
+            "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+            "count": 1
+          },
+          {
+            "truth": "46997b02-f09c-4969-8138-4e1861f61967",
+            "predicted": "dd59147d-8775-44ff-a36b-0d9f15b31319",
+            "count": 1
+          },
+          {
+            "truth": "46997b02-f09c-4969-8138-4e1861f61967",
+            "predicted": "fc39cd87-6396-44e5-be57-7d25f6144589",
+            "count": 1
+          },
+          {
+            "truth": "6f13484e-6fdd-402d-baf3-3835835454d0",
+            "predicted": "1c1edb27-2f3e-49ab-9f91-3a113b4ba135",
+            "count": 1
+          },
+          {
+            "truth": "6f13484e-6fdd-402d-baf3-3835835454d0",
+            "predicted": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+            "count": 1
+          },
+          {
+            "truth": "6f13484e-6fdd-402d-baf3-3835835454d0",
+            "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+            "count": 1
+          },
+          {
+            "truth": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+            "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+            "count": 1
+          },
+          {
+            "truth": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+            "predicted": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+            "count": 1
+          },
+          {
+            "truth": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+            "predicted": "d3be1a2a-ad82-495b-b738-b5e3dd664a0c",
+            "count": 1
+          },
+          {
+            "truth": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+            "predicted": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+            "count": 1
+          }
+        ],
+        "macro_definition": "Mean over labels with truth support in original known-query groups"
+      },
+      "decision_counts": {
+        "unvalidated_candidate": 20
+      },
+      "accepted_file_coverage": 0.0,
+      "model_sha256": "d7147bb4719640e972e3980f45721535e9764fce0997587b8033afb55f11204e",
+      "windows": 7403,
+      "source_snapshot_verified": true
+    },
+    "combined": {
+      "classes": 61,
+      "architecture": "parent_balanced_ridge_linear",
+      "training_groups": 332,
+      "selection_metrics": {
+        "status": "ok",
+        "groups": 28,
+        "accuracy": 0.07142857142857142,
+        "top3_label_recall": 0.10714285714285714,
+        "macro_f1": 0.07246376811594202,
+        "balanced_accuracy": 0.08695652173913043,
+        "no_prediction_groups": 0,
+        "per_class": {
+          "179a85b3-ab72-4316-96e5-4e9e408639d7": {
+            "support": 2,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "24a85738-02e8-4b0e-9098-926f57c19a50": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "46997b02-f09c-4969-8138-4e1861f61967": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "62b79291-73b0-4c77-a353-0f8bc6ed8362": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "64e5fb9e-5569-4e80-8e6c-f543af9469c7": {
+            "support": 2,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "6f13484e-6fdd-402d-baf3-3835835454d0": {
+            "support": 1,
+            "f1": 0.6666666666666666,
+            "recall": 1.0
+          },
+          "7591faad-e68a-4550-b675-8082842c6056": {
+            "support": 2,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "91d1601a-bffc-44ce-b862-e8e5cb7ba8db": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "a99e07d5-20a0-467b-8dcd-aa5a095177fd": {
+            "support": 2,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "d3be1a2a-ad82-495b-b738-b5e3dd664a0c": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "e6710c21-4b6c-413d-abb5-2146bad52b9d": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "f6432fec-e9c2-4b09-9e73-c46086cbd8ea": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "hf:AlhaiyaBilawal": {
+            "support": 2,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "hf:HansDhwani": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "hf:Madhuvanti": {
+            "support": 1,
+            "f1": 1.0,
+            "recall": 1.0
+          },
+          "hf:PuriyaKalyan": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "hf:Sarang": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "hf:Shankara": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "hf:Shivranjani": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "hf:TilakKamod": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "hf:Tilang": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "hf:Yaman": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          }
+        },
+        "confusion": [
+          {
+            "truth": "179a85b3-ab72-4316-96e5-4e9e408639d7",
+            "predicted": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+            "count": 1
+          },
+          {
+            "truth": "179a85b3-ab72-4316-96e5-4e9e408639d7",
+            "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+            "count": 1
+          },
+          {
+            "truth": "24a85738-02e8-4b0e-9098-926f57c19a50",
+            "predicted": "54c4214c-05b9-4acc-8f77-6d5786e43a2e",
+            "count": 1
+          },
+          {
+            "truth": "46997b02-f09c-4969-8138-4e1861f61967",
+            "predicted": "0b3bbf97-0ec3-41da-add4-722d87329ec3",
+            "count": 1
+          },
+          {
+            "truth": "62b79291-73b0-4c77-a353-0f8bc6ed8362",
+            "predicted": "hf:Shankara",
+            "count": 1
+          },
+          {
+            "truth": "64e5fb9e-5569-4e80-8e6c-f543af9469c7",
+            "predicted": "24a85738-02e8-4b0e-9098-926f57c19a50",
+            "count": 2
+          },
+          {
+            "truth": "6f13484e-6fdd-402d-baf3-3835835454d0",
+            "predicted": "6f13484e-6fdd-402d-baf3-3835835454d0",
+            "count": 1
+          },
+          {
+            "truth": "7591faad-e68a-4550-b675-8082842c6056",
+            "predicted": "a9ee554f-f146-43e9-b2d0-9bb31fd4b57d",
+            "count": 1
+          },
+          {
+            "truth": "7591faad-e68a-4550-b675-8082842c6056",
+            "predicted": "e771a74d-545d-41d5-816b-43403a818b0c",
+            "count": 1
+          },
+          {
+            "truth": "91d1601a-bffc-44ce-b862-e8e5cb7ba8db",
+            "predicted": "b143adaa-f1a6-4de4-8985-a5bd35e96279",
+            "count": 1
+          },
+          {
+            "truth": "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6",
+            "predicted": "64e5fb9e-5569-4e80-8e6c-f543af9469c7",
+            "count": 1
+          },
+          {
+            "truth": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+            "predicted": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+            "count": 1
+          },
+          {
+            "truth": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+            "predicted": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+            "count": 1
+          },
+          {
+            "truth": "d3be1a2a-ad82-495b-b738-b5e3dd664a0c",
+            "predicted": "6f13484e-6fdd-402d-baf3-3835835454d0",
+            "count": 1
+          },
+          {
+            "truth": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+            "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+            "count": 1
+          },
+          {
+            "truth": "f6432fec-e9c2-4b09-9e73-c46086cbd8ea",
+            "predicted": "0b3bbf97-0ec3-41da-add4-722d87329ec3",
+            "count": 1
+          },
+          {
+            "truth": "hf:AlhaiyaBilawal",
+            "predicted": "93c73081-bdf8-4eca-b325-d736b71e9b4b",
+            "count": 1
+          },
+          {
+            "truth": "hf:AlhaiyaBilawal",
+            "predicted": "hf:Pilu",
+            "count": 1
+          },
+          {
+            "truth": "hf:HansDhwani",
+            "predicted": "hf:Shankara",
+            "count": 1
+          },
+          {
+            "truth": "hf:Madhuvanti",
+            "predicted": "hf:Madhuvanti",
+            "count": 1
+          },
+          {
+            "truth": "hf:PuriyaKalyan",
+            "predicted": "f6432fec-e9c2-4b09-9e73-c46086cbd8ea",
+            "count": 1
+          },
+          {
+            "truth": "hf:Sarang",
+            "predicted": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+            "count": 1
+          },
+          {
+            "truth": "hf:Shankara",
+            "predicted": "4c2fc9cf-7f02-4afb-a60e-cf9f7c12f2ae",
+            "count": 1
+          },
+          {
+            "truth": "hf:Shivranjani",
+            "predicted": "hf:HansDhwani",
+            "count": 1
+          },
+          {
+            "truth": "hf:TilakKamod",
+            "predicted": "hf:Shankara",
+            "count": 1
+          },
+          {
+            "truth": "hf:Tilang",
+            "predicted": "hf:Pilu",
+            "count": 1
+          },
+          {
+            "truth": "hf:Yaman",
+            "predicted": "hf:Jaijaivanti",
+            "count": 1
+          }
+        ],
+        "macro_definition": "Mean over labels with truth support in original known-query groups"
+      },
+      "selected_control": {
+        "view": "full",
+        "ridge_penalty": 0.01
+      },
+      "device": "cuda",
+      "calibration": {
+        "status": "fitted_development",
+        "model_sha256": "23e1a7d68410514377f04787765f980f72d65488b8bb7186a2ead81f1ffed059",
+        "development_identity": "e2a76a4e470844902541492d8788a2c52f64cab9e3448995552c821e5d1f7962",
+        "temperature": 0.25,
+        "known_groups": 29,
+        "ood_groups": 21,
+        "known_class_support": {
+          "62b79291-73b0-4c77-a353-0f8bc6ed8362": 1,
+          "7591faad-e68a-4550-b675-8082842c6056": 2,
+          "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6": 1,
+          "a99e07d5-20a0-467b-8dcd-aa5a095177fd": 2,
+          "3b18e6fe-5ea0-4326-8d3d-c1fbcbe1cc9e": 1,
+          "3eb7ba30-4b94-432e-9618-875ee57e01ab": 1,
+          "hf:Madhuvanti": 1,
+          "hf:Malhar": 1,
+          "b143adaa-f1a6-4de4-8985-a5bd35e96279": 1,
+          "hf:AlhaiyaBilawal": 2,
+          "64e5fb9e-5569-4e80-8e6c-f543af9469c7": 3,
+          "hf:Yaman": 1,
+          "hf:Jaijaivanti": 1,
+          "179a85b3-ab72-4316-96e5-4e9e408639d7": 1,
+          "46997b02-f09c-4969-8138-4e1861f61967": 1,
+          "hf:HansDhwani": 1,
+          "hf:Shivranjani": 1,
+          "d3be1a2a-ad82-495b-b738-b5e3dd664a0c": 1,
+          "e6710c21-4b6c-413d-abb5-2146bad52b9d": 1,
+          "24a85738-02e8-4b0e-9098-926f57c19a50": 1,
+          "1b05a564-059f-445b-b325-cf26318367e3": 1,
+          "d9c603fa-875f-4b84-b851-c6a345427898": 1,
+          "4c2fc9cf-7f02-4afb-a60e-cf9f7c12f2ae": 1,
+          "23511a96-eb43-4d9c-ad70-491d356071b6": 1
+        },
+        "known_nll_after_temperature": 4.030507935936145,
+        "minimum_centroid_similarity": 0.9162850475311279,
+        "minimum_top_score_exclusive": 0.07816174030303955,
+        "ood_target_false_known_rate": 0.1,
+        "ood_threshold_fit_false_known_rate": 0.09523809523809523,
+        "known_threshold_fit_coverage": 0.0,
+        "confidence_is_probability": false,
+        "decision_settings": {
+          "maximum_ood_false_known": 0.1,
+          "minimum_calibration_groups": 10,
+          "minimum_class_parent_groups": 2,
+          "timeline_seconds": 5.0,
+          "switch_penalty": 1.5,
+          "minimum_state_seconds": 15.0,
+          "ambiguity_margin": 0.1
+        },
+        "limitations": [
+          "Calibration groups separate from epoch selection; no untouched calibration performance estimate",
+          "OOD fit covers only designated calibration identities/domains",
+          "Per-window threshold application and domain shift not independently validated",
+          "Temperature-scaled scores are comparative; no universal unknown guarantee"
+        ]
+      },
+      "external_metrics": {
+        "status": "ok",
+        "groups": 20,
+        "accuracy": 0.2,
+        "top3_label_recall": 0.3,
+        "macro_f1": 0.2476190476190476,
+        "balanced_accuracy": 0.1952380952380952,
+        "no_prediction_groups": 0,
+        "per_class": {
+          "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3": {
+            "support": 2,
+            "f1": 0.6666666666666666,
+            "recall": 0.5
+          },
+          "1b05a564-059f-445b-b325-cf26318367e3": {
+            "support": 5,
+            "f1": 0.3333333333333333,
+            "recall": 0.2
+          },
+          "3eb7ba30-4b94-432e-9618-875ee57e01ab": {
+            "support": 3,
+            "f1": 0.4,
+            "recall": 0.3333333333333333
+          },
+          "46997b02-f09c-4969-8138-4e1861f61967": {
+            "support": 3,
+            "f1": 0.3333333333333333,
+            "recall": 0.3333333333333333
+          },
+          "6f13484e-6fdd-402d-baf3-3835835454d0": {
+            "support": 3,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "a99e07d5-20a0-467b-8dcd-aa5a095177fd": {
+            "support": 2,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "e6710c21-4b6c-413d-abb5-2146bad52b9d": {
+            "support": 2,
+            "f1": 0.0,
+            "recall": 0.0
+          }
+        },
+        "confusion": [
+          {
+            "truth": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+            "predicted": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+            "count": 1
+          },
+          {
+            "truth": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+            "predicted": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+            "count": 1
+          },
+          {
+            "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+            "predicted": "1b05a564-059f-445b-b325-cf26318367e3",
+            "count": 1
+          },
+          {
+            "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+            "predicted": "6f13484e-6fdd-402d-baf3-3835835454d0",
+            "count": 1
+          },
+          {
+            "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+            "predicted": "f6432fec-e9c2-4b09-9e73-c46086cbd8ea",
+            "count": 1
+          },
+          {
+            "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+            "predicted": "hf:Malhar",
+            "count": 1
+          },
+          {
+            "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+            "predicted": "hf:Tilang",
+            "count": 1
+          },
+          {
+            "truth": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+            "predicted": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+            "count": 1
+          },
+          {
+            "truth": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+            "predicted": "40dbe1db-858f-4366-bef8-9076eb67340d",
+            "count": 1
+          },
+          {
+            "truth": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+            "predicted": "6f13484e-6fdd-402d-baf3-3835835454d0",
+            "count": 1
+          },
+          {
+            "truth": "46997b02-f09c-4969-8138-4e1861f61967",
+            "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+            "count": 1
+          },
+          {
+            "truth": "46997b02-f09c-4969-8138-4e1861f61967",
+            "predicted": "6f13484e-6fdd-402d-baf3-3835835454d0",
+            "count": 1
+          },
+          {
+            "truth": "46997b02-f09c-4969-8138-4e1861f61967",
+            "predicted": "dd59147d-8775-44ff-a36b-0d9f15b31319",
+            "count": 1
+          },
+          {
+            "truth": "6f13484e-6fdd-402d-baf3-3835835454d0",
+            "predicted": "1e7de02f-e77f-405a-a033-f31117aaf955",
+            "count": 1
+          },
+          {
+            "truth": "6f13484e-6fdd-402d-baf3-3835835454d0",
+            "predicted": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+            "count": 1
+          },
+          {
+            "truth": "6f13484e-6fdd-402d-baf3-3835835454d0",
+            "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+            "count": 1
+          },
+          {
+            "truth": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+            "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+            "count": 1
+          },
+          {
+            "truth": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+            "predicted": "d3be1a2a-ad82-495b-b738-b5e3dd664a0c",
+            "count": 1
+          },
+          {
+            "truth": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+            "predicted": "23511a96-eb43-4d9c-ad70-491d356071b6",
+            "count": 1
+          },
+          {
+            "truth": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+            "predicted": "93c73081-bdf8-4eca-b325-d736b71e9b4b",
+            "count": 1
+          }
+        ],
+        "macro_definition": "Mean over labels with truth support in original known-query groups"
+      },
+      "decision_counts": {
+        "unmatched": 19,
+        "unvalidated_candidate": 1
+      },
+      "accepted_file_coverage": 0.0,
+      "model_sha256": "23e1a7d68410514377f04787765f980f72d65488b8bb7186a2ead81f1ffed059",
+      "windows": 9238,
+      "source_snapshot_verified": true
+    }
+  },
+  "verification_scope": "Artifact/role/mechanics reconciliation; not independent musical validation",
+  "phrase_pilot": {
+    "requested": 8,
+    "usable": 5,
+    "independent_validation": false
+  }
+}

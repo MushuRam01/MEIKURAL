@@ -6,12 +6,57 @@ import json
 import os
 import shutil
 import tempfile
+import time
+import uuid
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 from ragsense.audio.stream import decoder_version, windows
 from ragsense.common import ROOT, digest, file_hash, load_config, read_rows, save_json
+
+EXTRACTION_SOURCES = (
+    "common.py",
+    "audio/stream.py",
+    "encoders/mert.py",
+    "features/cache.py",
+)
+
+
+def extraction_code_hashes(root=ROOT):
+    return {
+        str(Path("AI_system/src/ragsense") / name): file_hash(
+            root / "AI_system/src/ragsense" / name
+        )
+        for name in EXTRACTION_SOURCES
+    }
+
+
+def make_protocol(cfg):
+    from ragsense.encoders.mert import select_device
+
+    encoder = json.loads((ROOT / cfg["encoder_config"]).read_text())
+    if (
+        encoder["sample_rate"] != cfg["sample_rate"]
+        or encoder["maximum_seconds"] < cfg["window_seconds"]
+    ):
+        raise ValueError("Encoder incompatible with frozen chunk index")
+    return {
+        "protocol_version": 2,
+        "encoder_config": encoder,
+        "frame_rate": encoder["expected_frame_rate"],
+        "trajectory_step_seconds": encoder["trajectory_step_seconds"],
+        "checkpoint_sha256": json.loads(
+            (ROOT / encoder["local_model_dir"] / "snapshot_provenance.json").read_text()
+        )["weights_sha256"],
+        "decoder": decoder_version(),
+        "code": extraction_code_hashes(),
+        "versions": {
+            p: importlib.metadata.version(p)
+            for p in ["torch", "torchaudio", "transformers", "numpy", "scipy"]
+        },
+        "device": select_device(encoder["device"]),
+    }
 
 
 def cache_identity(chunk, protocol):
@@ -36,7 +81,7 @@ class FeatureCache:
         self.maximum = maximum_gib * 2**30
         self.used = sum(p.stat().st_size for p in self.root.rglob("*") if p.is_file())
 
-    def get(self, chunk):
+    def get(self, chunk, validate_arrays=True):
         key = cache_identity(chunk, self.protocol)
         folder = self.root / key[:2] / key
         marker = folder / "status.json"
@@ -49,14 +94,31 @@ class FeatureCache:
             path = folder / "features.npz"
             if not path.exists() or file_hash(path) != info["feature_sha256"]:
                 raise ValueError("Corrupt feature cache")
-            with np.load(path, allow_pickle=False) as data:
-                if not all(np.isfinite(data[k]).all() for k in data.files):
-                    raise ValueError("Nonfinite cached features")
+            if validate_arrays:
+                with np.load(path, allow_pickle=False) as data:
+                    if not all(np.isfinite(data[k]).all() for k in data.files):
+                        raise ValueError("Nonfinite cached features")
         elif info["status"] != "insufficient_audio":
             raise ValueError("Invalid cache status")
         return dict(
             info, inventory_id=chunk["inventory_id"], chunk_id=chunk["chunk_id"]
         )
+
+    def record(self, chunk, info, hit):
+        receipt = dict(
+            info,
+            chronological_index=chunk.get("chronological_index"),
+            file_checksum=chunk["file_checksum"],
+            start_sample=chunk["start_sample"],
+            cache_hit=hit,
+        )
+        save_json(
+            self.root
+            / "receipts"
+            / (digest([chunk["inventory_id"], chunk["start_sample"]]) + ".json"),
+            receipt,
+        )
+        return receipt
 
     def put(self, chunk, features, reason=None):
         key = cache_identity(chunk, self.protocol)
@@ -151,11 +213,16 @@ def extract(selected, cfg, encoder, cache):
     results = []
     for asset, requested in groups.items():
         requested.sort(key=lambda r: r["start_sample"])
-        missing = {r["start_sample"]: r for r in requested if cache.get(r) is None}
+        existing = {r["start_sample"]: cache.get(r) for r in requested}
+        missing = {
+            r["start_sample"]: r
+            for r in requested
+            if existing[r["start_sample"]] is None
+        }
         for row in requested:
-            cached = cache.get(row)
+            cached = existing[row["start_sample"]]
             if cached:
-                results.append(dict(cached, cache_hit=True))
+                results.append(cache.record(row, cached, True))
         if not missing:
             continue
         first = requested[0]
@@ -187,7 +254,7 @@ def extract(selected, cfg, encoder, cache):
                     result = cache.put(row, None, str(error))
                 else:
                     result = cache.put(row, features)
-                results.append(dict(result, cache_hit=False))
+                results.append(cache.record(row, result, False))
                 print(
                     f"{asset} start={start / cfg['sample_rate']:.3f}s {result['status']}",
                     flush=True,
@@ -242,34 +309,9 @@ def main():
     chosen = chosen if args.all else chosen[: args.limit]
     if not chosen:
         raise ValueError("No matching indexed chunks")
-    from ragsense.encoders.mert import FrozenMERT, select_device
+    from ragsense.encoders.mert import FrozenMERT
 
-    encoder_cfg = json.loads((ROOT / cfg["encoder_config"]).read_text())
-    if (
-        encoder_cfg["sample_rate"] != cfg["sample_rate"]
-        or encoder_cfg["maximum_seconds"] < cfg["window_seconds"]
-    ):
-        raise ValueError("Encoder incompatible with frozen chunk index")
-    protocol = {
-        "encoder_config": encoder_cfg,
-        "frame_rate": encoder_cfg["expected_frame_rate"],
-        "trajectory_step_seconds": encoder_cfg["trajectory_step_seconds"],
-        "checkpoint_sha256": json.loads(
-            (
-                ROOT / encoder_cfg["local_model_dir"] / "snapshot_provenance.json"
-            ).read_text()
-        )["weights_sha256"],
-        "decoder": decoder_version(),
-        "code": {
-            str(p.relative_to(ROOT)): file_hash(p)
-            for p in sorted((ROOT / "AI_system/src/ragsense").rglob("*.py"))
-        },
-        "versions": {
-            p: importlib.metadata.version(p)
-            for p in ["torch", "torchaudio", "transformers", "numpy", "scipy"]
-        },
-        "device": select_device(encoder_cfg["device"]),
-    }
+    protocol = make_protocol(cfg)
     cache_root = output / "features" / digest(protocol)
     cache = FeatureCache(
         cache_root, protocol, cfg["cache_min_free_gib"], cfg["cache_max_gib"]
@@ -287,31 +329,81 @@ def main():
         os.write(descriptor, str(os.getpid()).encode())
         os.close(descriptor)
         save_json(cache_root / "protocol.json", protocol)
-        encoder = (
-            FrozenMERT(ROOT / cfg["encoder_config"])
-            if any(cache.get(row) is None for row in chosen)
-            else None
-        )
-        results = extract(chosen, cfg, encoder, cache)
+        run_path = cache_root / "runs" / (uuid.uuid4().hex + ".json")
         run = {
+            "status": "running",
             "experiment": args.experiment,
             "split": args.split,
             "selected": len(chosen),
-            "results": results,
+            "selection": [
+                {
+                    "inventory_id": r["inventory_id"],
+                    "chronological_index": r["chronological_index"],
+                    "chunk_id": r["chunk_id"],
+                }
+                for r in chosen
+            ],
             "chunk_index_sha256": report["chunk_index_sha256"],
+            "protocol_hash": digest(protocol),
             "cache_root": str(cache_root),
         }
-        save_json(output / "last_cache_run.json", run)
-        print(
-            json.dumps(
-                {
-                    "selected": len(chosen),
-                    "cache_hits": sum(r["cache_hit"] for r in results),
-                    "cache_root": str(cache_root),
-                },
-                indent=2,
+        save_json(run_path, run)
+        started = time.perf_counter()
+        try:
+            missing = sum(
+                cache.get(row, validate_arrays=False) is None for row in chosen
             )
-        )
+            # Conservative uncompressed estimate, including masks and trajectory arrays.
+            ec = protocol["encoder_config"]
+            frames = round(cfg["window_seconds"] * protocol["frame_rate"])
+            estimate = missing * (
+                len(ec["selected_layers_one_based"])
+                * frames
+                * ec["expected_hidden_size"]
+                * 2
+                + cfg["window_seconds"]
+                * len(ec["selected_layers_one_based"])
+                * ec["expected_hidden_size"]
+                * 2
+                + 32768
+            )
+            if (
+                cache.used + estimate > cache.maximum
+                or shutil.disk_usage(cache_root).free - estimate < cache.minimum
+            ):
+                raise RuntimeError(
+                    "Extraction preflight exceeds quota/free-disk reserve"
+                )
+            encoder = FrozenMERT(ROOT / cfg["encoder_config"]) if missing else None
+            results = extract(chosen, cfg, encoder, cache)
+            if len(results) != len(chosen):
+                raise ValueError("Incomplete selected-window coverage")
+            run.update(
+                status="complete",
+                results=results,
+                seconds=time.perf_counter() - started,
+                feature_failures=sum(r["status"] != "ok" for r in results),
+                cache_hits=sum(r["cache_hit"] for r in results),
+            )
+            save_json(run_path, run)
+            save_json(output / "last_cache_run.json", run)
+            print(
+                json.dumps(
+                    {
+                        "selected": len(chosen),
+                        "cache_hits": run["cache_hits"],
+                        "cache_root": str(cache_root),
+                        "run_path": str(run_path),
+                    },
+                    indent=2,
+                )
+            )
+        except Exception as error:
+            run.update(
+                status="failed", error=str(error), seconds=time.perf_counter() - started
+            )
+            save_json(run_path, run)
+            raise
     finally:
         lock.unlink(missing_ok=True)
 

@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-29",
+  "release": "system_v3",
+  "tests": {
+    "passed": 53,
+    "seconds": 4.43,
+    "log_sha256": "fa700a212434e81d9d2415ca24a1477901717f205ab58d11a9d4978f7b8a328e"
+  },
+  "http": {
+    "version": "system_v3",
+    "http_raw_analysis_job": "passed",
+    "musical_evidence": "experimental and explicitly unvalidated",
+    "phrase_comparisons": 5,
+    "static_assets_status": 200,
+    "csrf_without_token_status": 403,
+    "reference_wav_bytes": 1323044,
+    "input_range_status": 206,
+    "analysis_id": "0867da1eef03fb999a4dec7e",
+    "usable_windows": 1,
+    "runtime_matches_training": true,
+    "learning_enabled": false,
+    "browser_visual_test": "unavailable: browser host inaccessible"
+  },
+  "cuda_raw_cached_equivalence": {
+    "analysis_id": "d045548ec008d306d53f9ad9",
+    "source_inventory_id": "saraga-06bd4393344fcae130113774",
+    "source_interval_s": [
+      285.0,
+      315.0
+    ],
+    "cached_raw_summary_cosine": 1.0,
+    "maximum_summary_difference": 0.0,
+    "runtime_protocol_matches_training": true,
+    "device": "cuda",
+    "usable_windows": 1,
+    "melody_status": "requires_independent_human_review",
+    "phrase_comparisons": 5,
+    "note": "Bounded mechanics/equivalence test of training audio; not independent accuracy or gold pitch validation"
+  },
+  "actual_cpu_inference": {
+    "device": "cpu",
+    "usable_windows": 1,
+    "actual_duration_s": 1.0,
+    "runtime_protocol_disclosed": "c410250de2dbe1721802b0cfbbbf33321e522ba3ae3cfe55f58fbb4b16be7225",
+    "matches_cuda_training_protocol": false,
+    "note": "Actual CPU inference from raw audio; different runtime is disclosed and ineligible for silent learning consolidation"
+  },
+  "protected_reencode": {
+    "status": "protected",
+    "artifact": "AI_system/artifacts/system/system_v2/safety_probe/screen_result.json"
+  },
+  "legacy_retrieval_intact": {
+    "primary": {
+      "k": 1,
+      "index_identity": "f5d9aab3a1307e7fb13baf155983b7ae6b04ac1aad94f4d172b505f57fc0fec6"
+    },
+    "combined": {
+      "k": 5,
+      "index_identity": "d6b5b36a9d1d19a3259ce35ed51e6b6741b60cc5f8d04ec4f4c3a6a8191f3201"
+    }
+  },
+  "training_feature_protocol": "b9e0ead2618bde6591cc66e850483da97d7a1f2829b8c9cdfe86ca83dcb8cba4",
+  "independent_gold_available": false,
+  "real_user_feedback_consolidated": false,
+  "browser_visual_verification": false,
+  "notes": [
+    "Old raw/cached smoke reused immutable extraction dependencies; final and development head arrays have maximum weight difference 0.0",
+    "No final stage/OOD test was encoded or queried",
+    "No claimed named-pakad, film-mixture, universal unknown or active-learning efficiency validation"
+  ]
+}

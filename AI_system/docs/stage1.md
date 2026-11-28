@@ -54,7 +54,7 @@ Indexing streams the full audio, with four bounded CPU decoders; no intermediate
 
 ## Cache contract
 
-`features/<protocol_hash>/<key_prefix>/<content_key>/` stores compressed NumPy arrays and `status.json` completion metadata. The protocol pins encoder config/revision/weight SHA, package versions, device/precision, decoder and all current AI source hashes. Content keys additionally include source audio SHA, integer boundaries, real length, sample rate and window size. Labels are not model inputs. Split/recording provenance remains in frozen manifests and extraction run records.
+`features/<protocol_hash>/<key_prefix>/<content_key>/` stores compressed NumPy arrays and `status.json` completion metadata. The protocol pins encoder config/revision/weight SHA, package versions, device/precision, decoder and scoped extraction-dependency source hashes. Content keys additionally include source audio SHA, integer boundaries, real length, sample rate and window size. Labels are not model inputs. Split/recording provenance remains in frozen manifests and extraction run records.
 
 Arrays: summary float32 [4096]; selected tokens float16 [2,750,1024]; one-second trajectory float16 [30,2048]; aligned token/trajectory masks; float32 per-step valid durations; integer valid sample interval. Unused slots are zero, masks false. Frame quantisation is 1/25 s; real sample duration remains authoritative for recording aggregation. Reload into float32 before fitting small models. Overlapping chunk trajectories must be reconciled on the recording timeline before sequence modelling.
 
@@ -83,3 +83,7 @@ Full extraction is a separate user-launched operation, for example `python3 -m r
 ## Verification
 
 Nineteen focused tests cover sample bounds for 1/15/30/45/70 seconds; arithmetic channel mean and overlap; deterministic grouping and protected-test refusal; atomic cache interruption/resume, mismatch/corruption, failure outcomes, aligned padding masks; and agreement of streamed vs direct synthetic features. Existing encoder/dataset tests also pass. Two real training windows were cached on CUDA and an immediate rerun returned two cache hits; a short HF clip checks padded feature masks. No model accuracy or calibrated unknown-detection claim follows from these checks.
+
+## Retrieval integration update — 28 November 2026
+
+The exact-retrieval block is implemented; see [retrieval.md](retrieval.md). Extraction now uses a scoped code identity and durable runs/receipts. Historical smoke feature namespaces are not migrated. Recorded first-stage test counts above describe that earlier milestone; the current suite has 31 passing tests. Full train/validation extraction remains user-launched.

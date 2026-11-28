@@ -1,0 +1,22 @@
+{
+  "version": "handpicked_v2",
+  "root": "data/test_ver1_handpicked",
+  "output_root": "AI_system/artifacts/handpicked/handpicked_v2",
+  "retrieval_base": "AI_system/configs/retrieval.json",
+  "retrieval_run_config": "AI_system/configs/retrieval_handpicked_v2.json",
+  "workers": 4,
+  "require_cuda": true,
+  "write_queue": 3,
+  "benchmark_windows": 32,
+  "fingerprint_segment_frames": 256,
+  "fingerprint_stride_frames": 128,
+  "label_mapping": {
+    "bhairavi": "Bhairabi",
+    "jog": "Jog",
+    "lalit": "Lalat",
+    "marwa": "Marwa",
+    "miyan_malhar": "Miya malhar",
+    "sree": "Shree",
+    "todi": "Todi"
+  }
+}

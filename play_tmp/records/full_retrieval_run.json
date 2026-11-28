@@ -1,0 +1,1350 @@
+{
+  "version": "retrieval_handpicked_v2",
+  "feature_protocol": "b9e0ead2618bde6591cc66e850483da97d7a1f2829b8c9cdfe86ca83dcb8cba4",
+  "development": {
+    "status": "complete",
+    "selected": 9138,
+    "protocol": "b9e0ead2618bde6591cc66e850483da97d7a1f2829b8c9cdfe86ca83dcb8cba4",
+    "protection": {
+      "path": "AI_system/artifacts/handpicked/handpicked_v2/protection.json",
+      "sha256": "677b3e1aba446050a1b1c18d26eb24906be33e3798d0de4a42ba2b2bcf5c1898"
+    },
+    "seconds": 18.913806764999208,
+    "failures": 0,
+    "cache_hits": 9138,
+    "peak_cuda_allocated_bytes": 2529717760
+  },
+  "external_source_assets": 20,
+  "source_overlap_candidate_pairs": 26,
+  "excluded_groups": 8,
+  "artist_scope_correction": [
+    {
+      "inventory_id": "saraga-6b769cc0b78ccc16deb239e3",
+      "evidence_group": "saraga-6b769cc0b78ccc16deb239e3",
+      "artist_ids": [
+        "da8867a9-0794-49db-9f3a-67e1050febbe"
+      ],
+      "reason": "principal artist occurs in training; expanded credits empty; quarantine validation group without moving it into training"
+    },
+    {
+      "inventory_id": "saraga-99b144630e15be03fab86bac",
+      "evidence_group": "saraga-99b144630e15be03fab86bac",
+      "artist_ids": [
+        "da8867a9-0794-49db-9f3a-67e1050febbe"
+      ],
+      "reason": "principal artist occurs in training; expanded credits empty; quarantine validation group without moving it into training"
+    }
+  ],
+  "experiments": {
+    "primary": {
+      "references": 6185,
+      "classes": 39,
+      "selected_k": 1,
+      "internal_metrics": {
+        "status": "ok",
+        "groups": 6,
+        "accuracy": 0.0,
+        "top3_label_recall": 0.0,
+        "macro_f1": 0.0,
+        "balanced_accuracy": 0.0,
+        "no_prediction_groups": 0,
+        "per_class": {
+          "1b05a564-059f-445b-b325-cf26318367e3": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "24a85738-02e8-4b0e-9098-926f57c19a50": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "64e5fb9e-5569-4e80-8e6c-f543af9469c7": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "91d1601a-bffc-44ce-b862-e8e5cb7ba8db": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "d9c603fa-875f-4b84-b851-c6a345427898": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "e6710c21-4b6c-413d-abb5-2146bad52b9d": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          }
+        },
+        "confusion": [
+          {
+            "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+            "predicted": "9571385f-2743-41a1-9c6d-3db0545a6773",
+            "count": 1
+          },
+          {
+            "truth": "24a85738-02e8-4b0e-9098-926f57c19a50",
+            "predicted": "91d1601a-bffc-44ce-b862-e8e5cb7ba8db",
+            "count": 1
+          },
+          {
+            "truth": "64e5fb9e-5569-4e80-8e6c-f543af9469c7",
+            "predicted": "f7fddfc0-8c1d-4dd2-90d5-5d51a99d61f8",
+            "count": 1
+          },
+          {
+            "truth": "91d1601a-bffc-44ce-b862-e8e5cb7ba8db",
+            "predicted": "fc39cd87-6396-44e5-be57-7d25f6144589",
+            "count": 1
+          },
+          {
+            "truth": "d9c603fa-875f-4b84-b851-c6a345427898",
+            "predicted": "1b05a564-059f-445b-b325-cf26318367e3",
+            "count": 1
+          },
+          {
+            "truth": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+            "predicted": "f6432fec-e9c2-4b09-9e73-c46086cbd8ea",
+            "count": 1
+          }
+        ],
+        "macro_definition": "Mean over labels with truth support in original known-query groups",
+        "retrieval_label_recall_at_k": 0.01864035087719298,
+        "mean_reciprocal_rank": 0.01864035087719298
+      },
+      "internal_bootstrap": {
+        "status": "ok",
+        "method": "percentile bootstrap of duplicate-linked parent groups; fixed original class set",
+        "intervals_95": {
+          "accuracy": [
+            0.0,
+            0.0
+          ],
+          "macro_f1": [
+            0.0,
+            0.0
+          ],
+          "balanced_accuracy": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "external": {
+        "experiment": "primary",
+        "index_identity": "f5d9aab3a1307e7fb13baf155983b7ae6b04ac1aad94f4d172b505f57fc0fec6",
+        "protection": {
+          "path": "AI_system/artifacts/handpicked/handpicked_v2/protection.json",
+          "sha256": "677b3e1aba446050a1b1c18d26eb24906be33e3798d0de4a42ba2b2bcf5c1898"
+        },
+        "k": 1,
+        "files": 20,
+        "class_labels": {
+          "f6432fec-e9c2-4b09-9e73-c46086cbd8ea": "Ahir bhairav",
+          "b143adaa-f1a6-4de4-8985-a5bd35e96279": "Bairagi",
+          "dd59147d-8775-44ff-a36b-0d9f15b31319": "Bilaskhani todi",
+          "7c9ab484-a912-4b8e-b421-5751f9b1e104": "Kalavati",
+          "64e5fb9e-5569-4e80-8e6c-f543af9469c7": "Malkauns",
+          "54c4214c-05b9-4acc-8f77-6d5786e43a2e": "Marubihag",
+          "d3be1a2a-ad82-495b-b738-b5e3dd664a0c": "Multani",
+          "9571385f-2743-41a1-9c6d-3db0545a6773": "Nat bhairav",
+          "f7fddfc0-8c1d-4dd2-90d5-5d51a99d61f8": "Rageshri",
+          "fc39cd87-6396-44e5-be57-7d25f6144589": "Shuddha kalyan",
+          "40dbe1db-858f-4366-bef8-9076eb67340d": "Shuddh sarang",
+          "6f13484e-6fdd-402d-baf3-3835835454d0": "Todi",
+          "62b79291-73b0-4c77-a353-0f8bc6ed8362": "Des",
+          "a99e07d5-20a0-467b-8dcd-aa5a095177fd": "Lalat",
+          "0b3bbf97-0ec3-41da-add4-722d87329ec3": "Madhukauns",
+          "3eb7ba30-4b94-432e-9618-875ee57e01ab": "Marwa",
+          "1b05a564-059f-445b-b325-cf26318367e3": "Miya malhar",
+          "fa28470c-d413-44c7-94da-181f530cbfdd": "Puriya dhanashree",
+          "48b37bed-e847-4882-8a01-5c721e07f07d": "Yaman kalyan",
+          "e6710c21-4b6c-413d-abb5-2146bad52b9d": "Bhairabi",
+          "81b63c29-8e30-4de6-b929-a4ba060a1cf6": "Saraswati",
+          "d9c603fa-875f-4b84-b851-c6a345427898": "Abhogi",
+          "93c73081-bdf8-4eca-b325-d736b71e9b4b": "Khamaj",
+          "5688eac9-1196-4baf-ba57-c96bab414022": "Bahar",
+          "ba3242d0-8d40-4d93-865e-d2e2497ea2a8": "Gaud malhar",
+          "95dad5c5-8d27-4be8-a37d-86ddd0ccb2af": "Bhatiyar",
+          "24a85738-02e8-4b0e-9098-926f57c19a50": "Bhimpalas",
+          "e771a74d-545d-41d5-816b-43403a818b0c": "Bhoop",
+          "1c1edb27-2f3e-49ab-9f91-3a113b4ba135": "Gawti",
+          "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6": "Bihag",
+          "0e57e441-ccee-4df2-9874-949a653714ef": "Hameer",
+          "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3": "Jog",
+          "aad22288-2d33-4afd-be76-1690b42dc9e2": "Kirwani",
+          "a9ee554f-f146-43e9-b2d0-9bb31fd4b57d": "Kedar",
+          "179a85b3-ab72-4316-96e5-4e9e408639d7": "Bibhas",
+          "46997b02-f09c-4969-8138-4e1861f61967": "Shree",
+          "91d1601a-bffc-44ce-b862-e8e5cb7ba8db": "Ramdasi malhar",
+          "7a2f147b-5914-44bf-afb4-745631f1fe11": "Lalit pancham",
+          "eedc8258-2270-4da4-b7a6-388c842ae77a": "Mishra piloo"
+        },
+        "windows": 2567,
+        "file_metrics": {
+          "status": "ok",
+          "groups": 20,
+          "accuracy": 0.2,
+          "top3_label_recall": 0.35,
+          "macro_f1": 0.23129251700680273,
+          "balanced_accuracy": 0.2619047619047619,
+          "no_prediction_groups": 0,
+          "per_class": {
+            "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3": {
+              "support": 2,
+              "f1": 0.6666666666666666,
+              "recall": 0.5
+            },
+            "1b05a564-059f-445b-b325-cf26318367e3": {
+              "support": 5,
+              "f1": 0.0,
+              "recall": 0.0
+            },
+            "3eb7ba30-4b94-432e-9618-875ee57e01ab": {
+              "support": 3,
+              "f1": 0.0,
+              "recall": 0.0
+            },
+            "46997b02-f09c-4969-8138-4e1861f61967": {
+              "support": 3,
+              "f1": 0.2857142857142857,
+              "recall": 0.3333333333333333
+            },
+            "6f13484e-6fdd-402d-baf3-3835835454d0": {
+              "support": 3,
+              "f1": 0.0,
+              "recall": 0.0
+            },
+            "a99e07d5-20a0-467b-8dcd-aa5a095177fd": {
+              "support": 2,
+              "f1": 0.6666666666666666,
+              "recall": 1.0
+            },
+            "e6710c21-4b6c-413d-abb5-2146bad52b9d": {
+              "support": 2,
+              "f1": 0.0,
+              "recall": 0.0
+            }
+          },
+          "confusion": [
+            {
+              "truth": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+              "predicted": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+              "count": 1
+            },
+            {
+              "truth": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+              "predicted": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+              "count": 1
+            },
+            {
+              "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+              "predicted": "179a85b3-ab72-4316-96e5-4e9e408639d7",
+              "count": 1
+            },
+            {
+              "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+              "predicted": "24a85738-02e8-4b0e-9098-926f57c19a50",
+              "count": 1
+            },
+            {
+              "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+              "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+              "count": 1
+            },
+            {
+              "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+              "predicted": "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6",
+              "count": 1
+            },
+            {
+              "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+              "predicted": "d3be1a2a-ad82-495b-b738-b5e3dd664a0c",
+              "count": 1
+            },
+            {
+              "truth": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+              "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+              "count": 1
+            },
+            {
+              "truth": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+              "predicted": "d3be1a2a-ad82-495b-b738-b5e3dd664a0c",
+              "count": 1
+            },
+            {
+              "truth": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+              "predicted": "fc39cd87-6396-44e5-be57-7d25f6144589",
+              "count": 1
+            },
+            {
+              "truth": "46997b02-f09c-4969-8138-4e1861f61967",
+              "predicted": "179a85b3-ab72-4316-96e5-4e9e408639d7",
+              "count": 1
+            },
+            {
+              "truth": "46997b02-f09c-4969-8138-4e1861f61967",
+              "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+              "count": 1
+            },
+            {
+              "truth": "46997b02-f09c-4969-8138-4e1861f61967",
+              "predicted": "54c4214c-05b9-4acc-8f77-6d5786e43a2e",
+              "count": 1
+            },
+            {
+              "truth": "6f13484e-6fdd-402d-baf3-3835835454d0",
+              "predicted": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+              "count": 1
+            },
+            {
+              "truth": "6f13484e-6fdd-402d-baf3-3835835454d0",
+              "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+              "count": 1
+            },
+            {
+              "truth": "6f13484e-6fdd-402d-baf3-3835835454d0",
+              "predicted": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+              "count": 1
+            },
+            {
+              "truth": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+              "predicted": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+              "count": 2
+            },
+            {
+              "truth": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+              "predicted": "179a85b3-ab72-4316-96e5-4e9e408639d7",
+              "count": 2
+            }
+          ],
+          "macro_definition": "Mean over labels with truth support in original known-query groups"
+        },
+        "group_metrics": {
+          "status": "ok",
+          "groups": 20,
+          "accuracy": 0.2,
+          "top3_label_recall": 0.35,
+          "macro_f1": 0.23129251700680273,
+          "balanced_accuracy": 0.2619047619047619,
+          "no_prediction_groups": 0,
+          "per_class": {
+            "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3": {
+              "support": 2,
+              "f1": 0.6666666666666666,
+              "recall": 0.5
+            },
+            "1b05a564-059f-445b-b325-cf26318367e3": {
+              "support": 5,
+              "f1": 0.0,
+              "recall": 0.0
+            },
+            "3eb7ba30-4b94-432e-9618-875ee57e01ab": {
+              "support": 3,
+              "f1": 0.0,
+              "recall": 0.0
+            },
+            "46997b02-f09c-4969-8138-4e1861f61967": {
+              "support": 3,
+              "f1": 0.2857142857142857,
+              "recall": 0.3333333333333333
+            },
+            "6f13484e-6fdd-402d-baf3-3835835454d0": {
+              "support": 3,
+              "f1": 0.0,
+              "recall": 0.0
+            },
+            "a99e07d5-20a0-467b-8dcd-aa5a095177fd": {
+              "support": 2,
+              "f1": 0.6666666666666666,
+              "recall": 1.0
+            },
+            "e6710c21-4b6c-413d-abb5-2146bad52b9d": {
+              "support": 2,
+              "f1": 0.0,
+              "recall": 0.0
+            }
+          },
+          "confusion": [
+            {
+              "truth": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+              "predicted": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+              "count": 1
+            },
+            {
+              "truth": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+              "predicted": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+              "count": 1
+            },
+            {
+              "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+              "predicted": "179a85b3-ab72-4316-96e5-4e9e408639d7",
+              "count": 1
+            },
+            {
+              "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+              "predicted": "24a85738-02e8-4b0e-9098-926f57c19a50",
+              "count": 1
+            },
+            {
+              "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+              "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+              "count": 1
+            },
+            {
+              "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+              "predicted": "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6",
+              "count": 1
+            },
+            {
+              "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+              "predicted": "d3be1a2a-ad82-495b-b738-b5e3dd664a0c",
+              "count": 1
+            },
+            {
+              "truth": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+              "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+              "count": 1
+            },
+            {
+              "truth": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+              "predicted": "d3be1a2a-ad82-495b-b738-b5e3dd664a0c",
+              "count": 1
+            },
+            {
+              "truth": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+              "predicted": "fc39cd87-6396-44e5-be57-7d25f6144589",
+              "count": 1
+            },
+            {
+              "truth": "46997b02-f09c-4969-8138-4e1861f61967",
+              "predicted": "179a85b3-ab72-4316-96e5-4e9e408639d7",
+              "count": 1
+            },
+            {
+              "truth": "46997b02-f09c-4969-8138-4e1861f61967",
+              "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+              "count": 1
+            },
+            {
+              "truth": "46997b02-f09c-4969-8138-4e1861f61967",
+              "predicted": "54c4214c-05b9-4acc-8f77-6d5786e43a2e",
+              "count": 1
+            },
+            {
+              "truth": "6f13484e-6fdd-402d-baf3-3835835454d0",
+              "predicted": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+              "count": 1
+            },
+            {
+              "truth": "6f13484e-6fdd-402d-baf3-3835835454d0",
+              "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+              "count": 1
+            },
+            {
+              "truth": "6f13484e-6fdd-402d-baf3-3835835454d0",
+              "predicted": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+              "count": 1
+            },
+            {
+              "truth": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+              "predicted": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+              "count": 2
+            },
+            {
+              "truth": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+              "predicted": "179a85b3-ab72-4316-96e5-4e9e408639d7",
+              "count": 2
+            }
+          ],
+          "macro_definition": "Mean over labels with truth support in original known-query groups"
+        },
+        "group_bootstrap": {
+          "status": "ok",
+          "method": "percentile bootstrap of duplicate-linked parent groups; fixed original class set",
+          "intervals_95": {
+            "accuracy": [
+              0.05,
+              0.4
+            ],
+            "macro_f1": [
+              0.04081632653061224,
+              0.3469387755102041
+            ],
+            "balanced_accuracy": [
+              0.047619047619047616,
+              0.39285714285714285
+            ]
+          }
+        },
+        "failures": 0,
+        "seconds": 191.60618234200047,
+        "code_sha256": "532206569e0a9f4737a97a478e3679ef595636509b15fbf55a6f0b6ec108ce44",
+        "limitations": [
+          "External development validation, not pristine blind test",
+          "No calibrated unknown rejection or named musical feature explanation",
+          "All reference classes searched; scores comparative, not probabilities",
+          "Fingerprint screening heuristic; external performer identities unresolved"
+        ]
+      },
+      "failed_windows": 0,
+      "per_file_plots": 20,
+      "index_identity": "f5d9aab3a1307e7fb13baf155983b7ae6b04ac1aad94f4d172b505f57fc0fec6"
+    },
+    "combined": {
+      "references": 7650,
+      "classes": 61,
+      "selected_k": 5,
+      "internal_metrics": {
+        "status": "ok",
+        "groups": 57,
+        "accuracy": 0.05263157894736842,
+        "top3_label_recall": 0.15789473684210525,
+        "macro_f1": 0.03958333333333333,
+        "balanced_accuracy": 0.0390625,
+        "no_prediction_groups": 0,
+        "per_class": {
+          "179a85b3-ab72-4316-96e5-4e9e408639d7": {
+            "support": 3,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "1b05a564-059f-445b-b325-cf26318367e3": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "23511a96-eb43-4d9c-ad70-491d356071b6": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "24a85738-02e8-4b0e-9098-926f57c19a50": {
+            "support": 2,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "3b18e6fe-5ea0-4326-8d3d-c1fbcbe1cc9e": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "3eb7ba30-4b94-432e-9618-875ee57e01ab": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "46997b02-f09c-4969-8138-4e1861f61967": {
+            "support": 2,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "4c2fc9cf-7f02-4afb-a60e-cf9f7c12f2ae": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "62b79291-73b0-4c77-a353-0f8bc6ed8362": {
+            "support": 2,
+            "f1": 0.6666666666666666,
+            "recall": 0.5
+          },
+          "64e5fb9e-5569-4e80-8e6c-f543af9469c7": {
+            "support": 5,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "6f13484e-6fdd-402d-baf3-3835835454d0": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "7591faad-e68a-4550-b675-8082842c6056": {
+            "support": 4,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "91d1601a-bffc-44ce-b862-e8e5cb7ba8db": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6": {
+            "support": 2,
+            "f1": 0.2,
+            "recall": 0.5
+          },
+          "a99e07d5-20a0-467b-8dcd-aa5a095177fd": {
+            "support": 4,
+            "f1": 0.4,
+            "recall": 0.25
+          },
+          "b143adaa-f1a6-4de4-8985-a5bd35e96279": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "d3be1a2a-ad82-495b-b738-b5e3dd664a0c": {
+            "support": 2,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "d9c603fa-875f-4b84-b851-c6a345427898": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "e6710c21-4b6c-413d-abb5-2146bad52b9d": {
+            "support": 2,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "f6432fec-e9c2-4b09-9e73-c46086cbd8ea": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "hf:AlhaiyaBilawal": {
+            "support": 4,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "hf:HansDhwani": {
+            "support": 2,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "hf:Jaijaivanti": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "hf:Madhuvanti": {
+            "support": 2,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "hf:Malhar": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "hf:PuriyaKalyan": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "hf:Sarang": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "hf:Shankara": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "hf:Shivranjani": {
+            "support": 2,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "hf:TilakKamod": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "hf:Tilang": {
+            "support": 1,
+            "f1": 0.0,
+            "recall": 0.0
+          },
+          "hf:Yaman": {
+            "support": 2,
+            "f1": 0.0,
+            "recall": 0.0
+          }
+        },
+        "confusion": [
+          {
+            "truth": "179a85b3-ab72-4316-96e5-4e9e408639d7",
+            "predicted": "54c4214c-05b9-4acc-8f77-6d5786e43a2e",
+            "count": 2
+          },
+          {
+            "truth": "179a85b3-ab72-4316-96e5-4e9e408639d7",
+            "predicted": "a9ee554f-f146-43e9-b2d0-9bb31fd4b57d",
+            "count": 1
+          },
+          {
+            "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+            "predicted": "fc39cd87-6396-44e5-be57-7d25f6144589",
+            "count": 1
+          },
+          {
+            "truth": "23511a96-eb43-4d9c-ad70-491d356071b6",
+            "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+            "count": 1
+          },
+          {
+            "truth": "24a85738-02e8-4b0e-9098-926f57c19a50",
+            "predicted": "1c1edb27-2f3e-49ab-9f91-3a113b4ba135",
+            "count": 1
+          },
+          {
+            "truth": "24a85738-02e8-4b0e-9098-926f57c19a50",
+            "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+            "count": 1
+          },
+          {
+            "truth": "3b18e6fe-5ea0-4326-8d3d-c1fbcbe1cc9e",
+            "predicted": "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6",
+            "count": 1
+          },
+          {
+            "truth": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+            "predicted": "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6",
+            "count": 1
+          },
+          {
+            "truth": "46997b02-f09c-4969-8138-4e1861f61967",
+            "predicted": "0b3bbf97-0ec3-41da-add4-722d87329ec3",
+            "count": 1
+          },
+          {
+            "truth": "46997b02-f09c-4969-8138-4e1861f61967",
+            "predicted": "fa28470c-d413-44c7-94da-181f530cbfdd",
+            "count": 1
+          },
+          {
+            "truth": "4c2fc9cf-7f02-4afb-a60e-cf9f7c12f2ae",
+            "predicted": "9571385f-2743-41a1-9c6d-3db0545a6773",
+            "count": 1
+          },
+          {
+            "truth": "62b79291-73b0-4c77-a353-0f8bc6ed8362",
+            "predicted": "62b79291-73b0-4c77-a353-0f8bc6ed8362",
+            "count": 1
+          },
+          {
+            "truth": "62b79291-73b0-4c77-a353-0f8bc6ed8362",
+            "predicted": "hf:Kafi",
+            "count": 1
+          },
+          {
+            "truth": "64e5fb9e-5569-4e80-8e6c-f543af9469c7",
+            "predicted": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+            "count": 1
+          },
+          {
+            "truth": "64e5fb9e-5569-4e80-8e6c-f543af9469c7",
+            "predicted": "4c2fc9cf-7f02-4afb-a60e-cf9f7c12f2ae",
+            "count": 1
+          },
+          {
+            "truth": "64e5fb9e-5569-4e80-8e6c-f543af9469c7",
+            "predicted": "93c73081-bdf8-4eca-b325-d736b71e9b4b",
+            "count": 1
+          },
+          {
+            "truth": "64e5fb9e-5569-4e80-8e6c-f543af9469c7",
+            "predicted": "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6",
+            "count": 1
+          },
+          {
+            "truth": "64e5fb9e-5569-4e80-8e6c-f543af9469c7",
+            "predicted": "f7fddfc0-8c1d-4dd2-90d5-5d51a99d61f8",
+            "count": 1
+          },
+          {
+            "truth": "6f13484e-6fdd-402d-baf3-3835835454d0",
+            "predicted": "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6",
+            "count": 1
+          },
+          {
+            "truth": "7591faad-e68a-4550-b675-8082842c6056",
+            "predicted": "4c2fc9cf-7f02-4afb-a60e-cf9f7c12f2ae",
+            "count": 1
+          },
+          {
+            "truth": "7591faad-e68a-4550-b675-8082842c6056",
+            "predicted": "64e5fb9e-5569-4e80-8e6c-f543af9469c7",
+            "count": 1
+          },
+          {
+            "truth": "7591faad-e68a-4550-b675-8082842c6056",
+            "predicted": "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6",
+            "count": 1
+          },
+          {
+            "truth": "7591faad-e68a-4550-b675-8082842c6056",
+            "predicted": "f6432fec-e9c2-4b09-9e73-c46086cbd8ea",
+            "count": 1
+          },
+          {
+            "truth": "91d1601a-bffc-44ce-b862-e8e5cb7ba8db",
+            "predicted": "fc39cd87-6396-44e5-be57-7d25f6144589",
+            "count": 1
+          },
+          {
+            "truth": "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6",
+            "predicted": "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6",
+            "count": 1
+          },
+          {
+            "truth": "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6",
+            "predicted": "hf:Yaman",
+            "count": 1
+          },
+          {
+            "truth": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+            "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+            "count": 1
+          },
+          {
+            "truth": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+            "predicted": "4c2fc9cf-7f02-4afb-a60e-cf9f7c12f2ae",
+            "count": 1
+          },
+          {
+            "truth": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+            "predicted": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+            "count": 1
+          },
+          {
+            "truth": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+            "predicted": "hf:AlhaiyaBilawal",
+            "count": 1
+          },
+          {
+            "truth": "b143adaa-f1a6-4de4-8985-a5bd35e96279",
+            "predicted": "0b3bbf97-0ec3-41da-add4-722d87329ec3",
+            "count": 1
+          },
+          {
+            "truth": "d3be1a2a-ad82-495b-b738-b5e3dd664a0c",
+            "predicted": "6f13484e-6fdd-402d-baf3-3835835454d0",
+            "count": 1
+          },
+          {
+            "truth": "d3be1a2a-ad82-495b-b738-b5e3dd664a0c",
+            "predicted": "93c73081-bdf8-4eca-b325-d736b71e9b4b",
+            "count": 1
+          },
+          {
+            "truth": "d9c603fa-875f-4b84-b851-c6a345427898",
+            "predicted": "1b05a564-059f-445b-b325-cf26318367e3",
+            "count": 1
+          },
+          {
+            "truth": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+            "predicted": "f6432fec-e9c2-4b09-9e73-c46086cbd8ea",
+            "count": 1
+          },
+          {
+            "truth": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+            "predicted": "hf:Madhuvanti",
+            "count": 1
+          },
+          {
+            "truth": "f6432fec-e9c2-4b09-9e73-c46086cbd8ea",
+            "predicted": "e771a74d-545d-41d5-816b-43403a818b0c",
+            "count": 1
+          },
+          {
+            "truth": "hf:AlhaiyaBilawal",
+            "predicted": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+            "count": 1
+          },
+          {
+            "truth": "hf:AlhaiyaBilawal",
+            "predicted": "23511a96-eb43-4d9c-ad70-491d356071b6",
+            "count": 1
+          },
+          {
+            "truth": "hf:AlhaiyaBilawal",
+            "predicted": "6f13484e-6fdd-402d-baf3-3835835454d0",
+            "count": 1
+          },
+          {
+            "truth": "hf:AlhaiyaBilawal",
+            "predicted": "a9ee554f-f146-43e9-b2d0-9bb31fd4b57d",
+            "count": 1
+          },
+          {
+            "truth": "hf:HansDhwani",
+            "predicted": "7c9ab484-a912-4b8e-b421-5751f9b1e104",
+            "count": 1
+          },
+          {
+            "truth": "hf:HansDhwani",
+            "predicted": "a9ee554f-f146-43e9-b2d0-9bb31fd4b57d",
+            "count": 1
+          },
+          {
+            "truth": "hf:Jaijaivanti",
+            "predicted": "hf:Malhar",
+            "count": 1
+          },
+          {
+            "truth": "hf:Madhuvanti",
+            "predicted": "179a85b3-ab72-4316-96e5-4e9e408639d7",
+            "count": 1
+          },
+          {
+            "truth": "hf:Madhuvanti",
+            "predicted": "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6",
+            "count": 1
+          },
+          {
+            "truth": "hf:Malhar",
+            "predicted": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+            "count": 1
+          },
+          {
+            "truth": "hf:PuriyaKalyan",
+            "predicted": "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6",
+            "count": 1
+          },
+          {
+            "truth": "hf:Sarang",
+            "predicted": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+            "count": 1
+          },
+          {
+            "truth": "hf:Shankara",
+            "predicted": "0b3bbf97-0ec3-41da-add4-722d87329ec3",
+            "count": 1
+          },
+          {
+            "truth": "hf:Shivranjani",
+            "predicted": "23511a96-eb43-4d9c-ad70-491d356071b6",
+            "count": 1
+          },
+          {
+            "truth": "hf:Shivranjani",
+            "predicted": "hf:AlhaiyaBilawal",
+            "count": 1
+          },
+          {
+            "truth": "hf:TilakKamod",
+            "predicted": "f6432fec-e9c2-4b09-9e73-c46086cbd8ea",
+            "count": 1
+          },
+          {
+            "truth": "hf:Tilang",
+            "predicted": "hf:Shankara",
+            "count": 1
+          },
+          {
+            "truth": "hf:Yaman",
+            "predicted": "fa28470c-d413-44c7-94da-181f530cbfdd",
+            "count": 1
+          },
+          {
+            "truth": "hf:Yaman",
+            "predicted": "hf:Jaijaivanti",
+            "count": 1
+          }
+        ],
+        "macro_definition": "Mean over labels with truth support in original known-query groups",
+        "retrieval_label_recall_at_k": 0.1570175438596491,
+        "mean_reciprocal_rank": 0.06708602646968298
+      },
+      "internal_bootstrap": {
+        "status": "ok",
+        "method": "percentile bootstrap of duplicate-linked parent groups; fixed original class set",
+        "intervals_95": {
+          "accuracy": [
+            0.0,
+            0.12280701754385964
+          ],
+          "macro_f1": [
+            0.0,
+            0.0625
+          ],
+          "balanced_accuracy": [
+            0.0,
+            0.07084821428571421
+          ]
+        }
+      },
+      "external": {
+        "experiment": "combined",
+        "index_identity": "d6b5b36a9d1d19a3259ce35ed51e6b6741b60cc5f8d04ec4f4c3a6a8191f3201",
+        "protection": {
+          "path": "AI_system/artifacts/handpicked/handpicked_v2/protection.json",
+          "sha256": "677b3e1aba446050a1b1c18d26eb24906be33e3798d0de4a42ba2b2bcf5c1898"
+        },
+        "k": 5,
+        "files": 20,
+        "class_labels": {
+          "f6432fec-e9c2-4b09-9e73-c46086cbd8ea": "Ahir bhairav",
+          "b143adaa-f1a6-4de4-8985-a5bd35e96279": "Bairagi",
+          "dd59147d-8775-44ff-a36b-0d9f15b31319": "Bilaskhani todi",
+          "7c9ab484-a912-4b8e-b421-5751f9b1e104": "Kalavati",
+          "64e5fb9e-5569-4e80-8e6c-f543af9469c7": "Malkauns",
+          "54c4214c-05b9-4acc-8f77-6d5786e43a2e": "Marubihag",
+          "d3be1a2a-ad82-495b-b738-b5e3dd664a0c": "Multani",
+          "9571385f-2743-41a1-9c6d-3db0545a6773": "Nat bhairav",
+          "f7fddfc0-8c1d-4dd2-90d5-5d51a99d61f8": "Rageshri",
+          "fc39cd87-6396-44e5-be57-7d25f6144589": "Shuddha kalyan",
+          "40dbe1db-858f-4366-bef8-9076eb67340d": "Shuddh sarang",
+          "6f13484e-6fdd-402d-baf3-3835835454d0": "Todi",
+          "62b79291-73b0-4c77-a353-0f8bc6ed8362": "Des",
+          "a99e07d5-20a0-467b-8dcd-aa5a095177fd": "Lalat",
+          "0b3bbf97-0ec3-41da-add4-722d87329ec3": "Madhukauns",
+          "3eb7ba30-4b94-432e-9618-875ee57e01ab": "Marwa",
+          "1b05a564-059f-445b-b325-cf26318367e3": "Miya malhar",
+          "fa28470c-d413-44c7-94da-181f530cbfdd": "Puriya dhanashree",
+          "48b37bed-e847-4882-8a01-5c721e07f07d": "Yaman kalyan",
+          "e6710c21-4b6c-413d-abb5-2146bad52b9d": "Bhairabi",
+          "81b63c29-8e30-4de6-b929-a4ba060a1cf6": "Saraswati",
+          "d9c603fa-875f-4b84-b851-c6a345427898": "Abhogi",
+          "93c73081-bdf8-4eca-b325-d736b71e9b4b": "Khamaj",
+          "5688eac9-1196-4baf-ba57-c96bab414022": "Bahar",
+          "ba3242d0-8d40-4d93-865e-d2e2497ea2a8": "Gaud malhar",
+          "95dad5c5-8d27-4be8-a37d-86ddd0ccb2af": "Bhatiyar",
+          "24a85738-02e8-4b0e-9098-926f57c19a50": "Bhimpalas",
+          "e771a74d-545d-41d5-816b-43403a818b0c": "Bhoop",
+          "1c1edb27-2f3e-49ab-9f91-3a113b4ba135": "Gawti",
+          "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6": "Bihag",
+          "0e57e441-ccee-4df2-9874-949a653714ef": "Hameer",
+          "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3": "Jog",
+          "aad22288-2d33-4afd-be76-1690b42dc9e2": "Kirwani",
+          "a9ee554f-f146-43e9-b2d0-9bb31fd4b57d": "Kedar",
+          "179a85b3-ab72-4316-96e5-4e9e408639d7": "Bibhas",
+          "46997b02-f09c-4969-8138-4e1861f61967": "Shree",
+          "91d1601a-bffc-44ce-b862-e8e5cb7ba8db": "Ramdasi malhar",
+          "7a2f147b-5914-44bf-afb4-745631f1fe11": "Lalit pancham",
+          "eedc8258-2270-4da4-b7a6-388c842ae77a": "Mishra piloo",
+          "hf:AlhaiyaBilawal": "AlhaiyaBilawal",
+          "7591faad-e68a-4550-b675-8082842c6056": "Bageshree",
+          "hf:Basant": "Basant",
+          "1e7de02f-e77f-405a-a033-f31117aaf955": "Bhairav",
+          "4c2fc9cf-7f02-4afb-a60e-cf9f7c12f2ae": "Chandrakauns",
+          "23511a96-eb43-4d9c-ad70-491d356071b6": "Dhani",
+          "hf:HansDhwani": "HansDhwani",
+          "hf:Hindol": "Hindol",
+          "hf:Jaijaivanti": "Jaijaivanti",
+          "hf:Kafi": "Kafi",
+          "hf:KaushikDhwani": "KaushikDhwani",
+          "hf:Madhuvanti": "Madhuvanti",
+          "hf:Malhar": "Malhar",
+          "hf:Pilu": "Pilu",
+          "hf:PuriyaKalyan": "PuriyaKalyan",
+          "hf:Sarang": "Sarang",
+          "hf:Shankara": "Shankara",
+          "hf:Shivranjani": "Shivranjani",
+          "3b18e6fe-5ea0-4326-8d3d-c1fbcbe1cc9e": "Sohini",
+          "hf:TilakKamod": "TilakKamod",
+          "hf:Tilang": "Tilang",
+          "hf:Yaman": "Yaman"
+        },
+        "windows": 2567,
+        "file_metrics": {
+          "status": "ok",
+          "groups": 20,
+          "accuracy": 0.2,
+          "top3_label_recall": 0.25,
+          "macro_f1": 0.2789115646258503,
+          "balanced_accuracy": 0.23809523809523808,
+          "no_prediction_groups": 0,
+          "per_class": {
+            "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3": {
+              "support": 2,
+              "f1": 0.6666666666666666,
+              "recall": 0.5
+            },
+            "1b05a564-059f-445b-b325-cf26318367e3": {
+              "support": 5,
+              "f1": 0.0,
+              "recall": 0.0
+            },
+            "3eb7ba30-4b94-432e-9618-875ee57e01ab": {
+              "support": 3,
+              "f1": 0.0,
+              "recall": 0.0
+            },
+            "46997b02-f09c-4969-8138-4e1861f61967": {
+              "support": 3,
+              "f1": 0.2857142857142857,
+              "recall": 0.3333333333333333
+            },
+            "6f13484e-6fdd-402d-baf3-3835835454d0": {
+              "support": 3,
+              "f1": 0.5,
+              "recall": 0.3333333333333333
+            },
+            "a99e07d5-20a0-467b-8dcd-aa5a095177fd": {
+              "support": 2,
+              "f1": 0.5,
+              "recall": 0.5
+            },
+            "e6710c21-4b6c-413d-abb5-2146bad52b9d": {
+              "support": 2,
+              "f1": 0.0,
+              "recall": 0.0
+            }
+          },
+          "confusion": [
+            {
+              "truth": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+              "predicted": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+              "count": 1
+            },
+            {
+              "truth": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+              "predicted": "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6",
+              "count": 1
+            },
+            {
+              "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+              "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+              "count": 1
+            },
+            {
+              "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+              "predicted": "hf:Malhar",
+              "count": 4
+            },
+            {
+              "truth": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+              "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+              "count": 1
+            },
+            {
+              "truth": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+              "predicted": "4c2fc9cf-7f02-4afb-a60e-cf9f7c12f2ae",
+              "count": 1
+            },
+            {
+              "truth": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+              "predicted": "d3be1a2a-ad82-495b-b738-b5e3dd664a0c",
+              "count": 1
+            },
+            {
+              "truth": "46997b02-f09c-4969-8138-4e1861f61967",
+              "predicted": "179a85b3-ab72-4316-96e5-4e9e408639d7",
+              "count": 1
+            },
+            {
+              "truth": "46997b02-f09c-4969-8138-4e1861f61967",
+              "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+              "count": 1
+            },
+            {
+              "truth": "46997b02-f09c-4969-8138-4e1861f61967",
+              "predicted": "d3be1a2a-ad82-495b-b738-b5e3dd664a0c",
+              "count": 1
+            },
+            {
+              "truth": "6f13484e-6fdd-402d-baf3-3835835454d0",
+              "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+              "count": 1
+            },
+            {
+              "truth": "6f13484e-6fdd-402d-baf3-3835835454d0",
+              "predicted": "6f13484e-6fdd-402d-baf3-3835835454d0",
+              "count": 1
+            },
+            {
+              "truth": "6f13484e-6fdd-402d-baf3-3835835454d0",
+              "predicted": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+              "count": 1
+            },
+            {
+              "truth": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+              "predicted": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+              "count": 1
+            },
+            {
+              "truth": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+              "predicted": "d3be1a2a-ad82-495b-b738-b5e3dd664a0c",
+              "count": 1
+            },
+            {
+              "truth": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+              "predicted": "hf:Kafi",
+              "count": 1
+            },
+            {
+              "truth": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+              "predicted": "hf:Malhar",
+              "count": 1
+            }
+          ],
+          "macro_definition": "Mean over labels with truth support in original known-query groups"
+        },
+        "group_metrics": {
+          "status": "ok",
+          "groups": 20,
+          "accuracy": 0.2,
+          "top3_label_recall": 0.25,
+          "macro_f1": 0.2789115646258503,
+          "balanced_accuracy": 0.23809523809523808,
+          "no_prediction_groups": 0,
+          "per_class": {
+            "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3": {
+              "support": 2,
+              "f1": 0.6666666666666666,
+              "recall": 0.5
+            },
+            "1b05a564-059f-445b-b325-cf26318367e3": {
+              "support": 5,
+              "f1": 0.0,
+              "recall": 0.0
+            },
+            "3eb7ba30-4b94-432e-9618-875ee57e01ab": {
+              "support": 3,
+              "f1": 0.0,
+              "recall": 0.0
+            },
+            "46997b02-f09c-4969-8138-4e1861f61967": {
+              "support": 3,
+              "f1": 0.2857142857142857,
+              "recall": 0.3333333333333333
+            },
+            "6f13484e-6fdd-402d-baf3-3835835454d0": {
+              "support": 3,
+              "f1": 0.5,
+              "recall": 0.3333333333333333
+            },
+            "a99e07d5-20a0-467b-8dcd-aa5a095177fd": {
+              "support": 2,
+              "f1": 0.5,
+              "recall": 0.5
+            },
+            "e6710c21-4b6c-413d-abb5-2146bad52b9d": {
+              "support": 2,
+              "f1": 0.0,
+              "recall": 0.0
+            }
+          },
+          "confusion": [
+            {
+              "truth": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+              "predicted": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+              "count": 1
+            },
+            {
+              "truth": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+              "predicted": "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6",
+              "count": 1
+            },
+            {
+              "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+              "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+              "count": 1
+            },
+            {
+              "truth": "1b05a564-059f-445b-b325-cf26318367e3",
+              "predicted": "hf:Malhar",
+              "count": 4
+            },
+            {
+              "truth": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+              "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+              "count": 1
+            },
+            {
+              "truth": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+              "predicted": "4c2fc9cf-7f02-4afb-a60e-cf9f7c12f2ae",
+              "count": 1
+            },
+            {
+              "truth": "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+              "predicted": "d3be1a2a-ad82-495b-b738-b5e3dd664a0c",
+              "count": 1
+            },
+            {
+              "truth": "46997b02-f09c-4969-8138-4e1861f61967",
+              "predicted": "179a85b3-ab72-4316-96e5-4e9e408639d7",
+              "count": 1
+            },
+            {
+              "truth": "46997b02-f09c-4969-8138-4e1861f61967",
+              "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+              "count": 1
+            },
+            {
+              "truth": "46997b02-f09c-4969-8138-4e1861f61967",
+              "predicted": "d3be1a2a-ad82-495b-b738-b5e3dd664a0c",
+              "count": 1
+            },
+            {
+              "truth": "6f13484e-6fdd-402d-baf3-3835835454d0",
+              "predicted": "46997b02-f09c-4969-8138-4e1861f61967",
+              "count": 1
+            },
+            {
+              "truth": "6f13484e-6fdd-402d-baf3-3835835454d0",
+              "predicted": "6f13484e-6fdd-402d-baf3-3835835454d0",
+              "count": 1
+            },
+            {
+              "truth": "6f13484e-6fdd-402d-baf3-3835835454d0",
+              "predicted": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+              "count": 1
+            },
+            {
+              "truth": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+              "predicted": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+              "count": 1
+            },
+            {
+              "truth": "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+              "predicted": "d3be1a2a-ad82-495b-b738-b5e3dd664a0c",
+              "count": 1
+            },
+            {
+              "truth": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+              "predicted": "hf:Kafi",
+              "count": 1
+            },
+            {
+              "truth": "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+              "predicted": "hf:Malhar",
+              "count": 1
+            }
+          ],
+          "macro_definition": "Mean over labels with truth support in original known-query groups"
+        },
+        "group_bootstrap": {
+          "status": "ok",
+          "method": "percentile bootstrap of duplicate-linked parent groups; fixed original class set",
+          "intervals_95": {
+            "accuracy": [
+              0.05,
+              0.4
+            ],
+            "macro_f1": [
+              0.03571428571428571,
+              0.4245493197278909
+            ],
+            "balanced_accuracy": [
+              0.03571428571428571,
+              0.42857142857142855
+            ]
+          }
+        },
+        "failures": 0,
+        "seconds": 23.168900743999984,
+        "code_sha256": "532206569e0a9f4737a97a478e3679ef595636509b15fbf55a6f0b6ec108ce44",
+        "limitations": [
+          "External development validation, not pristine blind test",
+          "No calibrated unknown rejection or named musical feature explanation",
+          "All reference classes searched; scores comparative, not probabilities",
+          "Fingerprint screening heuristic; external performer identities unresolved"
+        ]
+      },
+      "failed_windows": 0,
+      "per_file_plots": 20,
+      "index_identity": "d6b5b36a9d1d19a3259ce35ed51e6b6741b60cc5f8d04ec4f4c3a6a8191f3201"
+    }
+  }
+}

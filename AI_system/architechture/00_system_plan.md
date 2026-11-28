@@ -1,6 +1,6 @@
 # AI-native MEIKURAL: block plan and decisions
 
-Status: dataset audit complete; frozen encoder bootstrapped and smoke-tested. This is a research architecture, not a completed raag recogniser. Historical code and weights remain under `STFT_trial/`.
+Status, updated 29 November 2026: an end-to-end experimental application is implemented; see [run 17](17_system_implementation.md) and [the application guide](../README.md). Historical foundation status: full protected retrieval has run and remains weak. **The current proposed target is [architecture 16](16_target_ai_architecture.md), grounded in [audit 15](15_architecture_readiness_audit.md).** The bootstrap plan below is retained as historical context; its pending-execution statements are not the current run status. Existing source/cache/experiment identities are unchanged by the redesign. Historical CNN code remains under `STFT_trial/`.
 
 ## 1. Requirements traceability
 
@@ -8,11 +8,11 @@ Status: dataset audit complete; frozen encoder bootstrapped and smoke-tested. Th
 |---|---|---|---|
 | Reference raw audio without duplication or mutation | dataset registry | checksums, stable source inventory | audit complete |
 | Canonical provenance and missing metadata review | `data/registry`, SQLite migrations | no invented identities or labels | asset inventory complete; canonical performance registry pending |
-| Duplicate and artist leakage control before chunks | `data/splits` | hard-fail duplicate/artist crossings | duplicate screen complete; no split approved |
+| Duplicate and artist leakage control before chunks | `data/splits` | hard-fail duplicate/artist crossings | versioned primary/combined stage splits implemented; sparse/unknown-artist limits recorded |
 | Frozen pretrained music encoder | `encoders/mert.py` | pinned weights/code, actual tensor assertions, no trainable parameters | initial adapter and GPU/CPU smoke complete |
-| Valid timing, masks, feature fingerprints | `audio`, `features` | padding invariance, resumable atomic cache | adapter pooling tested; full cache/index pending |
+| Valid timing, masks, feature fingerprints | `audio`, `features` | padding invariance, resumable atomic cache | sample-exact index and resumable cache implemented; bulk features pending |
 | Parallel melody and tonic reliability | `audio/melody` | raw-audio estimator diagnostics; annotations optional | planned |
-| Exact retrieval baseline | `retrieval`, episodic memory | exclude query/test data, cross-artist retrieval report | planned |
+| Exact retrieval baseline | `retrieval`, episodic memory | exclude query/test data, cross-artist retrieval report | exact baseline implemented/smoke-tested; full report pending |
 | Distribution-based raag concepts | `concepts` | compare kNN/centroid/shrinkage methods on validation | planned |
 | Ordered temporal reasoning | `temporal` | HMM first, compare static vs ordered/shuffled sequences | planned |
 | Calibrated unknown/ambiguous decisions | `openset` | withheld-raag tests, coverage-risk and false-known rate | planned |

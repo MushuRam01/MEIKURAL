@@ -1,0 +1,21 @@
+{
+  "version": "retrieval_handpicked_v2",
+  "pipeline_config": "AI_system/configs/pipeline.json",
+  "output_root": "AI_system/artifacts/retrieval/retrieval_handpicked_v2",
+  "feature_protocol": "b9e0ead2618bde6591cc66e850483da97d7a1f2829b8c9cdfe86ca83dcb8cba4",
+  "k_candidates": [
+    1,
+    3,
+    5
+  ],
+  "default_k": 3,
+  "norm_tolerance": 0.0001,
+  "query_batch_size": 32,
+  "bootstrap_samples": 2000,
+  "minimum_bootstrap_groups": 5,
+  "seed": 2026,
+  "protection": {
+    "path": "AI_system/artifacts/handpicked/handpicked_v2/protection.json",
+    "sha256": "677b3e1aba446050a1b1c18d26eb24906be33e3798d0de4a42ba2b2bcf5c1898"
+  }
+}
