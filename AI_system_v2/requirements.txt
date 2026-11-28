@@ -1,0 +1,2 @@
+# Reuse the pinned project environment, including its CUDA Torch build.
+-r ../AI_system/requirements.txt

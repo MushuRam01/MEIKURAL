@@ -1,0 +1,66 @@
+{
+  "version": "raag_v2_003",
+  "artifact_root": "AI_system_v2/artifacts/raag_v2_003",
+  "retrieval_config": "AI_system/configs/retrieval_handpicked_v2.json",
+  "development_manifest": "AI_system/artifacts/system/system_v3/combined/development.json",
+  "seed": 2026,
+  "workers": 12,
+  "device": "auto",
+  "features": {
+    "sample_rate": 44100,
+    "frame_size": 2048,
+    "hop_size": 256,
+    "min_frequency": 65.0,
+    "max_frequency": 1200.0,
+    "block_seconds": 20.0,
+    "maximum_tonic_observations": 7,
+    "min_tonic": 65.0,
+    "max_tonic": 500.0,
+    "silence_rms": 1e-05,
+    "target_rms": 0.1,
+    "maximum_gain": 10.0,
+    "peak_ceiling": 0.99,
+    "pitch_step_frames": 8,
+    "histogram_bins": 60,
+    "transition_bins": 12,
+    "transition_lags_seconds": [
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "minimum_voiced_seconds": 2.0,
+    "window_seconds": 30.0,
+    "stride_seconds": 15.0
+  },
+  "training": {
+    "epochs": 80,
+    "batch_size": 128,
+    "hidden": 256,
+    "dropout": 0.4,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.01,
+    "label_smoothing": 0.05,
+    "minimum_parent_support": 2,
+    "controls": [
+      "pitch_mlp",
+      "fusion_mlp",
+      "pitch_ridge"
+    ]
+  },
+  "reliability": {
+    "alpha": 0.1,
+    "minimum_calibration_groups": 20,
+    "minimum_class_calibration_groups": 3,
+    "maximum_ood_fit_false_known": 0.1,
+    "minimum_accepted_groups": 10,
+    "minimum_precision_lower_bound": 0.7
+  },
+  "feedback": {
+    "enabled": false,
+    "maximum_regression_drop": 0.02,
+    "maximum_upload_mib": 2048,
+    "minimum_free_gib": 10
+  },
+  "port": 8766
+}

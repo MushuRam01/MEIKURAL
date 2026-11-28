@@ -1,46 +1,35 @@
 # MEIKURAL
 
-A local workspace for exploring raag candidates, listening to reference passages and reviewing the evidence behind a prediction.
+**[Open Raag Studio v2 → http://127.0.0.1:8766](http://127.0.0.1:8766)**
 
-**[Open the frontend → http://127.0.0.1:8765](http://127.0.0.1:8765)**
+A local workspace for raag candidates, pitch and movement evidence, playable reference passages and reviewed model updates.
 
-Start the server first. The link opens the app on your own computer; GitHub does not host the running system.
+## Run for a presentation
 
-## Launch the frontend
-
-On the prepared project workstation, run from the repository root:
+On the prepared project workstation:
 
 ```bash
+cd /home/mushu-cislab/GitHub/MEIKURAL
 source .venv/bin/activate
-python3 AI_system/run.py serve
+python3 AI_system_v2/run.py serve
 ```
 
-Keep the terminal running, then open **http://127.0.0.1:8765**.
+Keep the terminal running. Open **http://127.0.0.1:8766** for the interface or **http://127.0.0.1:8766/presentation** for the slideshow. These links run locally; GitHub does not host the inference service.
 
-1. **Analyse audio:** choose an audio file, click **Analyse audio**, and inspect candidate scores, the timeline and playable references. Enable experimental melody/Sa analysis when needed.
-2. **Saved analyses:** reopen earlier results without running inference again.
-3. **Review & learning:** stage corrections for an open analysis. Learning starts off; model updates require explicit consolidation and must pass admission and regression checks.
+Start with **Saved performances** for an immediate demonstration. Upload new audio under **Listen**, inspect its evidence, and use **Learning** for staged corrections and explicitly authorised model releases. Learning is off initially; protected evaluation recordings cannot become training data through the interface.
 
-Audio and results stay on the local workstation. The server binds to loopback; this is not a public multi-user service.
+## Measured capability
 
-## First-time setup
+The v2 base model’s leading candidate is correct on **11/20 external development performances (55%)**, with the correct raag in its top three on **15/20 (75%)**. The earlier combined baseline scored 4/20 top-1. V2 is stronger, but general reliability, film-song recognition and universal unknown detection have not been established. Scores remain comparative; the interface exposes uncertainty and limitations.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python3 -m pip install -r requirements.txt
-python3 -m pip check
-```
+## Setup and documentation
 
-**A fresh checkout also needs the data and model artifacts.** Recordings, downloaded encoder weights, feature caches, reference indexes and trained models are excluded from Git. Follow the [dataset/encoder setup](AI_system/docs/stage1.md), [reference pipeline](AI_system/docs/full_retrieval_run.md) and [system build guide](AI_system/README.md) before launching a new installation. Installing requirements alone does not create these artifacts. The pinned requirements preserve the CUDA Torch build used by this project.
+[**V2 launch/build guide**](AI_system_v2/README.md) · [Methods and mathematics](AI_system_v2/docs/method.md) · [Measured results](AI_system_v2/docs/results.md) · [Browser slideshow](AI_system_v2/presentation/index.html)
 
-## Current capability
+A fresh clone also needs the local corpus, pinned encoder, shared protected inventory and generated artifacts. Installing requirements alone does not supply these. The [v2 guide](AI_system_v2/README.md#reproduce-the-build) gives the prerequisite links and ordered commands. Models, audio, caches and feedback remain excluded from Git.
 
-The frontend exposes a working research prototype, with comparative scores and explicit abstentions. Recognition remains weak: the leading candidate matched 6/20 external performances for the strict profile and 4/20 for the combined profile. Neither profile accepted a whole-performance decision on those recordings. Experimental pitch/phrase evidence and unknown rejection need further validation; this is not a validated general-purpose raag recogniser.
-
-[System guide and commands](AI_system/README.md) · [Implementation and mathematics](AI_system/docs/system.md) · [Target architecture](AI_system/architechture/16_target_ai_architecture.md)
-
-- `AI_system/`: active code, configuration, tests and documentation.
-- `data/`: local source recordings and the coherent dataset view.
-- `STFT_trial/`: preserved historical CNN experiments.
-- `play_tmp/`: walkthroughs and execution records.
+- `AI_system_v2/`: active second-generation implementation, tests, presentation and documentation.
+- `AI_system/`: preserved first-generation system and shared immutable data/encoder utilities.
+- `data/`: source recordings and coherent read-only dataset view.
+- `STFT_trial/`: historical CNN experiments.
+- `play_tmp/`: previous walkthroughs and run records.

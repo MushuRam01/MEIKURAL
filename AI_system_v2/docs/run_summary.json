@@ -1,0 +1,99 @@
+{
+  "files": 20,
+  "top1": 0.55,
+  "top3": 0.75,
+  "macro_recall": 0.6238095238095239,
+  "chunks": 2567,
+  "chunk_accuracy": 0.31943903389170236,
+  "failed_windows": 0,
+  "per_class": {
+    "Bhairabi": {
+      "correct": 1,
+      "total": 2
+    },
+    "Jog": {
+      "correct": 2,
+      "total": 2
+    },
+    "Lalat": {
+      "correct": 2,
+      "total": 2
+    },
+    "Marwa": {
+      "correct": 1,
+      "total": 3
+    },
+    "Miya malhar": {
+      "correct": 1,
+      "total": 5
+    },
+    "Shree": {
+      "correct": 2,
+      "total": 3
+    },
+    "Todi": {
+      "correct": 2,
+      "total": 3
+    }
+  },
+  "limitations": [
+    "Previously explored external development data, not blind testing",
+    "Unknown HF artists prevent performer-disjoint claims",
+    "No verified Bollywood, mixed-raag or universal unknown performance",
+    "Overlapping chunks are correlated"
+  ],
+  "version": "raag_v2_003",
+  "model_kind": "pitch_mlp",
+  "controls": [
+    {
+      "kind": "pitch_mlp",
+      "selection": {
+        "accuracy": 0.6785714285714286,
+        "macro_recall": 0.6521739130434783,
+        "groups": 28
+      },
+      "parameters": 227133,
+      "device": "cuda"
+    },
+    {
+      "kind": "fusion_mlp",
+      "selection": {
+        "accuracy": 0.25,
+        "macro_recall": 0.2608695652173913,
+        "groups": 28
+      },
+      "parameters": 1275709,
+      "device": "cuda"
+    },
+    {
+      "kind": "pitch_ridge",
+      "selection": {
+        "accuracy": 0.5714285714285714,
+        "macro_recall": 0.5652173913043478,
+        "groups": 28
+      },
+      "parameters": 44225,
+      "device": "cuda"
+    }
+  ],
+  "development_metrics": {
+    "train": {
+      "accuracy": 1.0,
+      "macro_recall": 1.0,
+      "groups": 332
+    },
+    "selection": {
+      "accuracy": 0.6428571428571429,
+      "macro_recall": 0.6086956521739131,
+      "groups": 28
+    },
+    "calibration": {
+      "accuracy": 0.5172413793103449,
+      "macro_recall": 0.5347222222222222,
+      "groups": 29
+    }
+  },
+  "feature_protocol": "7e87da8cadf33420896c5327047292fe7c16e27fb38c83a008bd2087213e9238",
+  "scope": "Frozen external development, not blind or performer-independent testing",
+  "tests_passed": 70
+}

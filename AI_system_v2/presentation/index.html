@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MEIKURAL v2 — presentation</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #143c34;
+        color: #f5f3ec;
+        font:
+          22px/1.5 system-ui,
+          sans-serif;
+      }
+      section {
+        display: none;
+        min-height: 100vh;
+        padding: 7vh 8vw 12vh;
+      }
+      section.active {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      h1 {
+        font:
+          clamp(55px, 7vw, 100px) / 1.1 Georgia,
+          serif;
+        font-weight: 400;
+        letter-spacing: -0.035em;
+        max-width: 1100px;
+        margin: 20px 0 30px;
+      }
+      h2 {
+        font:
+          clamp(36px, 5vw, 65px) / 1.2 Georgia,
+          serif;
+        font-weight: 400;
+        margin: 15px 0 35px;
+      }
+      p {
+        max-width: 1000px;
+        color: #d6e0d8;
+      }
+      small,
+      .eyebrow {
+        font: 12px system-ui;
+        letter-spacing: 0.18em;
+        color: #bacbaa;
+      }
+      .large {
+        font-size: 32px;
+      }
+      .steps {
+        display: flex;
+        gap: 22px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin: 35px 0;
+      }
+      .steps span {
+        font-size: 24px;
+      }
+      .steps b {
+        color: #bfd49a;
+      }
+      .accent {
+        color: #c5db9a;
+      }
+      .stats {
+        display: flex;
+        gap: 70px;
+        margin: 30px 0;
+      }
+      .stats strong {
+        display: block;
+        font:
+          72px Georgia,
+          serif;
+      }
+      .stats span {
+        font-size: 18px;
+      }
+      li {
+        padding: 9px 0;
+      }
+      footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 4vw;
+        background: #143c34;
+      }
+      button {
+        background: transparent;
+        color: #f5f3ec;
+        border: 1px solid #819b8c;
+        padding: 9px 18px;
+        margin: 0 5px;
+        font: 16px system-ui;
+        cursor: pointer;
+      }
+      a {
+        color: inherit;
+      }
+      #counter {
+        font-size: 13px;
+      }
+      @media print {
+        body {
+          background: white;
+          color: #143c34;
+        }
+        section,
+        section.active {
+          display: block;
+          page-break-after: always;
+          min-height: 100vh;
+        }
+        p,
+        small,
+        .eyebrow {
+          color: #435d50;
+        }
+        footer {
+          display: none;
+        }
+      }
+      @media (max-width: 650px) {
+        body {
+          font-size: 18px;
+        }
+        .stats {
+          gap: 25px;
+        }
+        .stats strong {
+          font-size: 45px;
+        }
+        .large {
+          font-size: 23px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="active">
+      <p class="eyebrow">MEIKURAL / SECOND GENERATION</p>
+      <h1>
+        Raag identification<br /><span class="accent"
+          >with inspectable evidence.</span
+        >
+      </h1>
+      <p class="large">
+        Raw audio. Learned musical patterns.<br />Uncertainty. Human-reviewed
+        improvement.
+      </p>
+      <small>Local research system · November 2026</small>
+    </section>
+    <section>
+      <p class="eyebrow">THE PROBLEM</p>
+      <h2>A plausible answer can still be wrong.</h2>
+      <p>
+        The earlier combined system’s leading candidate matched only 4 of 20
+        external performances. A polished interface did not make the model
+        reliable.
+      </p>
+      <p class="large accent">
+        The new design must demonstrate recognition quality—not merely produce a
+        label.
+      </p>
+      <small
+        >Source: completed system_v3 external development report. These
+        recordings were previously explored.</small
+      >
+    </section>
+    <section>
+      <p class="eyebrow">THE REPRESENTATION</p>
+      <h2>Learn pitch and movement.</h2>
+      <div class="steps">
+        <span>Raw audio</span><b>→</b><span>Melody + Sa hypothesis</span><b>→</b
+        ><span>Pitch distributions + time-delayed surfaces</span><b>→</b
+        ><span>Trained model</span>
+      </div>
+      <p>
+        Pitch classes fold across octaves. Four delay scales retain transitions
+        over 0.25, 0.5, 1 and 2 seconds. A pretrained-audio fusion control tests
+        whether broader acoustic context helps.
+      </p>
+      <small
+        >Automatic pitch/Sa remain fallible. Method context: Salamon & Gómez;
+        Gulati et al., time-delayed melody surfaces; pinned MERT.</small
+      >
+    </section>
+    <section>
+      <p class="eyebrow">EXPERIMENT DESIGN</p>
+      <h2>Separate recording groups before learning.</h2>
+      <div class="stats">
+        <div><strong>332</strong><span>training groups</span></div>
+        <div><strong>28</strong><span>selection groups</span></div>
+        <div><strong>29</strong><span>calibration groups</span></div>
+      </div>
+      <p>
+        Parent/duplicate components remain together. Protected external overlaps
+        stay excluded. Selection chooses the model; calibration estimates
+        uncertainty. Original final/OOD tests remain sealed.
+      </p>
+      <small
+        >HF artists are unresolved; this combined experiment cannot establish
+        performer independence.</small
+      >
+    </section>
+    <section>
+      <p class="eyebrow">MODEL COMPARISON</p>
+      <h2>Compare controls before external results.</h2>
+      <ul>
+        <li>Pitch-only neural network: 724 musical measurements.</li>
+        <li>
+          Fusion neural network: musical measurements plus pinned MERT features.
+        </li>
+        <li>Regularised pitch ridge: a simpler control.</li>
+      </ul>
+      <p>
+        Training balances classes, recording groups and assets. Model/epoch
+        selection uses group macro-recall, then accuracy. CUDA fits the neural
+        controls; CPU remains supported.
+      </p>
+    </section>
+    <section>
+      <p class="eyebrow">INTERPRETABILITY</p>
+      <h2>Show evidence the listener can inspect.</h2>
+      <ul>
+        <li>Candidate scores through the performance.</li>
+        <li>Estimated pitch-class occupancy relative to Sa.</li>
+        <li>Score sensitivity when feature groups are removed.</li>
+        <li>Playable passages from distinct training recordings.</li>
+      </ul>
+      <p class="accent">
+        A measured distribution or model ablation is not proof of a pakad, nyas
+        or complete raag grammar.
+      </p>
+    </section>
+    <section>
+      <p class="eyebrow">ACTIVE LEARNING</p>
+      <h2>Corrections become checked versions.</h2>
+      <div class="steps">
+        <span>Review uncertain audio</span><b>→</b><span>Stage correction</span
+        ><b>→</b><span>Check overlaps</span><b>→</b><span>Replay + train</span
+        ><b>→</b><span>Regression gate</span><b>→</b
+        ><span>Activate or refuse</span>
+      </div>
+      <p>
+        Learning starts off. Each consolidation requires authorisation.
+        Evaluation recordings cannot become training data through a renamed
+        upload. Published releases are reversible.
+      </p>
+      <small
+        >Infrastructure enables active learning; improved sample efficiency
+        requires a separate longitudinal evaluation.</small
+      >
+    </section>
+    <section>
+      <p class="eyebrow">MEASURED RESULTS</p>
+      <h2>Read the frozen evaluation.</h2>
+      <div id="results">
+        <p>
+          Final base release: 11/20 top-1 (55%) · 15/20 top-3 (75%). All 2,567
+          external windows were usable. The workspace includes the full
+          confusion matrices.
+        </p>
+      </div>
+      <figure
+        aria-label="Comparison on the same 20 external development performances"
+        style="max-width: 900px; margin: 16px 0 24px"
+      >
+        <figcaption style="font-size: 16px; color: #bacbaa">
+          Same 20 external development performances · top-1
+        </figcaption>
+        <div style="margin: 18px 0; font-size: 18px">
+          Earlier combined baseline — 4/20
+          <div style="height: 16px; background: #31574c; margin-top: 8px">
+            <div style="width: 20%; height: 100%; background: #89a18a"></div>
+          </div>
+        </div>
+        <div style="margin: 18px 0; font-size: 18px">
+          V2 base release — 11/20
+          <div style="height: 16px; background: #31574c; margin-top: 8px">
+            <div style="width: 55%; height: 100%; background: #c5db9a"></div>
+          </div>
+        </div>
+      </figure>
+      <p>
+        No external-guided tuning, no hidden removal of failed examples, and no
+        claim of universal unknown or film-song recognition.
+      </p>
+      <small
+        >External development set, not a pristine blind test. Small sample sizes
+        and domain shift limit conclusions.</small
+      >
+    </section>
+    <section>
+      <p class="eyebrow">LIVE DEMONSTRATION</p>
+      <h2>Listen. Inspect. Review.</h2>
+      <ol>
+        <li>Open a saved performance and play its evidence.</li>
+        <li>Inspect the ranking, timeline and reference passages.</li>
+        <li>Upload an unseen performance and inspect uncertainty.</li>
+        <li>Stage a human correction; explain the protected-data gate.</li>
+      </ol>
+      <p><a href="/">Open the MEIKURAL workspace →</a></p>
+    </section>
+    <section>
+      <p class="eyebrow">WHAT THIS SYSTEM ESTABLISHES</p>
+      <h2>An end-to-end learning system,<br />with measurable limits.</h2>
+      <p>
+        Task-trained models, raw-audio processing, inspectable evidence and
+        governed updates form the system. Reliability must be earned on
+        independent performances.
+      </p>
+      <p class="large accent">
+        Next evidence: reviewed pitch/Sa, broader artist coverage and genuinely
+        new external recordings.
+      </p>
+    </section>
+    <footer>
+      <span id="counter" aria-live="polite"></span>
+      <div>
+        <button id="prev" aria-label="Previous slide">←</button
+        ><button id="next" aria-label="Next slide">→</button
+        ><button onclick="window.print()">Print / PDF</button>
+      </div>
+      <small>MEIKURAL / V2</small>
+    </footer>
+    <script>
+      const slides = [...document.querySelectorAll("section")];
+      let current = 0;
+      function show(i) {
+        current = Math.max(0, Math.min(slides.length - 1, i));
+        slides.forEach((s, n) => s.classList.toggle("active", n === current));
+        document.getElementById("counter").textContent =
+          current + 1 + " / " + slides.length;
+        history.replaceState(null, "", "#" + (current + 1));
+      }
+      document.getElementById("prev").onclick = () => show(current - 1);
+      document.getElementById("next").onclick = () => show(current + 1);
+      document.addEventListener("keydown", (e) => {
+        if (["ArrowRight", "PageDown", " "].includes(e.key)) {
+          e.preventDefault();
+          show(current + 1);
+        } else if (["ArrowLeft", "PageUp"].includes(e.key)) {
+          e.preventDefault();
+          show(current - 1);
+        } else if (e.key === "Home") show(0);
+        else if (e.key === "End") show(slides.length - 1);
+      });
+      show(Number(location.hash.slice(1) || 1) - 1);
+      fetch("/api/state")
+        .then((r) => r.json())
+        .then((s) => {
+          if (s.evaluation) {
+            const e = s.evaluation;
+            const p = document.createElement("p");
+            p.className = "large";
+            p.textContent = `${(e.top1 * 100).toFixed(1)}% top-1 · ${(e.top3 * 100).toFixed(1)}% top-3 · ${e.files} external performances`;
+            document.getElementById("results").replaceChildren(p);
+          }
+        })
+        .catch(() => {});
+    </script>
+  </body>
+</html>

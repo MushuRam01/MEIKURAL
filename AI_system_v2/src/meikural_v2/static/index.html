@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="meikural-token" content="__TOKEN__" />
+    <title>MEIKURAL / Raag Studio</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">MEIKURAL<span>RAAG STUDIO / V2</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#listen">Listen</a><a href="#library">Library</a
+        ><a href="#learning">Learning</a><a href="#results">Evidence</a
+        ><a href="/presentation" target="_blank" rel="noopener">Present ↗</a>
+      </nav>
+      <span id="status" role="status">Connecting</span>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">MUSIC, WITH EVIDENCE</p>
+          <h1>A closer listen.</h1>
+          <p class="intro">
+            Explore a performance’s raag candidates through its pitch, movement
+            and reference passages. Review what the model heard—and what it
+            cannot establish.
+          </p>
+          <div class="meta">
+            <span id="version">Loading release</span><span id="kind"></span
+            ><span id="classes"></span>
+          </div>
+        </div>
+        <div class="hero-mark" aria-hidden="true">
+          सा<span>RE · GA · MA · PA · DHA · NI</span>
+        </div>
+      </section>
+      <div class="notice">
+        Research system. Candidate scores are comparative, not verified musical
+        identity. Measured held-out results and model limitations are shown
+        below; unfamiliar or mixed music may remain unresolved.
+      </div>
+      <section id="listen" class="workspace">
+        <div class="input-pane">
+          <p class="eyebrow">01 / LISTEN</p>
+          <h2>Bring a performance.</h2>
+          <label class="drop-zone" for="file"
+            ><span class="plus" aria-hidden="true">＋</span
+            ><strong>Choose an audio file</strong
+            ><span>MP3 · WAV · FLAC · M4A</span
+            ><input id="file" type="file" accept="audio/*,.mp4"
+          /></label>
+          <p id="filename" class="muted">
+            Your audio stays on this workstation.
+          </p>
+          <details>
+            <summary>Or use a local file path</summary>
+            <label
+              >Audio path<input
+                id="path"
+                placeholder="/path/to/performance.mp3"
+            /></label>
+          </details>
+          <button id="analyse">Analyse performance →</button>
+          <p id="progress" role="status" aria-live="polite"></p>
+          <p id="error" class="error" role="alert"></p>
+        </div>
+        <div class="guide">
+          <p class="eyebrow">WHAT HAPPENS INSIDE</p>
+          <ol>
+            <li>
+              <strong>Listen to the melody</strong
+              ><span
+                >Audio-derived pitch and a recording-level tonic
+                hypothesis.</span
+              >
+            </li>
+            <li>
+              <strong>Follow the movement</strong
+              ><span
+                >Learned pitch distributions and transitions across time.</span
+              >
+            </li>
+            <li>
+              <strong>Compare the evidence</strong
+              ><span
+                >Candidate scores, uncertainty and distinct recording
+                references.</span
+              >
+            </li>
+            <li>
+              <strong>Learn with your review</strong
+              ><span
+                >Staged corrections, protected evaluation and reversible model
+                versions.</span
+              >
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section id="result" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">02 / THE EVIDENCE</p>
+            <h2 id="title">Performance analysis</h2>
+          </div>
+          <a id="export" target="_blank" rel="noopener">Export analysis ↗</a>
+        </div>
+        <p id="explanation"></p>
+        <div class="result-summary">
+          <div>
+            <span class="eyebrow">LEADING CANDIDATE</span
+            ><strong id="candidate"></strong>
+          </div>
+          <div>
+            <span class="eyebrow">DECISION</span><strong id="decision"></strong>
+          </div>
+          <div>
+            <span class="eyebrow">AUTOMATIC SA</span
+            ><strong id="tonic"></strong>
+          </div>
+        </div>
+        <p id="coverage" class="muted"></p>
+        <audio id="audio" controls preload="metadata"></audio>
+        <div class="evidence-grid">
+          <div>
+            <h3>Candidate ranking</h3>
+            <div id="ranking"></div>
+            <p class="muted">
+              These scores compare the current model’s classes. A high score can
+              still be wrong.
+            </p>
+          </div>
+          <div>
+            <h3>What influenced the score?</h3>
+            <div id="features"></div>
+            <p class="muted">
+              Ablation changes one feature group to its training mean. This
+              explains model sensitivity, not musical causation or a verified
+              pakad.
+            </p>
+          </div>
+        </div>
+        <img
+          id="plot"
+          alt="Comparative score timeline and octave-folded pitch occupancy"
+        />
+        <p class="muted">
+          Overlapping windows are correlated. Score changes do not establish a
+          change of raag; pitch and Sa are automatic estimates.
+        </p>
+        <h3>Listen to reference passages</h3>
+        <p class="muted">
+          Distinct training recording groups. Similarity is model evidence, not
+          independent confirmation.
+        </p>
+        <div id="references" class="reference-list"></div>
+        <details>
+          <summary>Unusable windows and missing evidence</summary>
+          <pre id="failures"></pre>
+        </details>
+      </section>
+      <section id="library">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">YOUR WORKSPACE</p>
+            <h2>Saved performances.</h2>
+          </div>
+          <button id="refresh" class="secondary">Refresh</button>
+        </div>
+        <div id="analyses" class="saved-list"></div>
+      </section>
+      <section id="learning">
+        <p class="eyebrow">REVIEW → REPLAY → CHECK → RELEASE</p>
+        <h2>Learning you can inspect.</h2>
+        <p>
+          Choose an analysed performance, correct its label and stage your
+          review. Consolidation uses the original training recordings again and
+          must pass development regression checks. Validation audio remains
+          protected even after renaming or re-encoding.
+        </p>
+        <label class="inline"
+          ><input id="enabled" type="checkbox" /> Enable the learning review
+          pool</label
+        >
+        <p id="review-context" class="muted">
+          Open a performance to review it.
+        </p>
+        <div class="evidence-grid">
+          <div>
+            <label
+              >Reviewer<input id="reviewer" placeholder="Your name" /></label
+            ><label>Correct raag<select id="label"></select></label
+            ><label
+              >Or a provisional new concept<input
+                id="new-label"
+                placeholder="Leave existing raag blank when adding a concept"
+            /></label>
+            <div class="twocol">
+              <label
+                >Start (seconds)<input
+                  id="start"
+                  type="number"
+                  min="0"
+                  value="0" /></label
+              ><label
+                >End (seconds)<input id="end" type="number" min="0"
+              /></label>
+            </div>
+            <label
+              >Review notes<textarea
+                id="notes"
+                rows="3"
+                placeholder="What did you hear? These notes remain human observations."
+              ></textarea></label
+            ><button id="stage" class="secondary">Stage correction</button>
+          </div>
+          <div>
+            <h3>Review queue</h3>
+            <div id="queue"></div>
+            <h3>Staged corrections</h3>
+            <div id="feedback"></div>
+            <label class="inline"
+              ><input id="authorise" type="checkbox" /> I authorise retraining
+              from the selected corrections.</label
+            ><button id="consolidate">
+              Build and check a candidate release</button
+            ><label class="inline"
+              ><input id="withdraw-auth" type="checkbox" /> I authorise
+              withdrawal of the selected corrections.</label
+            ><button id="withdraw" class="secondary">
+              Withdraw selected corrections
+            </button>
+            <h3>Version history</h3>
+            <select id="releases" aria-label="Published releases"></select
+            ><label class="inline"
+              ><input id="rollback-auth" type="checkbox" /> I authorise
+              activation of this published release.</label
+            ><button id="rollback" class="secondary">
+              Activate selected version
+            </button>
+          </div>
+        </div>
+        <p id="learning-progress" role="status" aria-live="polite"></p>
+      </section>
+      <section id="results">
+        <p class="eyebrow">MEASURED, NOT ASSUMED</p>
+        <h2>How well does it work?</h2>
+        <div id="metrics"></div>
+        <p class="muted">
+          External recordings were previously explored in earlier versions. This
+          is external development evidence, not a pristine blind test. Unknown
+          artists in HF prevent a performer-independent claim. Film songs, mixed
+          raags and unknown rejection need separate evaluation.
+        </p>
+        <details>
+          <summary>Whole-performance confusion matrix</summary>
+          <img
+            id="confusion"
+            alt="Confusion matrix with one sample per external performance"
+            loading="lazy"
+          />
+        </details>
+        <details>
+          <summary>Window-level confusion matrix</summary>
+          <img
+            id="confusion-chunks"
+            alt="Confusion matrix for correlated overlapping windows"
+            loading="lazy"
+          />
+        </details>
+      </section>
+    </main>
+    <footer>
+      <span>MEIKURAL / An evolving research system</span
+      ><span
+        >Raw audio → musical features → learned candidates → reviewed
+        updates</span
+      >
+    </footer>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

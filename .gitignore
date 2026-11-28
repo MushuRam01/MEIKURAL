@@ -37,3 +37,7 @@ AI_system/artifacts/
 /play_tmp/*.aux
 /play_tmp/*.log
 /play_tmp/*.out
+
+# Second-generation models, caches, user audio and feedback
+AI_system_v2/artifacts/
+AI_system_v2/presentation/.build/
