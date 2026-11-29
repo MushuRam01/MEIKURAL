@@ -1,0 +1,69 @@
+{
+  "version": "raag_v3_002_pilot_all_known",
+  "removed_weights": true,
+  "history": [
+    {
+      "known_groups": 28,
+      "unknown_groups": 0,
+      "accuracy": 0.0,
+      "macro_recall": 0.0,
+      "scope": "known trained identities only; parent-level exploratory combined development",
+      "epoch": 1,
+      "training_loss": 1.0908225856978317,
+      "contrastive_loss": 1.0975103350891464,
+      "contrastive_active_batches": 87,
+      "scheduled_groups": 348,
+      "unique_fit_groups": 332
+    },
+    {
+      "known_groups": 28,
+      "unknown_groups": 0,
+      "accuracy": 0.0,
+      "macro_recall": 0.0,
+      "scope": "known trained identities only; parent-level exploratory combined development",
+      "epoch": 2,
+      "training_loss": 1.0316346504471519,
+      "contrastive_loss": 1.098596992817792,
+      "contrastive_active_batches": 88,
+      "scheduled_groups": 352,
+      "unique_fit_groups": 332
+    },
+    {
+      "known_groups": 28,
+      "unknown_groups": 0,
+      "accuracy": 0.0,
+      "macro_recall": 0.0,
+      "scope": "known trained identities only; parent-level exploratory combined development",
+      "epoch": 3,
+      "training_loss": 1.01258247956801,
+      "contrastive_loss": 1.098615185598309,
+      "contrastive_active_batches": 89,
+      "scheduled_groups": 356,
+      "unique_fit_groups": 332
+    }
+  ],
+  "evaluations": [
+    {
+      "role": "selection",
+      "groups": 28,
+      "top1": 0.0,
+      "top3": 0.03571428571428571,
+      "prediction_counts": {
+        "eedc8258-2270-4da4-b7a6-388c842ae77a": 25,
+        "7c9ab484-a912-4b8e-b421-5751f9b1e104": 3
+      },
+      "failures": []
+    },
+    {
+      "role": "calibration_fit",
+      "groups": 10,
+      "top1": 0.0,
+      "top3": 0.0,
+      "prediction_counts": {
+        "eedc8258-2270-4da4-b7a6-388c842ae77a": 9,
+        "7c9ab484-a912-4b8e-b421-5751f9b1e104": 1
+      },
+      "failures": []
+    }
+  ]
+}

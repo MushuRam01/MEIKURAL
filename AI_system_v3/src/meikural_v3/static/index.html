@@ -12,6 +12,7 @@
       <h1>Listen, compare, learn.</h1>
       <p>Musical evidence and reviewed learning, with uncertainty in view.</p>
       <p id="state" role="status">Loading system state…</p>
+      <p id="llmState" role="status">Checking local reasoning service…</p>
     </header>
     <main>
       <section>
@@ -55,15 +56,38 @@
         <ul id="evidence"></ul>
         <p id="limitations"></p>
         <a id="export" download>Download analysis JSON</a>
+        <h3>Investigate the musical space</h3>
+        <p>Compare passage neighbours, inspect a trajectory, or generate a projection. Similarity and projected distance are evidence for investigation.</p>
+        <form id="inspect">
+          <label for="inspectView">Investigation</label>
+          <select id="inspectView">
+            <option value="trajectory">Passage neighbours over time</option>
+            <option value="neighbours">Nearest independent passages</option>
+            <option value="pca">PCA projection</option>
+            <option value="dimensions">Two embedding coordinates</option>
+            <option value="spectrogram">STFT spectrogram</option>
+          </select>
+          <div class="fields">
+            <label>Start (seconds)<input id="inspectStart" type="number" min="0" value="0" step="0.1" required /></label>
+            <label>End (seconds)<input id="inspectEnd" type="number" min="0.1" step="0.1" required /></label>
+            <label>Coordinate X<input id="dimensionX" type="number" min="0" max="255" value="0" required /></label>
+            <label>Coordinate Y<input id="dimensionY" type="number" min="0" max="255" value="1" required /></label>
+          </div>
+          <button>Inspect evidence</button>
+        </form>
+        <p id="inspectStatus" role="status"></p>
+        <img id="geometryPlot" hidden alt="Requested spectral or embedding projection" />
+        <pre id="geometryResult"></pre>
         <h3>Ask about the evidence</h3>
         <form id="question">
           <label for="questionText">Question</label
           ><input id="questionText" maxlength="4000" required /><label
-            ><input id="useLlm" type="checkbox" />Use configured local
+            ><input id="useLlm" type="checkbox" checked />Use configured local
             LLM</label
           ><button>Ask</button>
         </form>
         <pre id="answer"></pre>
+        <details><summary>Reasoning evidence and tool trace</summary><pre id="toolTrace"></pre></details>
       </section>
       <section>
         <h2>Review and learning</h2>

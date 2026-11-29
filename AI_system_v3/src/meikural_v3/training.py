@@ -147,6 +147,14 @@ def masked_view(windows):
     return result
 
 
+def class_weights(labels, frequencies, device, normalise=False):
+    values = torch.tensor([1 / frequencies[label] for label in labels], device=device)
+    # Keep equal total class mass without shrinking the expected classification loss.
+    if normalise:
+        values = values * sum(frequencies.values()) / len(labels)
+    return values
+
+
 def _device(cfg):
     if cfg["device"] == "cuda" and not torch.cuda.is_available():
         raise ValueError(
@@ -318,7 +326,7 @@ def _fit(
         folder = base / f"seed_{seed}"
         folder.mkdir(exist_ok=True)
         checkpoint = folder / "last.pt"
-        first, best, history, stale = 0, (-1.0, -1.0), [], 0
+        first, best, history, stale = 0, (-1.0, -1.0, -math.inf), [], 0
         if checkpoint.exists():
             if not resume:
                 raise ValueError("Partial training exists; use --resume")
@@ -380,7 +388,8 @@ def _fit(
                 schedule = list(np.random.default_rng(seed + epoch).permutation(keys))
                 occurrences = Counter(schedule)
             order = [keys.index(key) for key in schedule]
-            losses, contrastive_losses = [], []
+            losses, contrastive_losses, classification_losses = [], [], []
+            fit_correct, fit_seen, updates = 0, 0, 0
             for start in range(0, len(order), width):
                 fraction = (epoch + start / max(len(order), 1)) / count
                 warmup = cfg["training"]["warmup_fraction"]
@@ -424,8 +433,11 @@ def _fit(
                 )
                 logits = torch.stack([p["logits"] for p in predictions]).float()
                 embedding = torch.stack([p["embedding"] for p in predictions]).float()
-                class_weight = torch.tensor(
-                    [1 / frequencies[label] for label in labels], device=device
+                class_weight = class_weights(
+                    labels,
+                    frequencies,
+                    device,
+                    cfg["training"].get("normalise_class_weights", False),
                 )
                 values = F.cross_entropy(
                     logits,
@@ -460,6 +472,9 @@ def _fit(
                 loss = (
                     values.mean() * cfg["training"]["loss_weights"]["performance_raag"]
                 )
+                classification_losses.append(float(values.mean().detach()))
+                fit_correct += int((logits.argmax(-1) == truth).sum())
+                fit_seen += len(batch)
                 contrastive = supervised_contrastive(
                     embedding,
                     truth,
@@ -550,10 +565,18 @@ def _fit(
                     order
                 ):
                     torch.nn.utils.clip_grad_norm_(
-                        model.parameters(), cfg["training"]["gradient_clip_norm"]
+                        model.parameters(),
+                        cfg["training"]["gradient_clip_norm"],
+                        error_if_nonfinite=True,
                     )
                     optimizer.step()
+                    updates += 1
                 losses.append(float(loss.detach()))
+                if (start // width) % 10 == 0:
+                    print(
+                        f"seed={seed} epoch={epoch + 1} groups={start + len(batch)}/{len(order)} loss={losses[-1]:.4f}",
+                        flush=True,
+                    )
             selected_scores = score(model, extractor, selection, device)
             result = metrics(selected_scores, labels)
             if result["known_groups"] == 0 and not cfg.get("fixed_epoch_refit"):
@@ -563,9 +586,27 @@ def _fit(
                     "Fixed epochs selected before refit; no selection/calibration/test scoring"
                 )
             key = (
-                (epoch + 1, epoch + 1)
+                (epoch + 1, epoch + 1, 0)
                 if cfg.get("fixed_epoch_refit")
-                else (result["macro_recall"], result["accuracy"])
+                else (
+                    result["macro_recall"],
+                    result["accuracy"],
+                    -float(
+                        np.mean(
+                            [
+                                -np.log(
+                                    np.clip(
+                                        softmax(r["logits"])[labels.index(r["truth"])],
+                                        1e-12,
+                                        1,
+                                    )
+                                )
+                                for r in selected_scores
+                                if r["truth"] in labels
+                            ]
+                        )
+                    ),
+                )
             )
             if key > best:
                 best, stale = key, 0
@@ -582,6 +623,9 @@ def _fit(
             result.update(
                 epoch=epoch + 1,
                 training_loss=float(np.mean(losses)),
+                classification_loss=float(np.mean(classification_losses)),
+                sampled_training_accuracy=fit_correct / fit_seen,
+                optimizer_updates=updates,
                 contrastive_loss=float(np.mean(contrastive_losses)),
                 contrastive_active_batches=sum(v > 0 for v in contrastive_losses),
                 scheduled_groups=len(order),

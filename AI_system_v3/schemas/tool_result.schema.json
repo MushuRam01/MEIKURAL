@@ -18,7 +18,8 @@
         "retrieve_theory",
         "get_unknown_group",
         "propose_review_question",
-        "get_decision"
+        "get_decision",
+        "inspect_geometry"
       ]
     },
     "analysis_id": {
@@ -687,6 +688,30 @@
                 "required": [
                   "decision"
                 ]
+              }
+            }
+          },
+          {
+            "properties": {
+              "tool": {
+                "const": "inspect_geometry"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "neighbours",
+                      "trajectory",
+                      "pca",
+                      "dimensions",
+                      "spectrogram"
+                    ]
+                  }
+                }
               }
             }
           }

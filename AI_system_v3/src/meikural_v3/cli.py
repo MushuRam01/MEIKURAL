@@ -92,6 +92,9 @@ def main():
     sub.add_parser("audit")
     sub.add_parser("status")
     sub.add_parser("preflight")
+    sub.add_parser("prepare-llm")
+    sub.add_parser("serve-llm")
+    sub.add_parser("geometry")
     p = sub.add_parser("plan-lora")
     p.add_argument("--from-release")
     sub.add_parser("plan-ablations")
@@ -165,7 +168,20 @@ def main():
     p.add_argument("--llm", action="store_true")
     args = parser.parse_args()
     cfg = config(args.config)
-    if args.command == "plan-refit":
+    if args.command in ("prepare-llm", "serve-llm"):
+        from meikural_v3.local_llm import create_llm_app, prepare_llm
+
+        if args.command == "serve-llm":
+            create_llm_app(cfg).run(
+                host="127.0.0.1", port=8768, debug=False, load_dotenv=False
+            )
+            return
+        result = prepare_llm(cfg)
+    elif args.command == "geometry":
+        from meikural_v3.geometry import build_geometry
+
+        result = build_geometry(cfg)
+    elif args.command == "plan-refit":
         from meikural_v3.planning import plan_refit
 
         result = plan_refit(cfg, args.from_release, args.replacement_config)

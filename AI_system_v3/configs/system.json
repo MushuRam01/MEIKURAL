@@ -1,6 +1,6 @@
 {
-  "version": "raag_v3_002",
-  "artifact_root": "AI_system_v3/artifacts/raag_v3_002",
+  "version": "raag_v3_003",
+  "artifact_root": "AI_system_v3/artifacts/raag_v3_003",
   "design_config": "AI_system_v3/configs/design_v0_1.json",
   "encoder": "mert",
   "device": "cuda",
@@ -16,10 +16,10 @@
   "train_window_limit": 8,
   "train_groups_per_step": 4,
   "llm_endpoint": "http://127.0.0.1:8768/v1/chat/completions",
-  "llm_enabled": false,
+  "llm_enabled": true,
   "port": 8767,
   "smoke": false,
-  "status": "experimental_training_ready",
+  "status": "master_preparation",
   "perception": {
     "backbone_candidate": "OpenMuQ/MuQ-large-msd-iter",
     "backbone_control": "m-a-p/MERT-v2-30s",
@@ -77,11 +77,77 @@
       "theka",
       "lehra"
     ],
-    "gradient_checkpointing": true
+    "gradient_checkpointing": true,
+    "balanced_fusion": true
   },
   "train_assets_per_group": 2,
   "role_overlay": "AI_system_v3/configs/roles_002.json",
   "role_overlay_sha256": "a80fe163cac863cac54276ba48c17eb45de9cc1ea96d110d3202e322c61b1af5",
   "evaluation_device": "cuda",
-  "feature_cache_root": "AI_system_v3/artifacts/features_v2"
+  "feature_cache_root": "AI_system_v3/artifacts/features_v2",
+  "geometry_enabled": true,
+  "training": {
+    "optimizer": "AdamW",
+    "head_learning_rate": 0.0003,
+    "adapter_learning_rate": 1e-05,
+    "weight_decay": 0.01,
+    "gradient_clip_norm": 1,
+    "label_smoothing": 0.05,
+    "warmup_fraction": 0.1,
+    "max_epochs": 60,
+    "early_stop_patience": 12,
+    "effective_batch_recording_groups": 8,
+    "max_phrases_per_group": 16,
+    "precision": "bfloat16_when_supported",
+    "loss_weights": {
+      "performance_raag": 1,
+      "supervised_contrastive": 0.1,
+      "section": 0.3,
+      "roles": 0.3,
+      "boundary": 0.1,
+      "rhythm": 0.1,
+      "augmentation_consistency": 0.02
+    },
+    "contrastive_temperature": 0.1,
+    "recording_label_phrase_weight": 0,
+    "adapter_trial": {
+      "enabled_initially": false,
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "last_layers": 4,
+      "target_projections": [
+        "query",
+        "value"
+      ]
+    },
+    "quality_loss_weight_when_reviewed": 0.1,
+    "continual_distillation_temperature": 2,
+    "continual_distillation_weight": 0.5,
+    "normalise_class_weights": true,
+    "novelty_epochs": 10
+  },
+  "llm": {
+    "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "deployment": "local_transformers_4bit_service",
+    "dtype": "nf4",
+    "context_tokens": 8192,
+    "maximum_generated_tokens_total": 4096,
+    "maximum_tool_rounds": 8,
+    "maximum_tool_calls": 16,
+    "max_refinement_passes": 1,
+    "maximum_refined_audio_seconds": 120,
+    "max_reference_passages": 12,
+    "max_theory_records": 8,
+    "max_wall_seconds": 180,
+    "explanation_repair_attempts": 1,
+    "tool_mode": "schema_constrained_read_only",
+    "thinking_mode": false,
+    "temperature": 0.1,
+    "top_p": 0.8,
+    "top_k": 20,
+    "can_accept_identity": false,
+    "can_consolidate": false
+  }
 }

@@ -125,7 +125,7 @@ def preflight(cfg):
     }
 
 
-def plan_lora(cfg, from_release=None):
+def plan_lora(cfg, from_release=None, epochs=None):
     from meikural_v3.training import load
 
     adapted = copy.deepcopy(cfg)
@@ -145,6 +145,9 @@ def plan_lora(cfg, from_release=None):
         "encoder_config": "AI_system/configs/encoder.json",
         "encoder_config_sha256": file_hash(ROOT / "AI_system/configs/encoder.json"),
     }
+    if epochs is not None:
+        adapted["training"]["max_epochs"] = epochs
+        adapted["training"]["early_stop_patience"] = 6
     if from_release:
         folder = Path(from_release).resolve()
         manifest = json.loads((folder / "release.json").read_text())

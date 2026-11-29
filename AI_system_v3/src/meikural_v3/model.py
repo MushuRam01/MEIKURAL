@@ -117,6 +117,10 @@ class Hierarchy(nn.Module):
         )
         self.fusion_gate = nn.Linear(3 * d + 3, 3)
         self.modality_embeddings = nn.Embedding(3, d)
+        if c.get("balanced_fusion", False):
+            nn.init.normal_(self.modality_embeddings.weight, std=0.02)
+            nn.init.zeros_(self.fusion_gate.weight)
+            nn.init.zeros_(self.fusion_gate.bias)
         self.local_transformer = nn.ModuleList(
             [Block(c) for _ in range(c["local_layers"])]
         )
@@ -169,6 +173,10 @@ class Hierarchy(nn.Module):
             masked_stem(self.melody_stem, m, audio_mask)[:, :n],
             masked_stem(self.rhythm_stem, r, audio_mask)[:, :n],
         ]
+        if self.c.get("balanced_fusion", False):
+            streams = [
+                F.layer_norm(z.float(), (z.shape[-1],)).to(z.dtype) for z in streams
+            ]
         enabled = self.c.get("streams", [True, True, True])
         if len(enabled) != 3 or not any(enabled):
             raise ValueError(
@@ -197,6 +205,8 @@ class Hierarchy(nn.Module):
             )
             * valid[..., None]
         )
+        if self.c.get("balanced_fusion", False):
+            h = F.layer_norm(h.float(), (h.shape[-1],)).to(h.dtype) * valid[..., None]
         for block in self.local_transformer:
             if self.training and self.c.get("gradient_checkpointing", False):
                 from torch.utils.checkpoint import checkpoint

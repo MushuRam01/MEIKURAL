@@ -107,6 +107,8 @@ class Engine:
         return self.registry.origin(path)
 
     def state(self):
+        from meikural_v3.local_llm import llm_health
+
         return {
             "version": self.cfg["version"],
             "model_ready": self.release is not None,
@@ -123,6 +125,9 @@ class Engine:
             if self.release
             else {},
             "llm_enabled": self.cfg["llm_enabled"],
+            "llm_service": llm_health(self.cfg)
+            if self.cfg["llm_enabled"]
+            else {"status": "disabled"},
             "accepted_identity_enabled": bool(
                 self.policy_audit and self.policy_audit["acceptance_enabled"]
             ),
@@ -209,7 +214,7 @@ class Engine:
                 "quality": "automatic",
             }
         )
-        embedding, novelty = None, None
+        embedding, novelty, contexts = None, None, []
         if self.models:
             progress("Scoring hierarchical V3 models")
             with torch.inference_mode():
@@ -316,10 +321,12 @@ class Engine:
                                 "evidence_ids": [eid],
                             }
                         )
-            embedding = np.mean(
-                [r["embedding"].float().cpu().numpy() for r in outputs], 0
-            )
+            embedding = outputs[0]["embedding"].float().cpu().numpy()
             embedding /= max(np.linalg.norm(embedding), 1e-12)
+            if self.cfg.get("geometry_enabled"):
+                from meikural_v3.geometry import descriptors
+
+                contexts = descriptors(self.models[0], windows, progress)
             novelty_meta = output(self.cfg) / "novelty/detector.json"
             if self.memory and novelty_signature is not None:
                 from scipy.special import expit
@@ -424,6 +431,7 @@ class Engine:
                 "receipt": receipt,
                 "scope": scope,
                 "embedding": embedding.tolist() if embedding is not None else None,
+                "contexts": contexts,
                 "feature_protocol": self.features.protocol,
             },
         )

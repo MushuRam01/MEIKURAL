@@ -218,6 +218,37 @@ def create_app(cfg, engine=None):
             )
         )
 
+    @app.post("/api/analyses/<identifier>/inspect")
+    def inspect(identifier):
+        from meikural_v3.reasoning import Tools
+
+        args = request.get_json()
+        args["analysis_id"] = identifier
+        return jsonify(
+            Tools(holder["engine"], holder["engine"].saved(identifier)).call(
+                {"call_id": "interface", "tool": "inspect_geometry", "arguments": args}
+            )
+        )
+
+    @app.get("/api/analyses/<identifier>/plot")
+    def plot(identifier):
+        from meikural_v3.geometry import Geometry
+
+        args = {
+            "view": request.args.get("view", "pca"),
+            "start_s": float(request.args.get("start_s", 0)),
+            "end_s": float(request.args["end_s"]),
+            "dimensions": [
+                int(request.args.get("x", 0)),
+                int(request.args.get("y", 1)),
+            ],
+            "limit": 3,
+        }
+        return send_file(
+            Geometry(holder["engine"], holder["engine"].saved(identifier)).image(args),
+            mimetype="image/png",
+        )
+
     @app.get("/api/analyses/<identifier>/references/<asset_id>")
     def reference(identifier, asset_id):
         engine = holder["engine"]

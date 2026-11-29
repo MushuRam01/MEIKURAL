@@ -1,0 +1,252 @@
+{
+  "runs": [
+    {
+      "name": "design_preview",
+      "kind": "directory",
+      "bytes": 1179588,
+      "files": 6
+    },
+    {
+      "name": "diagnostics",
+      "kind": "directory",
+      "bytes": 94019,
+      "files": 2
+    },
+    {
+      "name": "lora_check_1795943642509091656",
+      "kind": "directory",
+      "bytes": 75270286,
+      "files": 4
+    },
+    {
+      "name": "lora_delivery.log",
+      "kind": "file",
+      "bytes": 570,
+      "files": 1
+    },
+    {
+      "name": "lora_delivery_latest.json",
+      "kind": "file",
+      "bytes": 570,
+      "files": 1
+    },
+    {
+      "name": "lora_delivery_probe",
+      "kind": "directory",
+      "bytes": 75270082,
+      "files": 4
+    },
+    {
+      "name": "lora_training_smoke.json",
+      "kind": "file",
+      "bytes": 277,
+      "files": 1
+    },
+    {
+      "name": "lora_training_smoke.log",
+      "kind": "file",
+      "bytes": 548,
+      "files": 1
+    },
+    {
+      "name": "pilot_all_known_plan.log",
+      "kind": "file",
+      "bytes": 3745,
+      "files": 1
+    },
+    {
+      "name": "pilot_all_known_preflight.json",
+      "kind": "file",
+      "bytes": 3981,
+      "files": 1
+    },
+    {
+      "name": "pilot_investigation.log",
+      "kind": "file",
+      "bytes": 1797,
+      "files": 1
+    },
+    {
+      "name": "pilot_preflight_final.json",
+      "kind": "file",
+      "bytes": 1644,
+      "files": 1
+    },
+    {
+      "name": "pilot_preparation_delivery.log",
+      "kind": "file",
+      "bytes": 7276,
+      "files": 1
+    },
+    {
+      "name": "pilot_setup.log",
+      "kind": "file",
+      "bytes": 1411,
+      "files": 1
+    },
+    {
+      "name": "raag_v3_002_pilot",
+      "kind": "directory",
+      "bytes": 237479,
+      "files": 11
+    },
+    {
+      "name": "raag_v3_002_pilot_all_known",
+      "kind": "directory",
+      "bytes": 309664201,
+      "files": 56
+    },
+    {
+      "name": "readiness_20261129",
+      "kind": "directory",
+      "bytes": 46911965,
+      "files": 34
+    },
+    {
+      "name": "smoke_1795903752571686585",
+      "kind": "directory",
+      "bytes": 300975993,
+      "files": 45
+    },
+    {
+      "name": "smoke_1795904861893164645",
+      "kind": "directory",
+      "bytes": 301022918,
+      "files": 48
+    },
+    {
+      "name": "smoke_1795905414470974842",
+      "kind": "directory",
+      "bytes": 301029045,
+      "files": 48
+    },
+    {
+      "name": "smoke_1795905508869441181",
+      "kind": "directory",
+      "bytes": 302487945,
+      "files": 59
+    },
+    {
+      "name": "smoke_1795905765414973392",
+      "kind": "directory",
+      "bytes": 303100442,
+      "files": 65
+    },
+    {
+      "name": "smoke_1795943380461103969",
+      "kind": "directory",
+      "bytes": 297833941,
+      "files": 37
+    },
+    {
+      "name": "smoke_1795943980944517088",
+      "kind": "directory",
+      "bytes": 297843789,
+      "files": 37
+    },
+    {
+      "name": "smoke_1795944110184035005",
+      "kind": "directory",
+      "bytes": 297845207,
+      "files": 37
+    },
+    {
+      "name": "smoke_1795944303046393875",
+      "kind": "directory",
+      "bytes": 298278678,
+      "files": 48
+    },
+    {
+      "name": "smoke_1795944508071336901",
+      "kind": "directory",
+      "bytes": 299967399,
+      "files": 37
+    },
+    {
+      "name": "smoke_1795944601274921964",
+      "kind": "directory",
+      "bytes": 298278938,
+      "files": 47
+    },
+    {
+      "name": "smoke_1795944616210120653",
+      "kind": "directory",
+      "bytes": 299967543,
+      "files": 37
+    },
+    {
+      "name": "smoke_1795944751757670007",
+      "kind": "directory",
+      "bytes": 298279061,
+      "files": 47
+    },
+    {
+      "name": "smoke_1795944766597136590",
+      "kind": "directory",
+      "bytes": 299967667,
+      "files": 37
+    },
+    {
+      "name": "smoke_delivery.log",
+      "kind": "file",
+      "bytes": 25960,
+      "files": 1
+    },
+    {
+      "name": "smoke_final.log",
+      "kind": "file",
+      "bytes": 25904,
+      "files": 1
+    },
+    {
+      "name": "smoke_initial.log",
+      "kind": "file",
+      "bytes": 562,
+      "files": 1
+    },
+    {
+      "name": "smoke_release_check.log",
+      "kind": "file",
+      "bytes": 25960,
+      "files": 1
+    },
+    {
+      "name": "smoke_second.log",
+      "kind": "file",
+      "bytes": 25927,
+      "files": 1
+    },
+    {
+      "name": "smoke_v3_002_delivery.log",
+      "kind": "file",
+      "bytes": 27034,
+      "files": 1
+    },
+    {
+      "name": "smoke_v3_002_delivery_final.log",
+      "kind": "file",
+      "bytes": 27034,
+      "files": 1
+    },
+    {
+      "name": "smoke_v3_002_final.log",
+      "kind": "file",
+      "bytes": 27034,
+      "files": 1
+    },
+    {
+      "name": "smoke_verified.log",
+      "kind": "file",
+      "bytes": 25960,
+      "files": 1
+    }
+  ],
+  "bytes": 4705739380,
+  "executed": true,
+  "disposable_excerpt_caches": [
+    "features_v2/5c4037b9428eeb80b73a0df140aea952a3621e73c19cc63f25d73c0cf6201369/0b58568f9e3f2eb310ae5ca19f2cacaeb5a772310d95e09a8b1beff1bcb16528",
+    "features_v2/47c4b368db81412716efefed0f4febfee01d9d0dff0c39a5f00bbc2a4742b496/0b58568f9e3f2eb310ae5ca19f2cacaeb5a772310d95e09a8b1beff1bcb16528"
+  ],
+  "manifest": "AI_system_v3/docs/history/cleanup_1795952829470812648.json",
+  "listing_sha256": "7b668dd2628e733cf02e0f4c4e5c1045df72fefdf204da48002437c008823114"
+}

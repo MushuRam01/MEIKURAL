@@ -362,6 +362,95 @@
         "tool",
         "arguments"
       ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "call_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "tool": {
+          "const": "inspect_geometry"
+        },
+        "arguments": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "analysis_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "start_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "end_s": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "view": {
+              "enum": [
+                "neighbours",
+                "trajectory",
+                "pca",
+                "dimensions",
+                "spectrogram"
+              ]
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "dimensions": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "uniqueItems": true
+            },
+            "passage_index": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          },
+          "required": [
+            "analysis_id",
+            "start_s",
+            "end_s",
+            "view",
+            "limit"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "view": {
+                    "const": "dimensions"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "dimensions"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "call_id",
+        "tool",
+        "arguments"
+      ]
     }
   ]
 }

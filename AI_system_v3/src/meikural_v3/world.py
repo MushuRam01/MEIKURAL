@@ -121,6 +121,17 @@ def train_novelty(cfg):
             smoke=True,
             fit_only_episode=True,
         )
+        episode_cfg.pop("warm_start_release", None)
+        episode_cfg["training"] = dict(
+            cfg["training"],
+            max_epochs=cfg["training"].get(
+                "novelty_epochs", cfg["training"]["max_epochs"]
+            ),
+            early_stop_patience=5,
+        )
+        episode_cfg["perception"] = dict(
+            cfg["perception"], ensemble_seeds=[cfg["seed"]]
+        )
         folder = base / f"fold_{fold}"
         fit(episode_cfg, selected=selected, target=folder, resume=True)
         models, release = load(episode_cfg, folder, cfg.get("evaluation_device", "cpu"))

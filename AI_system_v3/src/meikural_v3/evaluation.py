@@ -28,7 +28,8 @@ def ensemble_scores(models, extractor, groups, device="cpu"):
         if any(member[i]["group"] != row["group"] for member in members):
             raise ValueError("Ensemble group mismatch")
         logits = np.asarray([member[i]["logits"] for member in members])
-        embedding = np.mean([member[i]["embedding"] for member in members], axis=0)
+        # Independent seeds have unaligned axes; geometric tools use the first seed.
+        embedding = np.asarray(members[0][i]["embedding"], dtype=float)
         embedding /= max(np.linalg.norm(embedding), 1e-12)
         result.append(
             dict(

@@ -25,6 +25,9 @@ async function refresh() {
     ? `${s.version} · ${s.classes} concepts · ${s.smoke_model ? "mechanics fixture" : "trained research model"}`
     : "V3 is ready for preparation and training. No trained V3 release is active.";
   el("enabled").checked = s.learning.enabled;
+  el("llmState").textContent = s.llm_service?.status === "ready"
+    ? `Local reasoning ready · ${s.llm_service.model}`
+    : "Local reasoning unavailable. Start Studio with scripts/studio.sh; deterministic evidence remains available.";
   el("saved").replaceChildren(
     new Option("Choose an analysis", ""),
     ...s.analyses.map((r) => new Option(r.summary, r.analysis_id)),
@@ -51,6 +54,9 @@ async function refresh() {
 async function show(id) {
   current = await api(`/api/analyses/${id}`);
   el("result").hidden = false;
+  el("inspectEnd").value = current.duration_s.toFixed(2);
+  el("geometryPlot").hidden = true;
+  el("geometryResult").textContent = "";
   el("summary").textContent = current.explanation.summary;
   el("decision").textContent =
     `Decision: ${current.decision.state}. ${current.decision.reasons.join(" ")}`;
@@ -118,11 +124,31 @@ el("question").onsubmit = async (e) => {
     });
     await poll(job.job_id, (r) => {
       el("answer").textContent =
-        `${r.mode}\n${r.answer.summary}\n${r.reason || ""}`;
+        `${r.mode}\n${r.answer.summary}\n${r.answer.claims.map(c => c.text).join("\n")}\n${r.reason || ""}`;
+      el("toolTrace").textContent = JSON.stringify({claims: r.answer.claims, trace: r.trace}, null, 2);
     });
   } catch (error) {
     message(error);
   }
+};
+el("inspect").onsubmit = async (event) => {
+  event.preventDefault();
+  try {
+    if (!current) throw Error("Open an analysis first");
+    const args = {view: el("inspectView").value, start_s: Number(el("inspectStart").value),
+      end_s: Number(el("inspectEnd").value), limit: 5,
+      dimensions: [Number(el("dimensionX").value), Number(el("dimensionY").value)]};
+    el("inspectStatus").textContent = "Inspecting…";
+    const result = await post(`/api/analyses/${current.analysis_id}/inspect`, args);
+    el("geometryResult").textContent = JSON.stringify(result.data || result, null, 2);
+    el("inspectStatus").textContent = result.status === "ok" ? "Evidence ready" : result.error_code;
+    el("geometryPlot").hidden = !["pca", "dimensions", "spectrogram"].includes(args.view) || result.status !== "ok";
+    if (!el("geometryPlot").hidden) {
+      const params = new URLSearchParams({view: args.view, start_s: args.start_s, end_s: args.end_s,
+        x: args.dimensions[0], y: args.dimensions[1]});
+      el("geometryPlot").src = `/api/analyses/${current.analysis_id}/plot?${params}`;
+    }
+  } catch (error) { el("inspectStatus").textContent = error.message; }
 };
 el("enabled").onchange = () =>
   post("/api/learning", { enabled: el("enabled").checked })
