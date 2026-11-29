@@ -166,6 +166,20 @@ def test_unavailable_llm_falls_back(cfg):
     assert result["answer"]["decision"]["accepted_identity"] is None
 
 
+def test_numeric_citations_respect_display_precision(cfg):
+    engine = FakeEngine(cfg)
+    evidence = {"angle": {"value": 31.263424576, "span": None}}
+    answer = {
+        "summary": "Rounded measured angle",
+        "claims": [{"text": "Angle 31.3 degrees", "evidence_ids": ["angle"]}],
+        "decision": engine.result["decision"],
+    }
+    assert verify_answer(answer, engine.result, evidence)
+    answer["claims"][0]["text"] = "Angle 31.8 degrees"
+    with pytest.raises(ValueError, match="Numeric"):
+        verify_answer(answer, engine.result, evidence)
+
+
 def test_local_boundary_upload_job_playback(cfg):
     engine = FakeEngine(cfg)
     app = create_app(cfg, engine)

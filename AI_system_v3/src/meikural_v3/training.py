@@ -275,7 +275,7 @@ def _fit(
         np.random.seed(seed)
         torch.manual_seed(seed)
         model = Hierarchy(cfg["perception"], len(labels)).to(device)
-        if cfg.get("warm_start_release"):
+        if cfg.get("warm_start_release") and not extra:
             warm = cfg["warm_start_release"]
             warm_path = Path(warm["path"])
             if file_hash(warm_path / "release.json") != warm["release_sha256"]:

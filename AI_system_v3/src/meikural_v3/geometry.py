@@ -2,6 +2,7 @@
 
 import io
 import json
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -34,24 +35,27 @@ def descriptors(model, windows, progress=None):
     return rows
 
 
-def build_geometry(cfg):
+def build_geometry(cfg, base=None):
     from meikural_v3.data import Registry
     from meikural_v3.features import Features
     from meikural_v3.training import load
 
     device = cfg.get("evaluation_device", "cpu")
-    models, release = load(cfg, device=device)
-    model = models[0]
+    base = Path(base) if base else output(cfg) / "models"
+    models, release = load(cfg, base, device="cpu")
+    model = models[0].to(device)
     del models
     registry, rows, vectors = Registry(cfg), [], []
     reader = Features(cfg, registry)
-    folder = output(cfg) / "geometry"
+    folder = base / "geometry"
     with writer(folder / ".writer.lock"):
         if (folder / "index.json").exists():
-            return load_geometry(cfg, release["identity"])[0]
-        fit_rows = [r for r in registry.rows if r["role"] == "fit"] + release.get(
-            "extra_rows", []
-        )
+            return load_geometry(cfg, release["identity"], base)[0]
+        roster = json.loads((base / "roster.json").read_text())
+        fit_rows = [r for assets in roster["fit"].values() for r in assets]
+        fit_rows = [r for r in fit_rows if r["evidence_group"] in release["fit_groups"]]
+        if {r["evidence_group"] for r in fit_rows} != set(release["fit_groups"]):
+            raise ValueError("Passage memory lacks a fitted parent")
         for i, row in enumerate(fit_rows):
             if row["evidence_group"] not in release["fit_groups"]:
                 raise ValueError("Unfitted source cannot enter passage memory")
@@ -107,8 +111,8 @@ def build_geometry(cfg):
         )
 
 
-def load_geometry(cfg, release_id):
-    folder = output(cfg) / "geometry"
+def load_geometry(cfg, release_id, base=None):
+    folder = (Path(base) if base else output(cfg) / "models") / "geometry"
     meta = json.loads((folder / "index.json").read_text())
     if meta["release"] != release_id or any(
         row["role"] != "fit" for row in meta["rows"]
@@ -178,7 +182,9 @@ class Geometry:
     def timeline(self):
         if not self.contexts:
             raise ValueError("No trained passage geometry available")
-        meta, vectors = load_geometry(self.engine.cfg, self.analysis["release_id"])
+        meta, vectors = load_geometry(
+            self.engine.cfg, self.analysis["release_id"], self.engine.base
+        )
         result = []
         for context in self.contexts:
             matches = neighbours(
@@ -199,13 +205,27 @@ class Geometry:
             raise ValueError("Invalid inspection interval")
         mode = args["view"]
         if mode == "spectrogram":
+            from ragsense.audio.segments import segment
+            from scipy.signal import stft
+
+            end = min(end, start + 60)
+            audio = segment(self.private["path"], start, end, 24000)
+            frequency, _, spectrum = stft(audio, fs=24000, nperseg=1024, noverlap=768)
+            energy = np.abs(spectrum).mean(1)
             return {
                 "kind": mode,
                 "start_s": start,
-                "end_s": min(end, start + 60),
+                "end_s": end,
+                "rms": float(np.sqrt(np.mean(audio.astype(float) ** 2))),
+                "spectral_centroid_hz": float(
+                    (frequency @ energy) / max(energy.sum(), 1e-12)
+                ),
+                "peak_frequency_hz": float(frequency[int(energy.argmax())]),
                 "interpretation": "Spectral energy display, not a raag or vocal detector",
             }
-        meta, vectors = load_geometry(self.engine.cfg, self.analysis["release_id"])
+        meta, vectors = load_geometry(
+            self.engine.cfg, self.analysis["release_id"], self.engine.base
+        )
         selected = [
             c for c in self.contexts if c["start_s"] < end and c["end_s"] > start
         ]
@@ -222,19 +242,19 @@ class Geometry:
                     vectors,
                     meta["rows"],
                     self.private["origin"],
-                    args["limit"],
+                    args.get("limit", 3),
                 ),
             }
         if mode == "trajectory":
             values = [
                 r for r in self.timeline() if r["start_s"] < end and r["end_s"] > start
             ]
-            indices = np.linspace(0, len(values) - 1, min(12, len(values))).astype(int)
+            indices = np.linspace(0, len(values) - 1, min(6, len(values))).astype(int)
             return {
                 "kind": mode,
                 "total_passages": len(values),
                 "passages": [values[i] for i in indices],
-                "interpretation": "Changing neighbours indicate representation changes, not confirmed raag changes",
+                "interpretation": "Compare different timestamps before describing a temporal change; different neighbours of one passage show ambiguity, not change",
             }
         indices = np.linspace(0, len(vectors) - 1, min(64, len(vectors))).astype(int)
         selected = [

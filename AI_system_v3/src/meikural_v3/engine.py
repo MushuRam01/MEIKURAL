@@ -142,9 +142,9 @@ class Engine:
         identity = self.origin(path)
         progress("Preparing aligned evidence")
         receipt = self.features.prepare(path, progress=progress)
-        windows, meta = self.features.load(
-            receipt, self.cfg.get("evaluation_device", "cpu"), audio_path=path
-        )
+        # Stage contexts individually so a long upload does not occupy GPU memory twice.
+        self.features.encoder = None
+        windows, meta = self.features.load(receipt, "cpu", audio_path=path)
         novelty_path = output(self.cfg) / "novelty/detector.json"
         novelty_signature = file_hash(novelty_path) if novelty_path.exists() else None
         identifier = digest(

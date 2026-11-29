@@ -1,5 +1,7 @@
 # Implemented V3 reference profile
 
+> Historical context. Use [the profile 003 master guide](master_003.md) for current commands. Old pilot weights/diagnostics were cleaned after preserving their outcome; the optional helper needs an existing compatible release.
+
 This page records the original 001 build. The [002 pipeline guide](pipeline_002.md) and [preparation checks](pipeline_002_summary.json) describe the active corrected implementation. The material contrastive issue below has been fixed in 002; encoder LoRA and the downstream evaluation paths are now implemented, with data/service/validation gates retained.
 
 This is an executable **training-ready research implementation**, not a trained V3 accuracy result. Entry: `.venv/bin/python3 AI_system_v3/run.py`. Runtime: `configs/system.json`. Architecture reference: `configs/design_v0_1.json`. Earlier systems and their frozen scientific artifacts remain unchanged.

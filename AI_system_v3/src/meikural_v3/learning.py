@@ -254,6 +254,10 @@ class Ledger:
                 raise ValueError(
                     "Candidate failed regression; active release unchanged"
                 )
+            if cfg.get("geometry_enabled"):
+                from meikural_v3.geometry import build_geometry
+
+                build_geometry(cfg, target)
             Engine(self.cfg, target)
             with self.connect() as db:
                 db.execute("BEGIN IMMEDIATE")

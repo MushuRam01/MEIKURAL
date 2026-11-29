@@ -6,14 +6,14 @@ digraph G {
  label="LLM evidence loop — bounded coordination and authority";
  request [label="User question + immutable analysis ID\nTruth labels / filenames redacted"];
  packet [label="Evidence packet\nDecision, quality, candidates, permitted observation IDs"];
- llm [label="Qwen3-32B coordinator (local, pinned)\n16K context; 6 rounds / 12 calls\nOne refinement pass; no model/registry writes",fillcolor="#efe6ff"];
+ llm [label="Qwen3-4B coordinator (local NF4, pinned)\n8K context; 8 rounds / 16 calls\nEvidence tools; no model/registry writes",fillcolor="#efe6ff"];
  validate [label="Tool-call guard\nSchema / scope / interval / budget / release checks",fillcolor="#fff1d5"];
- tools [label="Read-only musical tools\nInspect interval; compare candidates; retrieve examples/theory\nDraft review question; get decision"];
+ tools [label="Read-only musical tools\nInspect interval; compare candidates; retrieve examples/theory\nGeometry / PCA / STFT; review question; get decision"];
  perception [label="Bounded targeted measurement\n≤120 unique audio seconds; complete timeline retained"];
  service [label="Evidence service + reviewed knowledge\nPositive evidence, counterevidence, provenance"];
  policy [label="Deterministic decision recomputation\nFrozen adaptive policy is calibrated end to end"];
  draft [label="Structured answer\nTyped claims + IDs + spans + quantities + uncertainty"];
- verify [label="Claim checks + semantic audit contract\nOne repair; no invented IDs/named musical facts",fillcolor="#fff1d5"];
+ verify [label="Claim checks + semantic audit contract\nTwo repairs; no invented IDs/named musical facts",fillcolor="#fff1d5"];
  answer [label="Cited answer + playable timeline\nAccepted identity only from decision service",fillcolor="#e4f4eb"];
  fallback [label="Timeout / invalid / unavailable LLM\nDeterministic musical report",fillcolor="#ffe7dd"];
  request -> packet -> llm -> validate -> tools;

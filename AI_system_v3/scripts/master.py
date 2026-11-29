@@ -168,6 +168,21 @@ def main():
                     else:
                         raise RuntimeError("Local LLM failed to become ready")
                 run("local-llm-evaluation", final_prefix + ["evaluate-llm", "--all"])
+                reports = list((output(final) / "llm_evaluation").glob("*.json"))
+                check = json.loads(
+                    max(reports, key=lambda p: p.stat().st_mtime_ns).read_text()
+                )
+                state["llm_evaluation"] = {
+                    k: check[k]
+                    for k in ("status", "actual_model_responses", "fallbacks")
+                }
+                if not check["actual_model_responses"]:
+                    state["complete_steps"].remove("local-llm-evaluation")
+                    state.update(state="failed", failed="local-llm-evaluation")
+                    save_json(state_path, state)
+                    raise RuntimeError(
+                        "Every local LLM answer fell back; inspect saved LLM evaluation before retrying"
+                    )
             finally:
                 if service is not None:
                     service.terminate()

@@ -179,8 +179,15 @@ def main():
         result = prepare_llm(cfg)
     elif args.command == "geometry":
         from meikural_v3.geometry import build_geometry
+        from meikural_v3.learning import active_path
 
-        result = build_geometry(cfg)
+        base = active_path(cfg)
+        effective = (
+            cfg
+            if not (base / "release.json").exists()
+            else json.loads((base / "release.json").read_text())["config"]
+        )
+        result = build_geometry(effective, base)
     elif args.command == "plan-refit":
         from meikural_v3.planning import plan_refit
 

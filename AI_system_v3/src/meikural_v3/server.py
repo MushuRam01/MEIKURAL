@@ -253,9 +253,16 @@ def create_app(cfg, engine=None):
     def reference(identifier, asset_id):
         engine = holder["engine"]
         result = engine.saved(identifier)
-        if asset_id not in {
-            r["source_id"] for r in result["evidence"] if r["units"] == "cosine"
-        }:
+        allowed = {r["source_id"] for r in result["evidence"] if r["units"] == "cosine"}
+        if engine.cfg.get("geometry_enabled"):
+            from meikural_v3.geometry import load_geometry
+
+            try:
+                meta, _ = load_geometry(engine.cfg, result["release_id"], engine.base)
+                allowed.update(r["asset_id"] for r in meta["rows"])
+            except FileNotFoundError:
+                pass
+        if asset_id not in allowed:
             abort(404)
         row = engine.registry.by_id.get(asset_id)
         if not row or row["role"] != "fit":
@@ -269,9 +276,15 @@ def create_app(cfg, engine=None):
         from ragsense.audio.segments import segment
 
         stream = io.BytesIO()
+        start = float(request.args.get("start_s", 0))
+        end = min(float(request.args.get("end_s", start + 20)), receipt["duration_s"])
+        if not 0 <= start < end <= min(start + 30, receipt["duration_s"]):
+            raise ValueError(
+                "Reference playback needs a valid interval of at most 30 seconds"
+            )
         sf.write(
             stream,
-            segment(row["source_path"], 0, min(20, receipt["duration_s"]), 22050),
+            segment(row["source_path"], start, end, 22050),
             22050,
             format="WAV",
         )

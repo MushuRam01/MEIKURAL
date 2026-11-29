@@ -70,7 +70,7 @@ def test_projection_and_memory_integrity(cfg):
     assert a.shape == (3, 2) and q.shape == (1, 2) and variance == pytest.approx(1)
     with pytest.raises(ValueError):
         project([[1, 0]], [[0, 1]], [0, 0])
-    folder = output(cfg) / "geometry"
+    folder = output(cfg) / "models/geometry"
     save_npz(folder / "vectors.npz", vectors=np.array([[1, 0]], np.float32))
     save_json(
         folder / "index.json",
@@ -134,6 +134,9 @@ def test_qwen_tools_are_parsed_without_execution(cfg):
         parse_reply(reply, {"get_decision"})["tool_calls"][0]["function"]["name"]
         == "get_decision"
     )
+    assert parse_reply(reply.removeprefix("<tool_call>"), {"get_decision"})[
+        "tool_calls"
+    ]
     with pytest.raises(ValueError):
         parse_reply(reply, {"other"})
     app = create_llm_app(cfg, generator=lambda body: {"choices": [], "usage": {}})

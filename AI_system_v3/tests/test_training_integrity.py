@@ -73,6 +73,31 @@ def test_real_numeric_fit_reload_and_eval(cfg, item, monkeypatch):
         teacher={"config": cfg, "path": str(output(cfg) / "models")},
     )
     assert trained["models"][0]["parameters"] == release["models"][0]["parameters"]
+    source = output(cfg) / "new_concept.fixture"
+    source.write_bytes(b"reviewed fixture, not real feedback")
+    extra = dict(
+        rows[0],
+        inventory_id="new",
+        feedback_id="reviewed",
+        source_path=str(source),
+        file_checksum=file_hash(source),
+        evidence_group="new-parent",
+        label_id="c",
+        label="C",
+        role="fit",
+    )
+    extended = training.fit(
+        dict(cfg, warm_start_release={"path": "unused-old-class-map"}),
+        selected=rows,
+        target=output(cfg) / "expanded_fixture",
+        epochs=1,
+        seeds=[2026],
+        extra=[extra],
+        teacher={"config": cfg, "path": str(output(cfg) / "models")},
+    )
+    assert extended["labels"] == ["a", "b", "c"] and extended["learning_ids"] == [
+        "reviewed"
+    ]
     refit_cfg = dict(cfg, fixed_epoch_refit=True)
     refit = training.fit(
         refit_cfg,

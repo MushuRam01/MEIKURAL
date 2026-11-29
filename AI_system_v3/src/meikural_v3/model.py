@@ -223,6 +223,12 @@ class Hierarchy(nn.Module):
             raise ValueError("No usable windows")
         states, positions, weights = [], [], []
         for item in windows:
+            item = {
+                k: v.to(self.modality_embeddings.weight.device)
+                if isinstance(v, torch.Tensor)
+                else v
+                for k, v in item.items()
+            }
             if progress:
                 progress("Scoring chronological context")
             h = self.window(item)[0]

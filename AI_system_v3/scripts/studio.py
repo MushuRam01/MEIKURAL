@@ -20,6 +20,11 @@ def main():
     state_path = output(base_cfg) / "master/active_config.json"
     cfg_path = ROOT / "AI_system_v3/configs/system.json"
     if state_path.exists():
+        status = json.loads((state_path.parent / "status.json").read_text())
+        if status["state"] != "complete_with_disclosed_research_limits":
+            raise ValueError(
+                "Finish or resume the master campaign before starting final inference"
+            )
         state = json.loads(state_path.read_text())
         cfg_path = Path(state["path"])
         if file_hash(cfg_path) != state["sha256"]:

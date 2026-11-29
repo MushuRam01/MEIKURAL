@@ -1,5 +1,7 @@
 # V3 prepared pipeline — profile 002
 
+> Historical context. Use [the profile 003 master guide](master_003.md) for current commands. Old pilot weights/diagnostics were cleaned after preserving their outcome; the optional helper needs an existing compatible release.
+
 The active reference is `configs/system.json`, version `raag_v3_002`. The original 001 settings are preserved in `configs/system_001.json`; the design documents remain the architectural reference. This version corrects the inactive contrastive recipe and prepares the downstream code paths. Full neural training is user-launched. Reviewed musical labels, new evaluation recordings and a separately provisioned LLM service remain inputs that code cannot manufacture.
 
 ## Start the prepared pilot

@@ -1,5 +1,7 @@
 # Investigating the all-concept pilot
 
+> Historical context. Use [the profile 003 master guide](master_003.md) for current commands. Old pilot weights/diagnostics were cleaned after preserving their outcome; the optional helper needs an existing compatible release.
+
 Run from the repository root. Preserve the completed pilot as a baseline; do not overwrite its weights or change its configuration to investigate it.
 
 ```bash

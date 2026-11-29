@@ -425,8 +425,7 @@
             "analysis_id",
             "start_s",
             "end_s",
-            "view",
-            "limit"
+            "view"
           ],
           "allOf": [
             {

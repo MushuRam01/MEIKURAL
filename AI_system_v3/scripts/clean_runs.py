@@ -12,12 +12,34 @@ ARTIFACTS = ROOT / "AI_system_v3/artifacts"
 
 
 def eligible(name):
-    return name.startswith(("smoke_", "pilot_", "lora_check_", "readiness_", "lora_delivery", "lora_training")) or name in (
+    return name.startswith(
+        (
+            "smoke_",
+            "pilot_",
+            "lora_check_",
+            "readiness_",
+            "lora_delivery",
+            "lora_training",
+        )
+    ) or name in (
         "raag_v3_002_pilot",
         "raag_v3_002_pilot_all_known",
         "lora_delivery_probe",
         "diagnostics",
         "design_preview",
+        "check_final_runtime.py",
+        "delivery_002_checks.json",
+        "delivery_002_checks.log",
+        "delivery_002_final.json",
+        "delivery_002_final.log",
+        "delivery_002_frozen_source.log",
+        "delivery_audit.json",
+        "pipeline_002_plan.json",
+        "preflight_002_final.json",
+        "readiness.json",
+        "resource_002_final.json",
+        "task_stage_verification.log",
+        "v3_002_preflight.json",
     )
 
 
@@ -30,7 +52,11 @@ def plan(root=ARTIFACTS):
             continue
         if path.is_symlink():
             raise ValueError("Expected a real obsolete run directory")
-        files = [path] if path.is_file() else [p for p in path.rglob("*") if p.is_file() and not p.is_symlink()]
+        files = (
+            [path]
+            if path.is_file()
+            else [p for p in path.rglob("*") if p.is_file() and not p.is_symlink()]
+        )
         result.append(
             {
                 "name": path.name,
@@ -87,19 +113,39 @@ def main():
                 raise ValueError("Historical summary already differs")
             target.write_text(text)
         # Remove only disposable excerpt receipts; retain all admitted corpus features.
-        inventory = ROOT / json.loads((ROOT / "AI_system_v3/configs/system.json").read_text())["source_inventory"]
-        admitted = {json.loads(line)["file_checksum"] for line in inventory.read_text().splitlines() if line}
+        inventory = (
+            ROOT
+            / json.loads((ROOT / "AI_system_v3/configs/system.json").read_text())[
+                "source_inventory"
+            ]
+        )
+        admitted = {
+            json.loads(line)["file_checksum"]
+            for line in inventory.read_text().splitlines()
+            if line
+        }
         excerpt_folders = []
         for p in (ARTIFACTS / "features_v2").rglob("*.json"):
             text = p.read_text()
             if any(str(ARTIFACTS / row["name"]) + "/" in text for row in rows):
                 value = json.loads(text)
                 source = value.get("source_path", "")
-                if p.name == "receipt.json" and value.get("checksum") not in admitted and any(source.startswith(str(ARTIFACTS / row["name"]) + "/") for row in rows):
+                if (
+                    p.name == "receipt.json"
+                    and value.get("checksum") not in admitted
+                    and any(
+                        source.startswith(str(ARTIFACTS / row["name"]) + "/")
+                        for row in rows
+                    )
+                ):
                     excerpt_folders.append(p.parent)
                 else:
-                    raise ValueError("Retained shared cache depends on obsolete run: " + str(p))
-        report["disposable_excerpt_caches"] = [str(p.relative_to(ARTIFACTS)) for p in excerpt_folders]
+                    raise ValueError(
+                        "Retained shared cache depends on obsolete run: " + str(p)
+                    )
+        report["disposable_excerpt_caches"] = [
+            str(p.relative_to(ARTIFACTS)) for p in excerpt_folders
+        ]
         manifest = history / ("cleanup_" + str(time.time_ns()) + ".json")
         report["manifest"] = str(manifest.relative_to(ROOT))
         report["listing_sha256"] = hashlib.sha256(
@@ -107,7 +153,9 @@ def main():
         ).hexdigest()
         manifest.write_text(json.dumps(report, indent=2) + "\n")
         for path in excerpt_folders:
-            if path.is_symlink() or not path.resolve().is_relative_to((ARTIFACTS / "features_v2").resolve()):
+            if path.is_symlink() or not path.resolve().is_relative_to(
+                (ARTIFACTS / "features_v2").resolve()
+            ):
                 raise ValueError("Unsafe excerpt cache target")
             shutil.rmtree(path)
         for row in rows:

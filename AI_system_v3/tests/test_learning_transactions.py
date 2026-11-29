@@ -10,7 +10,7 @@ from test_reasoning_server import FakeEngine
 def learning(cfg, monkeypatch):
     import meikural_v3.engine as engines
     import meikural_v3.learning as module
-    from meikural_v3 import evaluation, training
+    from meikural_v3 import evaluation, geometry, training
 
     cfg["smoke"] = False
     engine = FakeEngine(cfg)
@@ -68,6 +68,7 @@ def learning(cfg, monkeypatch):
     monkeypatch.setattr(evaluation, "evaluate", evaluate)
     monkeypatch.setattr(evaluation, "build_memory", lambda *args: {})
     monkeypatch.setattr(evaluation, "calibrate", lambda *args: {})
+    monkeypatch.setattr(geometry, "build_geometry", lambda *args: {})
     monkeypatch.setattr(engines, "Engine", lambda *args: None)
     monkeypatch.setattr(
         module,

@@ -1,5 +1,7 @@
 # Prepare and train V3
 
+> Historical context. Use [the profile 003 master guide](master_003.md) for current commands. Old pilot weights/diagnostics were cleaned after preserving their outcome; the optional helper needs an existing compatible release.
+
 This is the historical 001 guide. Use the [002 pipeline guide](pipeline_002.md) for the corrected sampler, already prepared pilot, new roles, external evaluator, real LoRA and downstream commands. The 001 settings remain available as `configs/system_001.json`; do not launch the old two-group contrastive recipe.
 
 The runnable profile is `configs/system.json`, version `raag_v3_001`. It uses the existing pinned frozen MERT encoder and the corrected combined-development registry. The design JSON remains a separate architectural reference. Full preparation/training has **not** been launched as part of the build; only bounded mechanics runs were performed.

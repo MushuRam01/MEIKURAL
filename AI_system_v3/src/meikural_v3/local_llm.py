@@ -58,6 +58,13 @@ def verify_model(cfg):
 def parse_reply(text, names):
     matches = re.findall(r"<tool_call>\s*(.*?)\s*</tool_call>", text, re.DOTALL)
     if not matches:
+        try:
+            value = json.loads(text.strip().removesuffix("</tool_call>").strip())
+            if isinstance(value, dict) and set(value) == {"name", "arguments"}:
+                matches = [json.dumps(value)]
+        except ValueError:
+            pass
+    if not matches:
         return {"role": "assistant", "content": text.strip()}
     calls = []
     for i, block in enumerate(matches):
@@ -88,6 +95,7 @@ def create_llm_app(cfg, generator=None):
         from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
         verify_model(cfg)
+        torch.set_num_threads(4)
         tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR, local_files_only=True)
         model = AutoModelForCausalLM.from_pretrained(
             MODEL_DIR,
@@ -113,10 +121,8 @@ def create_llm_app(cfg, generator=None):
                 return_tensors="pt",
             ).to(model.device)
             maximum = min(int(body.get("max_tokens", 768)), 1536)
-            if (
-                not 0 < maximum
-                or inputs.shape[-1] + maximum > cfg["llm"]["context_tokens"]
-            ):
+            maximum = min(maximum, cfg["llm"]["context_tokens"] - inputs.shape[-1])
+            if maximum < 64:
                 raise ValueError(
                     "LLM context budget exceeded; use smaller evidence packets"
                 )
