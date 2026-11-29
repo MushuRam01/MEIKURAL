@@ -1,6 +1,18 @@
 # MEIKURAL
 
-**V3 master campaign is prepared:** [V3 guide](AI_system_v3/README.md) · [Master training and local LLM](AI_system_v3/docs/master_003.md). Run `bash AI_system_v3/scripts/master.sh`; after completion, `bash AI_system_v3/scripts/studio.sh` opens the interface with local Qwen at **http://127.0.0.1:8767**. The full campaign remains user-launched; bounded verification is not benchmark accuracy. The trained demonstration below remains V2.
+**Current build: [V4](AI_system_v4/README.md).** Local Qwen3-VL investigation, small scratch CNNs and an encoder-selectable interface. Build verification is complete; V4 dataset training has not been launched.
+
+```bash
+# Interface now: http://127.0.0.1:8769
+.venv/bin/python3 AI_system_v4/run.py
+
+# Train later: all five dimensions, shared preprocessing and separate indexes.
+.venv/bin/python3 -u AI_system_v4/train.py --resume
+```
+
+[Architecture, parameters and handoff](AI_system_v4/docs/implementation.md) · [Build checks](AI_system_v4/docs/build_checks.json). V3 is stopped; its completed checkpoints are preserved. The measured demonstration below is historical V2, not a V4 result.
+
+## Historical V2 demonstration
 
 **[Open Raag Studio v2 → http://127.0.0.1:8766](http://127.0.0.1:8766)**
 
@@ -30,7 +42,9 @@ The v2 base model’s leading candidate is correct on **11/20 external developme
 
 A fresh clone also needs the local corpus, pinned encoder, shared protected inventory and generated artifacts. Installing requirements alone does not supply these. The [v2 guide](AI_system_v2/README.md#reproduce-the-build) gives the prerequisite links and ordered commands. Models, audio, caches and feedback remain excluded from Git.
 
-- `AI_system_v2/`: active second-generation implementation, tests, presentation and documentation.
+- `AI_system_v4/`: current build; full dataset preparation/training remains user-launched.
+- `AI_system_v3/`: preserved third-generation code and stopped campaign.
+- `AI_system_v2/`: preserved second-generation implementation, tests, presentation and documentation.
 - `AI_system/`: preserved first-generation system and shared immutable data/encoder utilities.
 - `data/`: source recordings and coherent read-only dataset view.
 - `STFT_trial/`: historical CNN experiments.

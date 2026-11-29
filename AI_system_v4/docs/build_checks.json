@@ -1,0 +1,169 @@
+{
+  "scope": "V4 build and bounded verification only; no full music extraction or corpus training",
+  "system_version": "meikural_v4_001",
+  "readiness": {
+    "version": "meikural_v4_001",
+    "music_protocol": "5cb90e942542e6346e6585ae5898308bf654a562b0d8c823e03093a49eb17f16",
+    "prepared_assets": 3,
+    "development_assets": 1802,
+    "encoders": [],
+    "trained_dimensions": [],
+    "source_books": 2,
+    "reviewed_rules": 0,
+    "vlm_weights_present": true,
+    "full_training_complete": false,
+    "recognition_status": "experimental; no blind accuracy or calibrated acceptance claim",
+    "blockers": [
+      "Full music preparation incomplete",
+      "Five CNNs not all trained/indexed",
+      "Musical rules/notation not independently reviewed"
+    ]
+  },
+  "environment": {
+    "root_preserved": {
+      "torch": "2.9.0+cu126",
+      "transformers": "4.53.2",
+      "torchvision": null,
+      "pydantic": null,
+      "numpy": "2.5.4",
+      "essentia": "2.1b6.dev1389"
+    },
+    "v4_overlay": {
+      "torch": "2.9.0+cu126",
+      "transformers": "4.57.6",
+      "torchvision": "0.24.0+cu126",
+      "pydantic": "2.12.5",
+      "numpy": "2.5.4",
+      "essentia": "2.1b6.dev1389"
+    }
+  },
+  "cnn_parameters_at_61_classes": {
+    "64": 85085,
+    "128": 138205,
+    "256": 244445,
+    "512": 456925,
+    "1024": 881885
+  },
+  "tests": {
+    "focused": "33 passed in 4.00s",
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "javascript_syntax": "passed",
+    "shell_syntax": "passed",
+    "prepare_only_reuse_existing_entry": "passed; no extraction or training",
+    "setup_runtime_offline_reverification": "passed",
+    "output_sha256": "25e4335a86b94e4a17bbb61dd1e3d82d59307ab5343d2dbd45bfeeed09a479ed"
+  },
+  "real_local_vlm": {
+    "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+    "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "weight_files": 13,
+    "investigation_id": "INV-b2001bd18ad94aa2b5e7f729eda5ed36",
+    "ledger_path": "AI_system_v4/artifacts/investigations/INV-b2001bd18ad94aa2b5e7f729eda5ed36/ledger.json",
+    "ledger_sha256": "c6722e1a6e13f857a48f2aaf62df16110f62ad311592cdfddbdabb992daf2487",
+    "state": "complete",
+    "dispatches": 2,
+    "tool_calls": 4,
+    "tools": [
+      "get_global_tonic",
+      "define_concept",
+      "search_corpus",
+      "get_page"
+    ],
+    "seconds": 30.210870636001346,
+    "identity_status": "insufficient_evidence",
+    "verification": {
+      "evidence_ids_valid": true,
+      "numeric_claims_checked": true,
+      "musical_truth_verified": false
+    },
+    "final_source_artifact_reverification": true,
+    "vision_forward": {
+      "status": "passed",
+      "usage": {
+        "prompt_tokens": 215,
+        "generated_tokens": 92,
+        "image_count": 1,
+        "pixel_tensor_shape": [
+          640,
+          1536
+        ]
+      },
+      "result_sha256": "83322e6ef054286146a626e0753ef9032ceca50b7ad2dce3ba9ad8108c925d3f",
+      "musical_correctness_verified": false
+    }
+  },
+  "native_v2_control": {
+    "status": "passed on one fitting clip; no accuracy claim",
+    "output_sha256": "39bada9b43997dc9743370473d34391892c0c8bd1b5891d71809ed69bca1ec40",
+    "caches": "AI_system_v4/artifacts/v2_control",
+    "v2_sources_and_weights_modified": false
+  },
+  "browser": {
+    "engine": "isolated headless Google Chrome; in-app browser host unavailable",
+    "live_check": {
+      "status": "passed",
+      "encoder_selection": "D128",
+      "waveform_job": "complete",
+      "image_rendered": true,
+      "mobile_horizontal_overflow": false,
+      "browser_runtime_errors": 0
+    },
+    "screenshots": {
+      "AI_system_v4/artifacts/verification/studio_desktop_live.png": "e865397157e289ba3dfe64f8281013b40786f8b1825b6c6ab4e7816661836b25",
+      "AI_system_v4/artifacts/verification/studio_mobile_live.png": "14a6b1b05dd9b2c8ebd417109482bbba239f56ea90f1c1f08719704fc8c51f72"
+    }
+  },
+  "extra_actual_acoustic_checks": {
+    "spectrogram": "ok",
+    "percussion_activity": "ok",
+    "tempo_estimate": "ok",
+    "rhythmic_periodicity": "ok",
+    "detect_repetition": "ok",
+    "section_candidates": "ok",
+    "informative_passages": "ok",
+    "audio_excerpt": "ok"
+  },
+  "tool_catalogue": {
+    "P0": 69,
+    "P1_exposed": 0,
+    "roles": {
+      "master": 12,
+      "acoustic": 22,
+      "knowledge": 15,
+      "geometry": 20
+    }
+  },
+  "code_hashes": {
+    "AI_system_v4/meikural/__init__.py": "a9632f7df8dd9e32bc2b2ed97aa93638816c8e1adbdf33ed72143463a39f2b99",
+    "AI_system_v4/meikural/acoustics.py": "9abd6bbca4d1db8e398b5c03ffe125bd8dbaf380715299fe94055a388834c406",
+    "AI_system_v4/meikural/common.py": "0de47a272df2d4c868134d252a2a71564ee1d5b5a407e86870dfd70d6b9e04b7",
+    "AI_system_v4/meikural/encoder.py": "e0f5003036ee38c47e87dd0af2645835467cebcd5d5b7ac661fbb91f87748e6b",
+    "AI_system_v4/meikural/evaluation.py": "93473b3e62f15515ff054b02a9deb1a4479272d5c47fe5860ec97865bd9de3ee",
+    "AI_system_v4/meikural/geometry.py": "1e88f5672848eb82512af05e7968a60ee795bb32cd8f739cd7efd2bf8190b996",
+    "AI_system_v4/meikural/knowledge.py": "135d05ea9e6b44aaa8d8c62eea13e8e80408481fa0fc22e65abb79c58b0e4d03",
+    "AI_system_v4/meikural/llm.py": "b5bc6bd4ad661d6a844bbb6438b431da2b34a20c0d007d35324239a7c3a7cbae",
+    "AI_system_v4/meikural/orchestrator.py": "201c4b7bf0b9176237ec278fa7ae1d373de07640be6b668302e5e187222d4f27",
+    "AI_system_v4/meikural/pipeline.py": "cea2e3c9324f2457889782701faf8f7ea436ad5426f00aa98123fba8b25ea1b1",
+    "AI_system_v4/meikural/preprocessing.py": "dae465c448b8ae67e9a67b0c4bb1d002291a41fb0a015c8993809074ee449876",
+    "AI_system_v4/meikural/registry.py": "3a3f2907c45e06c0da6ac817d7ea4b3dcfd0617d2a413e8a77a50aa7ec12df77",
+    "AI_system_v4/meikural/studio.py": "0ba93ca89169e5cd7bd57a0452bdf83aa5cf5cd35f7fc2b337af4eb75898ae91",
+    "AI_system_v4/meikural/tools.py": "bb82bf62d1d6c60463dcf371ecc5f0f2930450e84ad54a486135c48a21a962e8",
+    "AI_system_v4/meikural/training.py": "bf0aeda4f2cf70ec52d9b31ab266ca9a571673b96603211ef97fb9757c7f4fd6"
+  },
+  "limitations": [
+    "No full-volume extraction, real tiny-fit gate, five-dimension corpus fitting, production reference indexing or comparative evaluation was launched.",
+    "Synthetic fixture checkpoints/indexes were temporary test data, never published as trained Studio choices.",
+    "Source/ID/numeric checks do not verify musical truth or free-text entailment; actual VLM image observation was not scored for semantic correctness.",
+    "Reviewed musical rules/notation/OCR and independent Sa/pitch references remain outstanding.",
+    "New-upload fingerprints are heuristic and can miss short/altered overlaps; no artist-disjoint or certified independence claim.",
+    "Training duration, recognition accuracy, unseen-raag behavior and active-learning benefit remain unmeasured.",
+    "Feedback is staged only; no automatic consolidation or model update.",
+    "V3 remains stopped with its trained checkpoints preserved."
+  ],
+  "configuration_sha256": {
+    "AI_system_v4/configs/dataset.json": "0f09e55777e6cbeea9ca978eb40a243351b58a4a546a88c9a3e33a69a339ae5c",
+    "AI_system_v4/configs/music.json": "8904e20c351ad6235c23ef9f12bd27b87670777a4f73cec151726876af825265",
+    "AI_system_v4/configs/system.json": "9e6bf487887a69c6d50111c1adcde3c11689494f4d791f839110730563c81033"
+  }
+}

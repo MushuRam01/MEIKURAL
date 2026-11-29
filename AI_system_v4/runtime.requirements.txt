@@ -1,0 +1,8 @@
+--extra-index-url https://download.pytorch.org/whl/cu126
+transformers==4.57.6
+tokenizers==0.22.2
+pydantic==2.12.5
+pydantic_core==2.41.5
+annotated-types==0.7.0
+typing-inspection==0.4.2
+torchvision==0.24.0+cu126

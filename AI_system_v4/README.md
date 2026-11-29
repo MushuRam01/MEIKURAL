@@ -1,36 +1,29 @@
-# V4 dataset preparation
+# MEIKURAL V4
 
-This is the data-preparation layer for the supplied V4 specification. It builds no CNN, agents or VLM and does not modify V1–V3 or source recordings. Use the existing root CUDA environment; no package upgrades are required.
+A local Hindustani music investigator with a small scratch CNN, source-backed acoustic/geometry tools, one Qwen3-VL-4B serving four logical roles, and an encoder-selectable Studio.
 
-```bash
-# Build/resume validation and publish the input dataset.
-.venv/bin/python3 AI_system_v4/scripts/prepare_dataset.py
+**Build complete; dataset training not started.** Source packaging is complete. Three short fitting assets have been preprocessed for verification; the full command below prepares all admitted development data before training. There are no trained V4 CNNs or full V4 reference indexes yet. Recognition quality remains unmeasured.
 
-# Verify published files, source links, checksums and database integrity.
-.venv/bin/python3 AI_system_v4/scripts/prepare_dataset.py --verify
-
-# Initialise/check the textbook intake database.
-.venv/bin/python3 AI_system_v4/scripts/ingest_books.py
-```
-
-Everything consumed by V4 is reachable under `data/v4/`: neutral audio links, original sidecars, normalized metadata, exact 22,050-Hz sample/chunk indexes and masks, inherited roles, SQLite registries and textbook intake. Large generated data remain ignored by Git. The scripts/config/tests are versioned here and linked into the data folder for convenience.
-
-The input snapshot includes all 2,068 canonical corpus assets and the separate 20 protected handpicked external recordings. Fitting uses only the corrected admitted fitting role, never recursive discovery over all audio links. Source splits and experiment roles are separate. Current combined-development roles are preserved; unresolved HF artists prevent an artist-disjoint claim. Existing final/OOD and external recordings remain nonlearning. Metadata and annotations are retained for every asset, including unlabelled/quarantined/sealed material.
-
-Published version: `data/v4/versions/v4_dataset_001/`. Full checksum and decode checks passed for all 2,088 audio assets. The registry includes 108 Saraga recordings, 1,960 HF excerpts, 20 protected external performances, 17,030 chunk intervals, 669 Saraga sidecars and 2,068 provided tonic values. There are 82 catalogue concepts across all roles; the inherited fitting subset has 1,450 assets, 332 parent groups and 61 concepts. It contains 9,051 fitting chunk intervals. All 777 Saraga per-recording audio/sidecar files are retained; OS files and the redundant top-level path catalogue remain in the original tree.
-
-See [the exact preparation report](docs/dataset_preparation.json) for role counts and limitations and [textbook intake](docs/textbook_intake.md) for book preparation. The 3,305 structurally parsed annotation rows remain unreviewed; 2,480 review entries preserve unknown flags, malformed input and timing overruns.
-
-Provided tonic/pitch data are diagnostic/silver evidence. `provided_tonic` and `estimated_tonic_hz` are separate; the latter is null until V4 runs its own audio-only preprocessing. The query-safe export/view hides labels, original filenames and provided tonic. Source manual annotations retain original flags and review status; structural parsing does not establish musical correctness. No auxiliary label is automatically expert-reviewed.
-
-Chunks start at every 15-second tick, including partial tails with at least five real seconds, with a 30-second padded shape. Exact samples come from continuous arithmetic-mean mono decoding at 22,050 Hz. Masks are compact intervals. Overlap-corrected duration weights sum to the covered performance duration. These are source/chunk indexes, not precomputed STFT arrays: V4 feature extraction, global estimated Sa and model training are later stages. The JSON configuration pins their intended processing settings; RMS scaling and tonic-relative STFT have not been applied to source audio.
-
-Textbook PDFs go in `data/v4/knowledge/inbox/`. Register one with its supplied bibliographic information:
+From the repository root:
 
 ```bash
-.venv/bin/python3 data/v4/ingest_books.py \
-  --pdf data/v4/knowledge/inbox/book.pdf \
-  --title "Actual book title" --author "Actual author" --source-id my_book_edition
+# Open the interface now: http://127.0.0.1:8769
+.venv/bin/python3 AI_system_v4/run.py
+
+# Train later: shared preparation → five CNNs → separate indexes → development evaluation.
+.venv/bin/python3 -u AI_system_v4/train.py --resume
+
+# Readiness and focused tests; neither launches corpus fitting.
+.venv/bin/python3 AI_system_v4/run.py --status
+.venv/bin/python3 AI_system_v4/run.py --self-test
 ```
 
-The helper copies the exact PDF into a content-addressed local source store, extracts pages with the installed Poppler tools, and builds SQLite FTS5 search blocks with source/page IDs. Unknown rights/edition/year remain null. Scanned pages require OCR; all pages require visual/notation review. No musical rules or relationships are invented. Source images can be rendered from the preserved PDF when V4's page tool is built. No books are downloaded by preparation.
+The five encoder dimensions are **64, 128, 256, 512 and 1024**, using the same three-convolution architecture and shared preprocessing. With 61 classes they contain 85,085 to 881,885 parameters. Studio selects each encoder together with its matching classifier, class map and fitting-only index. Unavailable choices are labelled; acoustic and book tools can operate before CNN training. Qwen is pretrained/system-prompted, not fine-tuned.
+
+The existing workstation dependencies and pinned VLM have been provisioned. On another checkout, use `bash AI_system_v4/scripts/setup_runtime.sh` after restoring the original local corpus and dataset artifacts. V4-only dependencies live under ignored `artifacts/runtime/`; the root CUDA Torch and V1–V3 installations are preserved. Release Qwen GPU memory or stop Studio before training.
+
+[Full implementation, architecture, parameters and commands](docs/implementation.md) · [Exact build checks](docs/build_checks.json) · [Music preprocessing](docs/music_preparation.md) · [Original dataset report](docs/dataset_preparation.json) · [Book intake](docs/textbook_intake.md) · [Implementation contract](build_guide/MEIKURAL_V4_Implementation.md)
+
+Data live under `data/v4/`: relative read-only source links, versioned metadata and roles, masks/chunk indexes, isolated derived music caches and the knowledge store. The source view retains all 2,068 corpus assets plus 20 protected external assets. Only the inherited 1,450 fitting assets/332 parents/61 concepts enter fitting or reference memory. Other roles remain separate, including sealed tests; no chunk-random split or hidden class reduction is used. Keep the original raw trees in place.
+
+The supplied PDF is page-indexed; the supplied text book is indexed with real line citations. There are no reviewed structured musical rules yet. Unreviewed text, notation, Sa/pitch and heuristic musical candidates are never promoted to gold automatically. Feedback is staged only; no automatic admission, memory update or model fitting occurs. V3 remains stopped with its trained weights preserved.

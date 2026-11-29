@@ -1,0 +1,61 @@
+{
+  "version": "meikural_v4_001",
+  "music_config": "AI_system_v4/configs/music.json",
+  "artifact_root": "AI_system_v4/artifacts",
+  "port": 8769,
+  "seed": 42,
+  "encoder": {
+    "dimensions": [
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "channels": [
+      16,
+      32,
+      64
+    ],
+    "dropout": 0.25,
+    "epochs": 30,
+    "batch_size": 8,
+    "maximum_chunks": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 5,
+    "microbatch_chunks": 1
+  },
+  "llm": {
+    "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+    "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "context_tokens": 8192,
+    "max_new_tokens": 768,
+    "max_images": 2
+  },
+  "investigation": {
+    "max_dispatches": 8,
+    "max_tool_calls": 20,
+    "calls_per_task": 4,
+    "json_retries": 2,
+    "wall_seconds": 300
+  },
+  "uploads": {
+    "maximum_mib": 2048,
+    "minimum_free_gib": 10
+  },
+  "tools": {
+    "movement_cents": 25,
+    "phrase_min_seconds": 2,
+    "phrase_max_seconds": 20,
+    "phrase_change_cents": 250,
+    "dtw_band": 0.15,
+    "dtw_min_coverage": 0.5,
+    "dtw_min_run_seconds": 2,
+    "tempo_min_bpm": 30,
+    "tempo_max_bpm": 300,
+    "change_mad_multiplier": 3,
+    "trajectory_max_chunks": 64,
+    "repetition_candidates": 12
+  }
+}

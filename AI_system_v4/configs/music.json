@@ -1,0 +1,43 @@
+{
+  "version": "v4_music_001",
+  "dataset": "data/v4",
+  "output": "data/v4/music",
+  "roles": [
+    "fit",
+    "selection",
+    "calibration_fit",
+    "policy_validation",
+    "release_audit",
+    "development_unknown",
+    "unknown_policy",
+    "unknown_audit"
+  ],
+  "tonic_fallback": {
+    "seconds": 60,
+    "contexts": 3,
+    "minimum_agreement": 2,
+    "cluster_cents": 50
+  },
+  "pitch": {
+    "sample_rate": 44100,
+    "frame_size": 2048,
+    "hop_size": 256,
+    "min_frequency": 65,
+    "max_frequency": 1200,
+    "block_seconds": 20,
+    "voicing_threshold": 0.0
+  },
+  "baseline": {
+    "histogram_bins": 120,
+    "minimum_voiced_seconds": 2,
+    "minimum_event_seconds": 0.08,
+    "note_tolerance_cents": 50,
+    "block_weights": [
+      1,
+      1,
+      1
+    ]
+  },
+  "minimum_free_gib": 10,
+  "maximum_audio_seconds": 14400
+}

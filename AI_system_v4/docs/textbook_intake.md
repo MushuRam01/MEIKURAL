@@ -2,7 +2,7 @@
 
 Put the actual PDFs you obtain in `data/v4/knowledge/inbox/`. The V4 implementation PDF is preserved separately under `data/v4/specification/`; it is not a musical reference source.
 
-Current intake: `Rags_Around_the_Clock.pdf` and `the_raga_guide.txt` were moved here from `AI_system_v4/books/`, with byte checksums verified. The PDF is registered as `clarke_rags_around_the_clock` with extracted pages and FTS search; it remains unreviewed. The text file is preserved as supplied but is not indexed by the PDF-only importer and has no verified PDF page citations. Placement and import receipts are `data/v4/knowledge/book_placement.json` and `book_import.json`. Musical rule tables remain empty pending review.
+Current intake: `Rags_Around_the_Clock.pdf` and `the_raga_guide.txt` were moved here from `AI_system_v4/books/`, with byte checksums verified. The PDF is registered as `clarke_rags_around_the_clock` with extracted pages and FTS search; it remains unreviewed. The text file is now registered by the V4 knowledge module as `bor_raga_guide_text`, with90 searchable line-range blocks and no invented PDF page citations. The original PDF-only helper remains available. Placement and import receipts are `data/v4/knowledge/book_placement.json` and `book_import.json`. Musical rule tables remain empty pending review.
 
 Register each actual book edition from the repository root:
 

@@ -1,0 +1,221 @@
+{
+  "scope": "music-preparation scripts and bounded technical checks; no full extraction or training",
+  "protocol": "5cb90e942542e6346e6585ae5898308bf654a562b0d8c823e03093a49eb17f16",
+  "output": "data/v4/music/5cb90e942542e6346e6585ae5898308bf654a562b0d8c823e03093a49eb17f16",
+  "guide_sources": {
+    "AI_system_v4/build_guide/MEIKURAL_V4_Implementation.md": "44f5f8daa42d89b9a2f14c837dcb703d2d25f342fed5e14b5e8d225ee3f3b273",
+    "AI_system_v4/build_guide/MEIKURAL_V4_Implementation.pdf": "9ae28c42a2455fdfb3057d2509a6511335f06583b4b11823749dbeb174b4e285",
+    "AI_system_v4/build_guide/MEIKURAL_V4_Implementation.tex": "f0bb9fb14ce03980f1146507999854b692d081062c3ee7cee53eb3456d2ac199"
+  },
+  "code": {
+    "AI_system_v4/meikural/preprocessing.py": "dae465c448b8ae67e9a67b0c4bb1d002291a41fb0a015c8993809074ee449876",
+    "AI_system_v4/scripts/prepare_music.py": "f186f306a3acb19eb9a0bb8f0b9190b61ec87eeaffdf38092e92bb1f3b0416ca",
+    "AI_system_v4/configs/music.json": "8904e20c351ad6235c23ef9f12bd27b87670777a4f73cec151726876af825265"
+  },
+  "default_full_scope": {
+    "assets": 1802,
+    "chunks": 10965,
+    "fitting_assets": 1450,
+    "fitting_concepts": 61,
+    "fitting_parents": 332
+  },
+  "real_fitting_checks": [
+    {
+      "performance_id": "hf-2c27fa7321d20f2802883193",
+      "role": "fit",
+      "parent_group_id": "hf-2c27fa7321d20f2802883193",
+      "duration_seconds": 20.0,
+      "chunks": 2,
+      "estimated_tonic_hz": 82.46282196044922,
+      "tonic_method": "experimental_full_recording_estimate",
+      "pitch_frames": 3446,
+      "voiced_proxy_seconds": 11.488072562358276,
+      "descriptor_valid_blocks": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "performance_id": "hf-9fc9dbbbbdacb6f66b3c1f74",
+      "role": "fit",
+      "parent_group_id": "hf-7ec017a8b080f752274b5d53",
+      "duration_seconds": 20.0,
+      "chunks": 2,
+      "estimated_tonic_hz": 139.6118927001953,
+      "tonic_method": "experimental_full_recording_estimate",
+      "pitch_frames": 3446,
+      "voiced_proxy_seconds": 13.212154195011339,
+      "descriptor_valid_blocks": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "performance_id": "hf-f595a94e9121d513e143fd8a",
+      "role": "fit",
+      "parent_group_id": "hf-2bb85f6fa981451e068c2a2d",
+      "duration_seconds": 20.0,
+      "chunks": 2,
+      "estimated_tonic_hz": 140.42201232910156,
+      "tonic_method": "experimental_full_recording_estimate",
+      "pitch_frames": 3446,
+      "voiced_proxy_seconds": 15.888253968253968,
+      "descriptor_valid_blocks": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "checks": {
+    "source_inventory_and_role_checks": "passed",
+    "source_registry_unchanged": "passed",
+    "three_full_unpadded_assets_prepared": "passed",
+    "six_240x1292_float16_inputs_and_masks": "passed",
+    "one_estimated_Sa_shared_by_every_chunk_of_each_asset": "passed",
+    "absolute_contours_and_descriptor_masks": "passed",
+    "all_2088_derived_registry_audio_paths": "passed",
+    "all_669_derived_sidecar_paths": "passed",
+    "all_nine_feature_paths_and_hashes": "passed",
+    "sqlite_integrity_and_foreign_keys": "passed",
+    "normal_resume_without_feature_recomputation": "passed",
+    "explicit_verify_without_feature_recomputation": "passed",
+    "fitting_memory_on_incomplete_roster": "correctly unavailable; 1447 fitting receipts missing",
+    "v3_state": "stopped_by_user; not resumed",
+    "focused_tests": "17 passed in 1.08s",
+    "ruff": "passed"
+  },
+  "sample_payload_checksums": {
+    "hf-2c27fa7321d20f2802883193": {
+      "receipt.json": "c45cc1a58905b241556cce988a5aae8bbf801c08c98d1c01cb986387c60b3de1",
+      "COMPLETE.json": "f5a942264b8c4541174845e96d960eaaabba76bebc8e35820a2d8b56d015c4c3",
+      "contour.npz": "0daf7e7edb4de982f37ae17e6564e07e1af8b56b70ce63c8094f503f7cac3b75",
+      "tonic.json": "3c8c2c67b83eb3d7e0706ef052f4017b3625aec5f03345e62939c68cd68bf9dd",
+      "chunks/chunk-b88f219d891583873d063346934b14134f69c2d9ebc63ce54b670c144a867390.npz": "727519578f84a0aceb2f91d29567b2f23e05d7f2002c6ea6e30a8aecae7fa5ef",
+      "chunks/chunk-4c7200ceb949aa339d1fdccef97ae48ff3f00df79e05ab674ad585b043c39f19.npz": "263536978aa22d95cc1c1eb7ee9bddeec85b40cfe2641f9e34a16e6ee2b258ab"
+    },
+    "hf-9fc9dbbbbdacb6f66b3c1f74": {
+      "receipt.json": "474d2d630b11f5f568f7ecad4097f3659521f1e2814d6a0ef3f88859a0b515c6",
+      "COMPLETE.json": "e3fcb4b61cf0fe613548dae9d4bd3771c7e04a9e261219ac499746b0413c1116",
+      "contour.npz": "9a04060976543e156387950d516ba6f57c2282efe182baedc8fa9bd08923e657",
+      "tonic.json": "8cb8ee75d5c470aca5dd40b68142e208d0bf61836c0f02a5bbf12a08560a7333",
+      "chunks/chunk-1c18a16313c65e7e2b6bd485b55accaf64113a3403082e3f3d82f435a6003c1d.npz": "a7f925f665ecc7580b7d77b147d60186703fbb9c345b19fb4d36b2751285cb52",
+      "chunks/chunk-89d57e8dc6240b79ca4d6adba7e0c4098b68a3bc8c07bea6e853501b83ee66fc.npz": "b5bdf5030050aaf700fb1db1881d6f37f2910947032c758401c9d7885dedb0ec"
+    },
+    "hf-f595a94e9121d513e143fd8a": {
+      "receipt.json": "1e5017d7a02c776118f1bdf04709c2102f68857201cc414bc92c9d33aaba326e",
+      "COMPLETE.json": "39ee68ab0f3069e3890916ed172611dcd66d7dfb7d909cb3ef09404f08bed409",
+      "contour.npz": "04c2987a848a2886ad69fcb6bf47c97287730a0d3242d9ee9636a4680430c5b0",
+      "tonic.json": "f8fc131b2c4a4ffe7c90a215ba22fcb60ac5eadb167bf14ae759d8e2f4b4cacf",
+      "chunks/chunk-bd8b5b938ba1973abb22a5d81f7e26c438d07386ad8ffdfdb2b81271b7d2f2ab.npz": "6d526932520c41bbff2fa75ca572ac8a19f392ff69519b209018184d9987e2e0",
+      "chunks/chunk-66dcf808cb96dbf37f75a1715ed743cdac5794a8ea4bf03aaf4066ec91876558.npz": "59ac4bb9ff773047244e1c933accfd4265dfc381f6beb0e4fbefe1e1687ba843"
+    }
+  },
+  "status": {
+    "protocol": "5cb90e942542e6346e6585ae5898308bf654a562b0d8c823e03093a49eb17f16",
+    "output": "data/v4/music/5cb90e942542e6346e6585ae5898308bf654a562b0d8c823e03093a49eb17f16",
+    "selected": 3,
+    "roles": [
+      "calibration_fit",
+      "development_unknown",
+      "fit",
+      "policy_validation",
+      "release_audit",
+      "selection",
+      "unknown_audit",
+      "unknown_policy"
+    ],
+    "state": "selected_scope_complete",
+    "prepared": 3,
+    "failures": [],
+    "smoke_or_partial": true,
+    "total_cached": 3,
+    "cnn_ready_chunks": 6,
+    "cnn_unavailable_chunks": 0,
+    "baseline_memory": {
+      "status": "unavailable",
+      "reason": "complete fitting receipt coverage required",
+      "missing_fitting_assets": 1447
+    },
+    "cnn_support": {
+      "fitting_assets": 1450,
+      "fitting_receipts_missing": 1447,
+      "fitting_assets_with_cnn": 3,
+      "fitting_assets_prepared_without_cnn": 0,
+      "concepts": 61,
+      "concepts_with_cnn": 1,
+      "concepts_without_cnn": [
+        "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+        "0b3bbf97-0ec3-41da-add4-722d87329ec3",
+        "0e57e441-ccee-4df2-9874-949a653714ef",
+        "179a85b3-ab72-4316-96e5-4e9e408639d7",
+        "1b05a564-059f-445b-b325-cf26318367e3",
+        "1c1edb27-2f3e-49ab-9f91-3a113b4ba135",
+        "1e7de02f-e77f-405a-a033-f31117aaf955",
+        "23511a96-eb43-4d9c-ad70-491d356071b6",
+        "24a85738-02e8-4b0e-9098-926f57c19a50",
+        "3b18e6fe-5ea0-4326-8d3d-c1fbcbe1cc9e",
+        "3eb7ba30-4b94-432e-9618-875ee57e01ab",
+        "40dbe1db-858f-4366-bef8-9076eb67340d",
+        "46997b02-f09c-4969-8138-4e1861f61967",
+        "48b37bed-e847-4882-8a01-5c721e07f07d",
+        "4c2fc9cf-7f02-4afb-a60e-cf9f7c12f2ae",
+        "54c4214c-05b9-4acc-8f77-6d5786e43a2e",
+        "5688eac9-1196-4baf-ba57-c96bab414022",
+        "62b79291-73b0-4c77-a353-0f8bc6ed8362",
+        "64e5fb9e-5569-4e80-8e6c-f543af9469c7",
+        "6f13484e-6fdd-402d-baf3-3835835454d0",
+        "7591faad-e68a-4550-b675-8082842c6056",
+        "7a2f147b-5914-44bf-afb4-745631f1fe11",
+        "7c9ab484-a912-4b8e-b421-5751f9b1e104",
+        "81b63c29-8e30-4de6-b929-a4ba060a1cf6",
+        "91d1601a-bffc-44ce-b862-e8e5cb7ba8db",
+        "93c73081-bdf8-4eca-b325-d736b71e9b4b",
+        "9571385f-2743-41a1-9c6d-3db0545a6773",
+        "95dad5c5-8d27-4be8-a37d-86ddd0ccb2af",
+        "a7d98897-e2fe-4d75-b9dc-e5b4dc88e1c6",
+        "a99e07d5-20a0-467b-8dcd-aa5a095177fd",
+        "a9ee554f-f146-43e9-b2d0-9bb31fd4b57d",
+        "aad22288-2d33-4afd-be76-1690b42dc9e2",
+        "b143adaa-f1a6-4de4-8985-a5bd35e96279",
+        "ba3242d0-8d40-4d93-865e-d2e2497ea2a8",
+        "d3be1a2a-ad82-495b-b738-b5e3dd664a0c",
+        "d9c603fa-875f-4b84-b851-c6a345427898",
+        "dd59147d-8775-44ff-a36b-0d9f15b31319",
+        "e6710c21-4b6c-413d-abb5-2146bad52b9d",
+        "e771a74d-545d-41d5-816b-43403a818b0c",
+        "eedc8258-2270-4da4-b7a6-388c842ae77a",
+        "f7fddfc0-8c1d-4dd2-90d5-5d51a99d61f8",
+        "fa28470c-d413-44c7-94da-181f530cbfdd",
+        "fc39cd87-6396-44e5-be57-7d25f6144589",
+        "hf:AlhaiyaBilawal",
+        "hf:Basant",
+        "hf:HansDhwani",
+        "hf:Hindol",
+        "hf:Jaijaivanti",
+        "hf:Kafi",
+        "hf:KaushikDhwani",
+        "hf:Madhuvanti",
+        "hf:Malhar",
+        "hf:Pilu",
+        "hf:PuriyaKalyan",
+        "hf:Sarang",
+        "hf:Shankara",
+        "hf:Shivranjani",
+        "hf:TilakKamod",
+        "hf:Tilang",
+        "hf:Yaman"
+      ],
+      "status": "incomplete_or_missing_concept_support"
+    }
+  },
+  "limitations": [
+    "Full admitted development extraction and fitting-only memory are user-launched and have not completed.",
+    "Sa/pitch and heuristic note events are experimental; no independently reviewed musical reference or recognition accuracy claim.",
+    "HF estimates cover available excerpts, not unavailable complete parent performances; no inferred chronology.",
+    "Encoder training, embedding spaces, upload/discovery UI, reviewed tonic correction/admission, Qwen orchestration and Studio are outside this music-preparation change.",
+    "Existing protected/test/external roles remain nonlearning; no evaluation labels entered measurements."
+  ]
+}
