@@ -1,5 +1,5 @@
 {
-  "version": "meikural_v4_001",
+  "version": "meikural_v4_002",
   "music_config": "AI_system_v4/configs/music.json",
   "artifact_root": "AI_system_v4/artifacts",
   "port": 8769,
@@ -24,7 +24,9 @@
     "learning_rate": 0.001,
     "weight_decay": 0.0001,
     "patience": 5,
-    "microbatch_chunks": 1
+    "microbatch_chunks": 4,
+    "precision": "bf16",
+    "feature_cache_gib": 8
   },
   "llm": {
     "model_id": "Qwen/Qwen3-VL-4B-Instruct",

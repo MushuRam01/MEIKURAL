@@ -97,23 +97,73 @@ def selected_chunks(chunks, maximum, rng):
     ]
 
 
-def encode_chunks(model, chunks, device, verify=True):
-    vectors = []
-    for chunk in chunks:
-        data = (
-            load_payload(chunk["feature_path"], chunk["feature_sha256"])
-            if verify
-            else _npz(chunk["feature_path"])
-        )
-        if data["stft"].shape != (240, 1292) or not np.isfinite(data["stft"]).all():
+class FeatureStore:
+    """Bounded RAM cache; verify each payload before reuse, retain compact float16 arrays."""
+
+    def __init__(self, maximum_gib=8):
+        self.maximum_bytes = int(maximum_gib * 1024**3)
+        self.bytes = 0
+        self.data = {}
+
+    def get(self, chunk):
+        key = (str(chunk["feature_path"]), chunk["feature_sha256"])
+        if key in self.data:
+            return self.data[key]
+        data = load_payload(chunk["feature_path"], chunk["feature_sha256"])
+        data = {key: data[key] for key in ("stft", "valid_frames")}
+        if (
+            data["stft"].shape != (240, 1292)
+            or not np.isfinite(data["stft"]).all()
+            or data["valid_frames"].shape != (1292,)
+            or data["valid_frames"].dtype != np.bool_
+            or not data["valid_frames"].any()
+        ):
             raise ValueError("Invalid CNN payload")
-        x = torch.from_numpy(data["stft"].astype(np.float32))[None, None].to(device)
-        mask = torch.from_numpy(data["valid_frames"])[None].to(device)
-        vector, _ = model(x, mask)
-        vectors.append(vector[0])
-    if not vectors:
+        size = sum(a.nbytes for a in data.values())
+        if self.bytes + size <= self.maximum_bytes:
+            for a in data.values():
+                a.flags.writeable = False
+            self.data[key] = data
+            self.bytes += size
+        return data
+
+
+def encode_chunks(
+    model, chunks, device, verify=True, store=None, mixed_precision=False
+):
+    if not chunks:
         raise ValueError("No valid CNN chunks")
-    return torch.stack(vectors)
+    settings = config()["encoder"]
+    microbatch = settings["microbatch_chunks"]
+    if microbatch < 1:
+        raise ValueError("Chunk batch must be positive")
+    vectors = []
+    for offset in range(0, len(chunks), microbatch):
+        data = []
+        for chunk in chunks[offset : offset + microbatch]:
+            if store is not None:
+                payload = store.get(chunk)
+            else:
+                payload = (
+                    load_payload(chunk["feature_path"], chunk["feature_sha256"])
+                    if verify
+                    else _npz(chunk["feature_path"])
+                )
+                if (
+                    payload["stft"].shape != (240, 1292)
+                    or not np.isfinite(payload["stft"]).all()
+                ):
+                    raise ValueError("Invalid CNN payload")
+            data.append(payload)
+        x = torch.from_numpy(np.stack([d["stft"] for d in data]).astype(np.float32))[
+            :, None
+        ].to(device)
+        mask = torch.from_numpy(np.stack([d["valid_frames"] for d in data])).to(device)
+        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=mixed_precision):
+            vector, _ = model(x, mask)
+        # Pooling and performance-level classification remain FP32.
+        vectors.append(vector.float())
+    return torch.cat(vectors)
 
 
 def _npz(path):
@@ -144,7 +194,7 @@ def metrics(truth, scores, labels):
     }
 
 
-def evaluate(model, grouped, labels, device):
+def evaluate(model, grouped, labels, device, store=None):
     model.eval()
     truth = []
     scores = []
@@ -154,7 +204,7 @@ def evaluate(model, grouped, labels, device):
             if group["label"] not in labels:
                 continue
             chunk = group["chunks"]
-            z = encode_chunks(model, chunk, device, verify=False)
+            z = encode_chunks(model, chunk, device, verify=False, store=store)
             vector = pool(z, [c["overlap_weight_seconds"] for c in chunk])
             logits = model.classifier(vector).cpu().numpy()
             truth.append(labels.index(group["label"]))
@@ -191,7 +241,7 @@ def embedding_health(vectors):
     }
 
 
-def train_dimension(state, dimension, epochs=None, smoke=False):
+def train_dimension(state, dimension, epochs=None, smoke=False, store=None):
     cfg = config()
     fit = records(state, {"fit"}, allow_missing=smoke)
     selection = records(state, {"selection"}, allow_missing=smoke)
@@ -249,6 +299,11 @@ def train_dimension(state, dimension, epochs=None, smoke=False):
         load_release(folder, state, device="cpu")
         return json.loads((folder / "metrics.json").read_text())
     device = "cuda" if torch.cuda.is_available() else "cpu"
+    mixed_precision = device == "cuda" and settings.get("precision") == "bf16"
+    if mixed_precision and not torch.cuda.is_bf16_supported():
+        raise RuntimeError("This recipe requires CUDA BF16 support")
+    if store is None:
+        store = FeatureStore(settings.get("feature_cache_gib", 0))
     torch.manual_seed(cfg["seed"])
     model = Encoder(dimension, len(labels), settings["dropout"]).to(device)
     optimizer = torch.optim.AdamW(
@@ -287,7 +342,14 @@ def train_dimension(state, dimension, epochs=None, smoke=False):
                     group["chunks"], settings["maximum_chunks"], rng
                 )
                 vector = pool(
-                    encode_chunks(model, chosen, device, verify=False),
+                    encode_chunks(
+                        model,
+                        chosen,
+                        device,
+                        verify=False,
+                        store=store,
+                        mixed_precision=mixed_precision,
+                    ),
                     [c["overlap_weight_seconds"] for c in chosen],
                 )
                 loss = F.cross_entropy(
@@ -311,7 +373,7 @@ def train_dimension(state, dimension, epochs=None, smoke=False):
                     f"D{dimension} epoch {epoch + 1}: update {update}/{(len(order) + settings['batch_size'] - 1) // settings['batch_size']}; loss={float(np.mean(losses)):.5f}",
                     flush=True,
                 )
-        report = evaluate(model, validation, labels, device)
+        report = evaluate(model, validation, labels, device, store=store)
         if report["macro_recall"] is None:
             raise ValueError("No grouped known selection support")
         score = (report["macro_recall"], report["top1"])
@@ -354,14 +416,20 @@ def train_dimension(state, dimension, epochs=None, smoke=False):
     report = {
         "dimension": dimension,
         "parameters": sum(p.numel() for p in model.parameters()),
-        "selection": evaluate(model, validation, labels, device),
+        "selection": evaluate(model, validation, labels, device, store=store),
         "scope": identity["scope"],
         "training_performances": len(fitting),
         "selection_performances": len(validation),
         "epochs_completed": len(history),
         "seconds_this_invocation": time.monotonic() - began,
         "runtime_device": device,
-        "effective_batch": "8 performances by gradient accumulation; one chunk forward at a time",
+        "effective_batch": {
+            "performances": settings["batch_size"],
+            "maximum_chunks_per_performance": settings["maximum_chunks"],
+            "microbatch_chunks": settings["microbatch_chunks"],
+            "precision": "bf16_forward_fp32_pool_loss" if mixed_precision else "fp32",
+        },
+        "feature_cache_bytes": store.bytes,
         "accuracy_scope": "grouped development selection, not blind testing",
     }
     save_json(folder / "metrics.json", report)

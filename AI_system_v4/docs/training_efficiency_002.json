@@ -1,0 +1,25 @@
+{
+  "protocol": "5cb90e942542e6346e6585ae5898308bf654a562b0d8c823e03093a49eb17f16",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "torch": "2.9.0+cu126",
+  "scope": "four temporary optimizer steps per recipe; eight cached fitting chunks; not an epoch, generalisation result or end-to-end ETA",
+  "timings": [
+    {
+      "microbatch_chunks": 1,
+      "precision": "fp32",
+      "seconds_per_eight_chunk_step": 0.021920077997492626,
+      "peak_allocated_mib": 698.61181640625,
+      "final_loss": 3.5782439708709717,
+      "finite_gradients": true
+    },
+    {
+      "microbatch_chunks": 4,
+      "precision": "bf16",
+      "seconds_per_eight_chunk_step": 0.01876562299730722,
+      "peak_allocated_mib": 390.3154296875,
+      "final_loss": 3.5842506885528564,
+      "finite_gradients": true
+    }
+  ],
+  "measured_step_speedup": 1.1680975366838637
+}

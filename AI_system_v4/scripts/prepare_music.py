@@ -2,7 +2,9 @@
 
 import argparse
 import collections
+import concurrent.futures
 import json
+import multiprocessing
 import os
 import sqlite3
 import subprocess
@@ -302,6 +304,31 @@ def cnn_support(rows, receipts):
     }
 
 
+def worker_init():
+    # Limit BLAS oversubscription while separate recordings run in parallel.
+    from threadpoolctl import threadpool_limits
+
+    threadpool_limits(limits=1)
+
+
+def prepare_one(row, chunks, cfg, settings, folder, preprocessing_id, verify_only):
+    pid = row["performance_id"]
+    if verify_only:
+        if file_hash(row["source_path"]) != row["audio_sha256"]:
+            raise ValueError("Source audio checksum changed")
+        expected = digest([preprocessing_id, row["audio_sha256"], chunks])
+        return validate_receipt(folder / "recordings" / pid, expected)
+    return prepare_recording(
+        row,
+        chunks,
+        cfg,
+        settings,
+        folder,
+        preprocessing_id,
+        lambda msg: print(f"{pid}: {msg}", flush=True),
+    )
+
+
 def run(settings, args):
     if not set(settings["roles"]) <= DEVELOPMENT_ROLES:
         raise ValueError("Music config contains protected/non-development roles")
@@ -352,39 +379,48 @@ def run(settings, args):
             "smoke_or_partial": {r["performance_id"] for r in selected} != full_ids,
         }
         save_json(folder / "status.json", status)
-        for i, row in enumerate(selected, 1):
-            pid = row["performance_id"]
-            print(f"[{i}/{len(selected)}] {pid}", flush=True)
-            try:
-                if args.verify:
-                    if file_hash(row["source_path"]) != row["audio_sha256"]:
-                        raise ValueError("Source audio checksum changed")
-                    expected = digest(
-                        [preprocessing_id, row["audio_sha256"], chunks[pid]]
-                    )
-                    receipts[pid] = validate_receipt(
-                        folder / "recordings" / pid, expected
-                    )
-                else:
-                    receipts[pid] = prepare_recording(
-                        row,
-                        chunks[pid],
-                        cfg,
-                        settings,
-                        folder,
-                        preprocessing_id,
-                        lambda msg: print("  " + msg, flush=True),
-                    )
-            except (
-                ValueError,
-                RuntimeError,
-                OSError,
-                subprocess.SubprocessError,
-            ) as error:
-                failures.append({"performance_id": pid, "error": str(error)})
-                print(f"  FAILED: {error}", flush=True)
-            status.update(prepared=len(receipts), failures=failures)
-            save_json(folder / "status.json", status)
+        workers = getattr(args, "workers", 4)
+        if not 1 <= workers <= 4:
+            raise ValueError("Use one to four preparation workers")
+        status["workers"] = workers
+        # Long recordings first prevents a long serial tail at the end of preparation.
+        selected.sort(key=lambda row: row["duration_seconds"], reverse=True)
+        with concurrent.futures.ProcessPoolExecutor(
+            max_workers=workers,
+            mp_context=multiprocessing.get_context("spawn"),
+            initializer=worker_init,
+        ) as executor:
+            pending = {
+                executor.submit(
+                    prepare_one,
+                    row,
+                    chunks[row["performance_id"]],
+                    cfg,
+                    settings,
+                    folder,
+                    preprocessing_id,
+                    args.verify,
+                ): row["performance_id"]
+                for row in selected
+            }
+            for i, future in enumerate(concurrent.futures.as_completed(pending), 1):
+                pid = pending[future]
+                try:
+                    receipts[pid] = future.result()
+                except (
+                    ValueError,
+                    RuntimeError,
+                    OSError,
+                    subprocess.SubprocessError,
+                ) as error:
+                    failures.append({"performance_id": pid, "error": str(error)})
+                    print(f"FAILED {pid}: {error}", flush=True)
+                print(
+                    f"Prepared {i}/{len(selected)}; failures={len(failures)}; {pid}",
+                    flush=True,
+                )
+                status.update(prepared=len(receipts), failures=failures)
+                save_json(folder / "status.json", status)
         # Rebuild the derived view from every validated completed receipt, including previous bounded runs.
         for row in rows:
             pid = row["performance_id"]
@@ -426,6 +462,7 @@ def main():
     parser.add_argument("--roles", nargs="+", choices=sorted(DEVELOPMENT_ROLES))
     parser.add_argument("--performance-id", action="append")
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--workers", type=int, choices=range(1, 5), default=4)
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")

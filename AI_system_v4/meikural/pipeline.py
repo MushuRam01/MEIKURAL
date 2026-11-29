@@ -47,11 +47,22 @@ def readiness():
         ).fetchone()[0]
     cached = list((registry.state["folder"] / "recordings").glob("*/COMPLETE.json"))
     trained = [s for s in spaces if s["kind"] == "trained_cnn"]
+    training_ids = {
+        r["performance_id"]
+        for r in registry.state["rows"]
+        if r["role"] in {"fit", "selection"}
+    }
+    cached_ids = {p.parent.name for p in cached}
+    training_missing = training_ids - cached_ids
     return {
         "version": config()["version"],
         "music_protocol": registry.state["protocol"],
         "prepared_assets": len(cached),
         "development_assets": 1802,
+        "training_assets": len(training_ids),
+        "training_assets_prepared": len(training_ids & cached_ids),
+        "training_inputs_complete": not training_missing,
+        "all_development_inputs_complete": len(cached) == 1802,
         "encoders": spaces,
         "trained_dimensions": [s["choice"] for s in trained],
         "source_books": sources,
@@ -60,7 +71,9 @@ def readiness():
         "full_training_complete": len(trained) == 5,
         "recognition_status": "experimental; no blind accuracy or calibrated acceptance claim",
         "blockers": (
-            ["Full music preparation incomplete"] if len(cached) < 1802 else []
+            ["Fitting/selection music preparation incomplete"]
+            if training_missing
+            else []
         )
         + (["Five CNNs not all trained/indexed"] if len(trained) < 5 else [])
         + (
@@ -170,6 +183,11 @@ def main():
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--reuse-existing", action="store_true")
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument(
+        "--full-controls",
+        action="store_true",
+        help="Also run the slower local VLM and comparative controls",
+    )
     args = parser.parse_args()
     if args.embedding_dim and args.ablate:
         parser.error("Choose --embedding-dim or --ablate")
@@ -239,6 +257,7 @@ def main():
                 command = command[:-1] + ["--limit", "4"]
                 for pid in chosen:
                     command += ["--performance-id", pid]
+            command += ["--roles", "fit", "selection"]
             subprocess.run(command, check=True)
         books = ingest_available_books()
         save_json(campaign / "books.json", books)
@@ -250,7 +269,9 @@ def main():
         import torch
 
         from meikural.geometry import index_release
-        from meikural.training import train_dimension
+        from meikural.training import FeatureStore, train_dimension
+
+        store = FeatureStore(config()["encoder"]["feature_cache_gib"])
 
         results = []
         failures = []
@@ -270,9 +291,10 @@ def main():
                         dimension,
                         epochs=1 if args.smoke else None,
                         smoke=args.smoke,
+                        store=store,
                     )
                     if not args.smoke:
-                        report["index"] = index_release(state, dimension)
+                        report["index"] = index_release(state, dimension, store=store)
                     results.append(report)
                 except (ValueError, RuntimeError, OSError) as error:
                     failures.append({"dimension": dimension, "error": str(error)})
@@ -307,28 +329,37 @@ def main():
                     "scope": "development selection",
                 },
             )
-        from meikural.llm import LocalModel
-        from meikural.orchestrator import Orchestrator
-        from meikural.registry import Registry
-        from meikural.tools import Tools
+        # Encoder selection/index metrics run above; language-model controls are optional.
+        llm = {"state": "deferred_use_full_controls"}
+        del store
+        gc.collect()
+        if args.full_controls:
+            from meikural.llm import LocalModel
+            from meikural.orchestrator import Orchestrator
+            from meikural.registry import Registry
+            from meikural.tools import Tools
 
-        registry = Registry()
-        model = LocalModel()
-        pid = next(r["performance_id"] for r in state["rows"] if r["role"] == "fit")
-        try:
-            llm = Orchestrator(Tools(registry), model).run(
-                pid,
-                "Inspect available capabilities and one source-backed acoustic observation; abstain on identity unless supported.",
-            )
-            save_json(campaign / "llm_check.json", llm)
-            if results and not args.smoke:
-                from meikural.evaluation import evaluate_controls
+            registry = Registry()
+            model = LocalModel()
+            pid = next(r["performance_id"] for r in state["rows"] if r["role"] == "fit")
+            try:
+                llm = Orchestrator(Tools(registry), model).run(
+                    pid,
+                    "Inspect available capabilities and one source-backed acoustic observation; abstain on identity unless supported.",
+                )
+                save_json(campaign / "llm_check.json", llm)
+                if results and not args.smoke:
+                    from meikural.evaluation import evaluate_controls
 
-                active = json.loads((artifacts() / "active.json").read_text())["choice"]
-                comparison = evaluate_controls(registry, Tools(registry), model, active)
-                save_json(campaign / "control_summary.json", comparison["summary"])
-        finally:
-            model.unload()
+                    active = json.loads((artifacts() / "active.json").read_text())[
+                        "choice"
+                    ]
+                    comparison = evaluate_controls(
+                        registry, Tools(registry), model, active
+                    )
+                    save_json(campaign / "control_summary.json", comparison["summary"])
+            finally:
+                model.unload()
         report = readiness()
         report["sweep_failures"] = failures
         report["llm_runtime_state"] = llm.get("state")

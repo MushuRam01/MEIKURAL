@@ -1,6 +1,6 @@
 # V4 implementation and handoff
 
-V4 is a local musical investigation prototype. Its code is built; dataset training has not been launched. Three short fitting assets are preprocessed for technical checks. Source audio, V1–V3 code, saved V3 weights and protected experiment roles remain unchanged. V3 remains stopped.
+V4 is a local musical investigation prototype. Profile002 is ready; no full V4 CNN fitting has run. The interrupted audio preparation was reset, preserving four completed assets / 177 CNN chunks. See [training efficiency](training_efficiency.md) for the faster first-run command and measured limits. Source audio, V1–V3 code, saved V3 weights and protected experiment roles remain unchanged. V3 remains stopped.
 
 ## Run now
 
@@ -27,12 +27,14 @@ Before training, Studio can inspect prepared audio and original book passages. A
 Stop Studio or use **Release Qwen GPU memory** before the campaign. The training and resident VLM use a shared lock to refuse concurrent GPU ownership.
 
 ```bash
-# One resumable campaign: full admitted music preparation, all five CNNs, indexes and development controls.
+# One resumable campaign: fitting/selection preparation, all five CNNs, indexes and numeric selection metrics.
 .venv/bin/python3 -u AI_system_v4/train.py --resume
 
-# Explicit alternatives.
+# Faster first result, with all 61 fitting concepts retained.
 .venv/bin/python3 -u AI_system_v4/train.py --resume --embedding-dim 64
 .venv/bin/python3 -u AI_system_v4/train.py --resume --ablate 64 128 256 512 1024
+# Opt into the slower local Qwen check and comparative controls.
+.venv/bin/python3 -u AI_system_v4/train.py --resume --embedding-dim 64 --full-controls
 .venv/bin/python3 -u AI_system_v4/train.py --prepare-only
 .venv/bin/python3 AI_system_v4/train.py --prepare-only --reuse-existing
 
@@ -44,9 +46,9 @@ Stop Studio or use **Release Qwen GPU memory** before the campaign. The training
 .venv/bin/python3 AI_system_v4/evaluate.py --limit 1 --space D64
 ```
 
-Default preparation covers 1,802 admitted development assets, with the existing distinct roles. Only 1,450 assets / 332 parent groups / 61 concepts enter fitting or reference memory. The full source catalogue still contains 82 concepts across all roles. Sealed tests and the 20 handpicked external recordings do not enter fitting, reference memory or these development reports. No minimum-support filter silently reduces the class roster.
+The training launcher prepares only its 1,586 fitting/selection assets (35.14 hours of audio), using four spawned CPU workers with bounded native threads. The standalone `scripts/prepare_music.py --all` still covers all 1,802 admitted development assets; other development roles are deferred by training, not reassigned. Only 1,450 assets / 332 parent groups / 61 concepts enter fitting or reference memory. The full source catalogue still contains 82 concepts across all roles. Sealed tests and the 20 handpicked external recordings do not enter fitting, reference memory or these development reports. No minimum-support filter silently reduces the class roster.
 
-The campaign runs environment/source checks; shared music preparation; book intake; an actual two-class tiny-fit gate; the requested CNN dimensions; grouped selection; checkpoint/index creation; a real local Qwen check; comparative development controls; and a readiness report. It journals every completed model and every completed control case. A failed dimension is recorded and remaining dimensions continue when safe. Fix failures and rerun the same command; completed immutable releases are verified and reused. Interrupted epochs resume from the last atomic epoch checkpoint. A changed numerical recipe/source/runtime requires a new system version rather than overwriting a release.
+The campaign runs environment/source checks; shared music preparation; book intake; an actual two-class tiny-fit gate; the requested CNN dimensions; grouped selection; checkpoint/index creation; and a readiness report. The real local Qwen check and comparative development controls run only with `--full-controls` (or the separate evaluator); default reports explicitly record that they were deferred. It journals every completed model and every completed control case. A failed dimension is recorded and remaining dimensions continue when safe. Fix failures and rerun the same command; completed immutable releases are verified and reused. Interrupted epochs resume from the last atomic epoch checkpoint. A changed numerical recipe/source/runtime requires a new system version rather than overwriting a release.
 
 **Encoding follows training.** The fixed CNN is fitted first, then every compatible fitting chunk and performance is encoded and indexed under that checkpoint. The melodic descriptor/index is training-free and can exist before CNN fitting. No CNN is initialized from MERT or another pretrained acoustic model.
 
@@ -83,7 +85,7 @@ The network accepts `B × 1 × 240 × 1292`. Three convolution/BatchNorm/ReLU/ma
 | 512 | 456,925 |
 | 1024 | 881,885 |
 
-AdamW uses lr0.001, decay0.0001, seed42, at most30 epochs, patience5 and gradient-norm clipping5. Each update accumulates eight parent-performance losses; each performance samples up to eight distributed chunks. Chunk forwards are microbatched one at a time to bound memory. Cross-entropy is applied to the normalized duration-weighted performance embedding; chunks are not treated as independently gold-labelled raag examples. There is no contrastive objective in this first controlled sweep. Evaluation uses every usable chunk and the same pooling. Selection chooses macro recall, then top1. Singleton fitting concepts remain present with limited independent support. Optional larger/smaller D changes only the projection/head dimensions.
+AdamW uses lr0.001, decay0.0001, seed42, at most30 epochs, patience5 and gradient-norm clipping5. Each update accumulates eight parent-performance losses; each performance samples up to eight distributed chunks. Training forwards use four-chunk microbatches and CUDA BF16 autocast, with FP32 weights, pooling, loss and optimizer state. Selection/reference/query embeddings remain FP32. A shared, lazy 8-GiB RAM cache verifies each loaded payload and retains its compact float16 inputs. The new `meikural_v4_002` profile versions the changed BatchNorm batch statistics and numerical recipe; `configs/system_001.json` preserves the old settings. Cross-entropy is applied to the normalized duration-weighted performance embedding; chunks are not treated as independently gold-labelled raag examples. There is no contrastive objective in this first controlled sweep. Evaluation uses every usable chunk and the same pooling. Selection chooses macro recall, then top1. Singleton fitting concepts remain present with limited independent support. Optional larger/smaller D changes only the projection/head dimensions.
 
 Every release stores the class map, exact extraction identity, admitted source/role roster and feature receipts, numerical-source hashes, Torch/CUDA build, optimizer/epoch state, selection history, parameters and metrics. Its index binds exact array rows to performance/chunk IDs and timestamps. Queries exclude the same checksum, parent and conservatively detected fingerprint-linked parents. Chromaprint screening reuses the existing audit/matching helpers and is heuristic, not certified independence. Query outputs and correction queues never become reference memory automatically.
 

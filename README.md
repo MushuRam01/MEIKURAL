@@ -6,8 +6,8 @@
 # Interface now: http://127.0.0.1:8769
 .venv/bin/python3 AI_system_v4/run.py
 
-# Train later: all five dimensions, shared preprocessing and separate indexes.
-.venv/bin/python3 -u AI_system_v4/train.py --resume
+# Recommended first run: D64, all 61 fitting concepts, shared preprocessing and its index.
+.venv/bin/python3 -u AI_system_v4/train.py --resume --embedding-dim 64
 ```
 
 [Architecture, parameters and handoff](AI_system_v4/docs/implementation.md) · [Build checks](AI_system_v4/docs/build_checks.json). V3 is stopped; its completed checkpoints are preserved. The measured demonstration below is historical V2, not a V4 result.

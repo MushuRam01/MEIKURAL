@@ -1,0 +1,57 @@
+{
+  "scope": "user-authorised V4 interrupted-run cleanup; no trained V4 checkpoints existed",
+  "retained_complete_receipts": {
+    "hf-9fc9dbbbbdacb6f66b3c1f74": "e3fcb4b61cf0fe613548dae9d4bd3771c7e04a9e261219ac499746b0413c1116",
+    "hf-2c27fa7321d20f2802883193": "f5a942264b8c4541174845e96d960eaaabba76bebc8e35820a2d8b56d015c4c3",
+    "saraga-4f0a7341f48507d0da0e6465": "5b2d312ac5c8e2b56b6d79fe9328db398b044559d17e908ab378396e9f20f843",
+    "hf-f595a94e9121d513e143fd8a": "39ee68ab0f3069e3890916ed172611dcd66d7dfb7d909cb3ef09404f08bed409"
+  },
+  "removed": [
+    {
+      "path": "AI_system_v4/artifacts/campaign/meikural_v4_001",
+      "bytes": 2390,
+      "files": {
+        "books.json": "8133386f8f70255caf13f2cf8eace3ac0b0d5c986d671e9414e9f8bad6082608",
+        "readiness.json": "a93af11e625cf7542ea3c4ea5fe80a1692b5ca09101d5eae0f43a3500d59d11a",
+        ".lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "environment.json": "84c7985f654c8d67d799233b0f5f7992eb98600e6fc2e8cc3360d802a7ad3079"
+      }
+    },
+    {
+      "path": "data/v4/music/9b96a09c758e5007660a8df5af16975e037975da9a6f8d0880ebb6aae239b740",
+      "bytes": 31738464,
+      "files": {
+        ".prepare.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "protocol.json": "0a54f87b94a0b856fb65a7481ee7b6d87371cbbb511d47a9f51ce201a377e99b",
+        "status.json": "fa0864764b0d877a2a0c5e5024d2c7217a177cc82220b1e078a80d836fc62a14",
+        "registry.sqlite": "30a2a16a75fdeb8859bcc336405318739c9c1c171b6c11be370a36537cf65d89",
+        "recordings/hf-9fc9dbbbbdacb6f66b3c1f74/contour.npz": "7e598af1ebfdd60beeca440e58e9d8df47c5e3878b2ad1e1591c8b4abde920c2",
+        "recordings/hf-9fc9dbbbbdacb6f66b3c1f74/receipt.json": "5ba180f8a8dde2126819365a6df921f1fdc0e854194f881bb95ccae6ce900f90",
+        "recordings/hf-9fc9dbbbbdacb6f66b3c1f74/tonic.json": "8cb8ee75d5c470aca5dd40b68142e208d0bf61836c0f02a5bbf12a08560a7333",
+        "recordings/hf-9fc9dbbbbdacb6f66b3c1f74/COMPLETE.json": "958d8401f78f6752c48b1e4696bb6d2f4aa758e8950a55b7111e5929c79ed709",
+        "recordings/hf-2c27fa7321d20f2802883193/contour.npz": "0d3dfd791cb9304b204e36160414a69daf234ee8fe0ecb34d30929c71546a541",
+        "recordings/hf-2c27fa7321d20f2802883193/receipt.json": "4a43bbc3c620f8ed9c0c9798e2f5f291683053a4cf72c5b2b6c8ff0e83e0bbbf",
+        "recordings/hf-2c27fa7321d20f2802883193/tonic.json": "3c8c2c67b83eb3d7e0706ef052f4017b3625aec5f03345e62939c68cd68bf9dd",
+        "recordings/hf-2c27fa7321d20f2802883193/COMPLETE.json": "2e2130ac36ee55cf5852658248ee4bc915220953de54c562f5cd4eb40edfb235",
+        "recordings/hf-f595a94e9121d513e143fd8a/contour.npz": "92f68af4191c56fa66d93584b4ed27e975d793fcea7a2fcf21f74d60ca64e36b",
+        "recordings/hf-f595a94e9121d513e143fd8a/receipt.json": "40725162969bddc0db62fcfaebe94e006d685e6e11b8ac47dddfbc9b6d7b8806",
+        "recordings/hf-f595a94e9121d513e143fd8a/tonic.json": "f8fc131b2c4a4ffe7c90a215ba22fcb60ac5eadb167bf14ae759d8e2f4b4cacf",
+        "recordings/hf-f595a94e9121d513e143fd8a/COMPLETE.json": "10c0c9707d0ddf16c982b2abbad2c6516f73f04e0c3a1c86c152a9be8f77f2ae",
+        "recordings/hf-9fc9dbbbbdacb6f66b3c1f74/chunks/chunk-89d57e8dc6240b79ca4d6adba7e0c4098b68a3bc8c07bea6e853501b83ee66fc.npz": "a05e04862629edaef5b890f220f005e1dcb0fb5856731016e77be227adaf112f",
+        "recordings/hf-9fc9dbbbbdacb6f66b3c1f74/chunks/chunk-1c18a16313c65e7e2b6bd485b55accaf64113a3403082e3f3d82f435a6003c1d.npz": "9d986a197023b6bf888503f4494f246257a0f83d40dae31ff0d53807adc2b2c7",
+        "recordings/hf-2c27fa7321d20f2802883193/chunks/chunk-4c7200ceb949aa339d1fdccef97ae48ff3f00df79e05ab674ad585b043c39f19.npz": "d44b7ef7fc1b1b99ab2ddceb000490cb41dcb504dd4adc12b901ef5689dc24e6",
+        "recordings/hf-2c27fa7321d20f2802883193/chunks/chunk-b88f219d891583873d063346934b14134f69c2d9ebc63ce54b670c144a867390.npz": "cb10273f573df83d8da34243251b469cfb6c08132aad722832a14bc7bc2dc801",
+        "recordings/hf-f595a94e9121d513e143fd8a/chunks/chunk-66dcf808cb96dbf37f75a1715ed743cdac5794a8ea4bf03aaf4066ec91876558.npz": "41928a779992470991a92a7286d09bc74fc26d7d1c865ab6391362d376cb82ea",
+        "recordings/hf-f595a94e9121d513e143fd8a/chunks/chunk-bd8b5b938ba1973abb22a5d81f7e26c438d07386ad8ffdfdb2b81271b7d2f2ab.npz": "b95dbfbd376b5b033b703ce8bb9d671462ee9b2bbd4d7e05b1ce99fd4725fcfd"
+      }
+    },
+    {
+      "path": "data/v4/music/5cb90e942542e6346e6585ae5898308bf654a562b0d8c823e03093a49eb17f16/recordings/saraga-bd6e66a2cb85e3d4274a8e8d",
+      "bytes": 433,
+      "files": {
+        "tonic.json": "7f22bd9737faf0676fb5a480b15fc161165fb31ac6222fe22f8e9d4bb0a50f98"
+      }
+    }
+  ],
+  "protected": "all originals, V1–V3, current completed V4 features, books, downloaded VLM, runtime, queries and feedback retained"
+}

@@ -12,7 +12,7 @@ from meikural.preprocessing import atomic_npz, load_payload
 from meikural.training import embedding_health, encode_chunks, load_release, records
 
 
-def index_release(state, dimension):
+def index_release(state, dimension, store=None):
     folder = models_root() / f"D{dimension}"
     model, run, marker = load_release(folder, state)
     if run["scope"] != "full_development":
@@ -41,7 +41,7 @@ def index_release(state, dimension):
             if not row["prepared_chunks"]:
                 continue
             chunks = row["prepared_chunks"]
-            vectors = encode_chunks(model, chunks, device, verify=False)
+            vectors = encode_chunks(model, chunks, device, verify=False, store=store)
             pv.append(
                 pool(vectors, [c["overlap_weight_seconds"] for c in chunks])
                 .cpu()
