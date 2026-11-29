@@ -1,0 +1,13 @@
+{
+  "status": "registered_unreviewed",
+  "source_id": "contract_test",
+  "checksum": "9ae28c42a2455fdfb3057d2509a6511335f06583b4b11823749dbeb174b4e285",
+  "pages": 11,
+  "search_blocks": 11,
+  "ocr_pages": 0,
+  "rules_created": 0,
+  "page_images": "render original PDF pages when needed; visual review pending",
+  "fts_matches": 6,
+  "idempotent_reingestion": "passed",
+  "scope": "temporary isolated test; production textbook database remains empty"
+}

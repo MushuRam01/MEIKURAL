@@ -1,0 +1,48 @@
+{
+  "version": "v4_dataset_001",
+  "destination": "data/v4",
+  "source_view": "data/AI_sys",
+  "role_config": "AI_system_v3/configs/system.json",
+  "include_handpicked_as_protected_external": true,
+  "audio": {
+    "sample_rate": 22050,
+    "chunk_seconds": 30,
+    "stride_seconds": 15,
+    "min_valid_seconds": 5,
+    "first_start_seconds": 0,
+    "channel_policy": "arithmetic_mean",
+    "rms_dbfs": -20,
+    "max_gain_db": 20,
+    "peak_ceiling": 0.99,
+    "silence_rms": 0.00001
+  },
+  "spectrogram": {
+    "n_fft": 8192,
+    "win_length": 8192,
+    "hop_length": 512,
+    "window": "hann",
+    "center": true,
+    "min_cents": -1200,
+    "max_cents_exclusive": 4800,
+    "step_cents": 25,
+    "dynamic_range_db": 80,
+    "epsilon": 1e-12
+  },
+  "tonic": {
+    "provided_usage": "diagnostics_only",
+    "estimated_hz_initially": null,
+    "estimation_status": "pending_audio_only_v4_preprocessing",
+    "sampleRate": 44100,
+    "minTonicFrequency": 65,
+    "maxTonicFrequency": 500,
+    "frameSize": 2048,
+    "hopSize": 512,
+    "binResolution": 10,
+    "numberHarmonics": 20,
+    "harmonicWeight": 0.85,
+    "magnitudeCompression": 1,
+    "magnitudeThreshold": 40,
+    "numberSaliencePeaks": 5,
+    "referenceFrequency": 55
+  }
+}

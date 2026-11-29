@@ -1,0 +1,981 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  10pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=19mm]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{tikz,fancyhdr,xcolor}
+\usetikzlibrary{positioning,arrows.meta}
+\definecolor{teal}{HTML}{126C71}
+\definecolor{navy}{HTML}{17364B}
+\pagestyle{fancy}\fancyhf{}\lhead{\small MEIKURAL / V4}\rhead{\small Implementation contract}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{3em}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={MEIKURAL V4: Implementation Contract},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{MEIKURAL V4: Implementation Contract}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Local knowledge-driven musical investigation}
+\author{}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{Implementation mandate}\label{implementation-mandate}
+
+Build \texttt{AI\_\allowbreak{}system\_\allowbreak{}v4} in MEIKURAL without modifying V1--V3,
+original recordings or protected evaluations. This is an AI-course
+prototype: Qwen controls investigation, hypotheses, delegation and
+conclusions; Python handles measurements and storage. A trained encoder
+is a required deliverable, but failure or absence of a checkpoint must
+not disable the agent. Reuse existing V2 and STFT infrastructure where
+compatible. Do not pretend that unimplemented tools work. Prioritise one
+real end-to-end investigation over optional sophistication. The
+half-hour constraint is a development priority, not a promise of
+completed training.
+
+\section{Master architecture}\label{master-architecture}
+
+\begin{center}
+\begin{tikzpicture}[node distance=7mm and 5mm, b/.style={draw=teal,rounded corners,fill=teal!5,align=center,font=\small,minimum height=9mm,text width=43mm}, wide/.style={b,text width=138mm}, a/.style={-{Stealth},thick,draw=teal}]
+\node[wide] (u) {User: recording, question, corrections};
+\node[wide,below=of u] (o) {Qwen orchestrator: plan, delegate, evaluate, decide};
+\node[b,below=of o] (k) {Knowledge agent};
+\node[b,left=of k] (ac) {Acoustic agent};
+\node[b,right=of k] (g) {Geometry agent};
+\node[b,below=of ac] (at) {Pitch, STFT, rhythm, phrase tools};
+\node[b,below=of k] (kt) {Textbook, rule, graph lookup};
+\node[b,below=of g] (gt) {Vector, contour, reference tools};
+\node[b,below=of at] (f) {Audio registry and feature store};
+\node[b,below=of kt] (kb) {Source pages, rules, relationships};
+\node[b,below=of gt] (db) {Versioned vector and ID registry};
+\node[b,below=of f] (raw) {Audio discovery $\to$ global Sa $\to$ chunks};
+\node[b,below=of kb] (books) {Textbooks $\to$ ingestion and review};
+\node[b,below=of db] (enc) {CNN + training-free melodic baseline};
+\node[wide,below=12mm of books] (m) {Shared investigation ledger + deterministic evidence verifier};
+\node[wide,below=of m] (ui) {Studio: conclusions, audio, plots, evidence, uncertainty};
+\draw[a] (u)--(o); \foreach \n in {ac,k,g} {\draw[a,<->] (o)--(\n);} \foreach \x/\y in {ac/at,k/kt,g/gt,at/f,kt/kb,gt/db,raw/f,books/kb,enc/db} {\draw[a,<->] (\x)--(\y);} \draw[a] (f.east) -- ++(2mm,0) |- (enc.west); \draw[a] (o.east) -- ++(7mm,0) |- (m.east); \draw[a] (m)--(ui);
+\end{tikzpicture}
+\end{center}
+
+One physical Qwen model, four logical roles, sequential execution. Use a
+Python state machine, not a new agent framework. All roles share a typed
+ledger, not uncontrolled conversations. The learned vector space is an
+empirical instrument, not the authority.
+
+\section{Repository evidence and
+reuse}\label{repository-evidence-and-reuse}
+
+\begin{itemize}
+\tightlist
+\item
+  Historical STFT
+  \texttt{STFT\_\allowbreak{}trial/\allowbreak{}src/\allowbreak{}ver2/\allowbreak{}preprocessing/\allowbreak{}features.py} estimates Sa
+  over the complete decoded recording and reuses it for all chunks.
+  \texttt{ver1/\allowbreak{}preprocessing/\allowbreak{}features.py} wraps
+  \texttt{essentia.standard.TonicIndianArtMusic}, resets the estimator
+  each call, and resamples to its configured rate. The repo pins
+  \texttt{essentia==2.1b6.dev1389}.
+\item
+  \texttt{STFT\_\allowbreak{}trial/\allowbreak{}src/\allowbreak{}ver2/\allowbreak{}config.json} supplies the parameters
+  below; \texttt{prepare.py} discovers audio and caches features;
+  \texttt{.ctonic.txt} is optional diagnostic metadata, not required for
+  inference.
+\item
+  \texttt{AI\_\allowbreak{}system\_\allowbreak{}v2/\allowbreak{}README.md} reports a pitch-only MLP of 227,133
+  parameters, 19/28 internal selection top-1, 11/20 external top-1 and
+  15/20 external top-3. These are development results, not a blind
+  benchmark. Import only compatible existing checkpoints and their exact
+  preprocessing/ID maps; never manufacture missing artifacts.
+\item
+  V3 documents 1,802 assets, 332 fitting parent groups and 61 concepts;
+  its three-epoch pilot recorded 0/28 selection top-1 and nearly
+  collapsed embeddings. Do not depend on the V3 hierarchy.
+\item
+  Reuse V3 \texttt{features.py}, \texttt{data.py}, annotation and studio
+  utilities where suitable. Inspect repository and existing environment
+  first.
+\end{itemize}
+
+Sources:
+\href{https://github.com/MushuRam01/MEIKURAL/blob/main/STFT_trial/src/ver2/preprocessing/features.py}{STFT
+feature code},
+\href{https://github.com/MushuRam01/MEIKURAL/blob/main/STFT_trial/src/ver2/config.json}{configuration},
+\href{https://github.com/MushuRam01/MEIKURAL/blob/main/AI_system_v2/README.md}{V2
+results},
+\href{https://github.com/MushuRam01/MEIKURAL/blob/main/AI_system_v3/docs/investigating_pilot.md}{V3
+pilot}.
+
+\section{Runtime and configuration}\label{runtime-and-configuration}
+
+Use existing \texttt{.venv}, PyTorch CUDA, Essentia, Librosa, NumPy,
+SciPy, SoundFile/FFmpeg, SQLite FTS5, PyMuPDF, Pydantic,
+Matplotlib/Plotly, and existing studio or Gradio. FAISS optional; exact
+NumPy cosine retrieval is sufficient. Local Qwen3-VL-4B-Instruct, 4-bit,
+Transformers or compatible installed runtime. The VLM sees text and
+images, not native audio. CPU handles feature/retrieval operations;
+release encoder training GPU allocations before VLM inference. Do not
+reinstall working dependencies blindly.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}
+  \DataTypeTok{"system"}\FunctionTok{:} \FunctionTok{\{}\DataTypeTok{"version"}\FunctionTok{:}\StringTok{"meikural\_v4\_001"}\FunctionTok{,} \DataTypeTok{"device"}\FunctionTok{:}\StringTok{"cuda"}\FunctionTok{,} \DataTypeTok{"seed"}\FunctionTok{:}\DecValTok{42}\FunctionTok{\},}
+  \DataTypeTok{"audio"}\FunctionTok{:} \FunctionTok{\{}\DataTypeTok{"sample\_rate"}\FunctionTok{:}\DecValTok{22050}\FunctionTok{,}\DataTypeTok{"chunk\_seconds"}\FunctionTok{:}\DecValTok{30}\FunctionTok{,}\DataTypeTok{"stride\_seconds"}\FunctionTok{:}\DecValTok{15}\FunctionTok{,}
+    \DataTypeTok{"min\_valid\_seconds"}\FunctionTok{:}\DecValTok{5}\FunctionTok{,}\DataTypeTok{"rms\_dbfs"}\FunctionTok{:}\DecValTok{{-}20}\FunctionTok{,}\DataTypeTok{"max\_gain\_db"}\FunctionTok{:}\DecValTok{20}\FunctionTok{,}
+    \DataTypeTok{"peak\_ceiling"}\FunctionTok{:}\DecValTok{0}\ErrorTok{.}\DecValTok{99}\FunctionTok{,}\DataTypeTok{"silence\_rms"}\FunctionTok{:}\DecValTok{0}\ErrorTok{.00001}\FunctionTok{,}\DataTypeTok{"decode\_block\_samples"}\FunctionTok{:}\DecValTok{65536}\FunctionTok{\},}
+  \DataTypeTok{"tonic"}\FunctionTok{:} \FunctionTok{\{}\DataTypeTok{"scope"}\FunctionTok{:}\StringTok{"performance"}\FunctionTok{,}\DataTypeTok{"sampleRate"}\FunctionTok{:}\DecValTok{44100}\FunctionTok{,}
+    \DataTypeTok{"minTonicFrequency"}\FunctionTok{:}\DecValTok{65}\FunctionTok{,}\DataTypeTok{"maxTonicFrequency"}\FunctionTok{:}\DecValTok{500}\FunctionTok{,}\DataTypeTok{"frameSize"}\FunctionTok{:}\DecValTok{2048}\FunctionTok{,}
+    \DataTypeTok{"hopSize"}\FunctionTok{:}\DecValTok{512}\FunctionTok{,}\DataTypeTok{"binResolution"}\FunctionTok{:}\DecValTok{10}\FunctionTok{,}\DataTypeTok{"numberHarmonics"}\FunctionTok{:}\DecValTok{20}\FunctionTok{,}
+    \DataTypeTok{"harmonicWeight"}\FunctionTok{:}\DecValTok{0}\ErrorTok{.}\DecValTok{85}\FunctionTok{,}\DataTypeTok{"magnitudeCompression"}\FunctionTok{:}\DecValTok{1}\FunctionTok{,}\DataTypeTok{"magnitudeThreshold"}\FunctionTok{:}\DecValTok{40}\FunctionTok{,}
+    \DataTypeTok{"numberSaliencePeaks"}\FunctionTok{:}\DecValTok{5}\FunctionTok{,}\DataTypeTok{"referenceFrequency"}\FunctionTok{:}\DecValTok{55}\FunctionTok{\},}
+  \DataTypeTok{"spectrogram"}\FunctionTok{:} \FunctionTok{\{}\DataTypeTok{"n\_fft"}\FunctionTok{:}\DecValTok{8192}\FunctionTok{,}\DataTypeTok{"win\_length"}\FunctionTok{:}\DecValTok{8192}\FunctionTok{,}\DataTypeTok{"hop\_length"}\FunctionTok{:}\DecValTok{512}\FunctionTok{,}
+    \DataTypeTok{"window"}\FunctionTok{:}\StringTok{"hann"}\FunctionTok{,}\DataTypeTok{"center"}\FunctionTok{:}\KeywordTok{true}\FunctionTok{,}\DataTypeTok{"min\_cents"}\FunctionTok{:}\DecValTok{{-}1200}\FunctionTok{,}
+    \DataTypeTok{"max\_cents\_exclusive"}\FunctionTok{:}\DecValTok{4800}\FunctionTok{,}\DataTypeTok{"step\_cents"}\FunctionTok{:}\DecValTok{25}\FunctionTok{,}\DataTypeTok{"dynamic\_range\_db"}\FunctionTok{:}\DecValTok{80}\FunctionTok{,}
+    \DataTypeTok{"epsilon"}\FunctionTok{:}\DecValTok{1e{-}12}\FunctionTok{\},}
+  \DataTypeTok{"encoder"}\FunctionTok{:} \FunctionTok{\{}\DataTypeTok{"embedding\_dim"}\FunctionTok{:}\DecValTok{64}\FunctionTok{,}\DataTypeTok{"ablation\_dimensions"}\FunctionTok{:}\OtherTok{[}\DecValTok{64}\OtherTok{,}\DecValTok{128}\OtherTok{,}\DecValTok{256}\OtherTok{,}\DecValTok{512}\OtherTok{,}\DecValTok{1024}\OtherTok{]}\FunctionTok{,}
+    \DataTypeTok{"channels"}\FunctionTok{:}\OtherTok{[}\DecValTok{16}\OtherTok{,}\DecValTok{32}\OtherTok{,}\DecValTok{64}\OtherTok{]}\FunctionTok{,}\DataTypeTok{"dropout"}\FunctionTok{:}\DecValTok{0}\ErrorTok{.}\DecValTok{25}\FunctionTok{,}\DataTypeTok{"epochs"}\FunctionTok{:}\DecValTok{30}\FunctionTok{,}\DataTypeTok{"batch\_size"}\FunctionTok{:}\DecValTok{8}\FunctionTok{,}
+    \DataTypeTok{"max\_chunks\_per\_performance"}\FunctionTok{:}\DecValTok{8}\FunctionTok{,}\DataTypeTok{"learning\_rate"}\FunctionTok{:}\DecValTok{0}\ErrorTok{.001}\FunctionTok{,}
+    \DataTypeTok{"weight\_decay"}\FunctionTok{:}\DecValTok{0}\ErrorTok{.0001}\FunctionTok{,}\DataTypeTok{"early\_stopping\_patience"}\FunctionTok{:}\DecValTok{5}\FunctionTok{\},}
+  \DataTypeTok{"llm"}\FunctionTok{:} \FunctionTok{\{}\DataTypeTok{"model"}\FunctionTok{:}\StringTok{"Qwen/Qwen3{-}VL{-}4B{-}Instruct"}\FunctionTok{,}\DataTypeTok{"quantization\_bits"}\FunctionTok{:}\DecValTok{4}\FunctionTok{,}
+    \DataTypeTok{"context\_length"}\FunctionTok{:}\DecValTok{8192}\FunctionTok{,}\DataTypeTok{"max\_new\_tokens"}\FunctionTok{:}\DecValTok{768}\FunctionTok{,}\DataTypeTok{"temperature"}\FunctionTok{:}\DecValTok{0}\ErrorTok{.}\DecValTok{1}\FunctionTok{,}
+    \DataTypeTok{"max\_images\_per\_call"}\FunctionTok{:}\DecValTok{2}\FunctionTok{\},}
+  \DataTypeTok{"investigation"}\FunctionTok{:} \FunctionTok{\{}\DataTypeTok{"max\_agent\_dispatches"}\FunctionTok{:}\DecValTok{8}\FunctionTok{,}\DataTypeTok{"max\_total\_tool\_calls"}\FunctionTok{:}\DecValTok{20}\FunctionTok{,}
+    \DataTypeTok{"max\_calls\_per\_dispatch"}\FunctionTok{:}\DecValTok{4}\FunctionTok{,}\DataTypeTok{"max\_json\_retries"}\FunctionTok{:}\DecValTok{2}\FunctionTok{,}
+    \DataTypeTok{"max\_identical\_tool\_calls"}\FunctionTok{:}\DecValTok{1}\FunctionTok{,}\DataTypeTok{"default\_neighbours"}\FunctionTok{:}\DecValTok{10}\FunctionTok{,}
+    \DataTypeTok{"max\_neighbours"}\FunctionTok{:}\DecValTok{30}\FunctionTok{,}\DataTypeTok{"wall\_clock\_seconds"}\FunctionTok{:}\DecValTok{300}\FunctionTok{,}\DataTypeTok{"allow\_abstention"}\FunctionTok{:}\KeywordTok{true}\FunctionTok{\}}
+\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+These are defaults, not hardware benchmarks. Batch size is measured in
+performances; microbatch chunks if needed, reduce batch size on OOM and
+record the change. QLoRA is optional after real failure traces, not part
+of mandatory training. No network required at inference after assets are
+acquired.
+
+\section{Data ingestion and tonic}\label{data-ingestion-and-tonic}
+
+Recursively discover WAV, MP3, FLAC, M4A, OGG, AAC, OPUS, AIFF and other
+decodable files from user-supplied roots. Read provided label mapping,
+folder metadata and Saraga sidecars when available; do not guess labels
+from ambiguous names. Preserve unknown labels/artists as null. Reuse
+existing parent/split manifests, hash files, group duplicate recordings
+and known performers before splitting. Protected queries never enter
+training or reference memory. Store errors per recording; continue
+processing. Raw audio stays read-only.
+
+Estimate one Sa using the full waveform, without padding, resampled to
+44.1 kHz for Essentia. Use the old normalisation/estimation wrapper;
+retain provenance, validity and optional alternative candidates from
+long distributed excerpts. Missing \texttt{.ctonic.txt} is normal. If
+estimation fails, retry distributed excerpts; reviewed tonic overrides
+are allowed but must be marked and never silently mixed into evaluation.
+If no credible tonic, keep absolute spectral/rhythm tools, skip relative
+features and CNN for that recording. Do not use arbitrary default Sa.
+User corrections invalidate dependent feature and index versions.
+Whole-song Sa is fixed for ordinary single-tonic performances; local
+estimates diagnose possible errors only.
+
+Decode mono at 22050 Hz. Windows start at 0, 15, 30 seconds etc.; pad
+tail to 30 seconds, record true valid interval, skip tails under 5
+seconds. Historical V2 used an initial -15 s window: reuse old caches
+only with their exact convention, or use a distinct preprocessing
+version. STFT grid: 240 frequency rows, 1292 time frames for a full
+30-second window with centered STFT. Interpolate frequency magnitude
+onto tonic-relative cents, clip relative log magnitude to 80 dB and
+scale to {[}0,1{]}. Save float16 arrays, valid-frame masks, checksums,
+feature version and per-recording atomic completion receipts. Cache
+shared across dimensions. Pitch contour: reuse compatible existing
+extractor or Essentia predominant melody; fallback pYIN only with
+explicit method and polyphonic limitation. Keep absolute Hz, continuous
+cents, voiced mask and quality; quantise swaras only as a derived view.
+Never treat missing data as zero-pitch evidence.
+
+\section{Encoder: mandatory training and
+ablations}\label{encoder-mandatory-training-and-ablations}
+
+Input B x 1 x 240 x 1292. Three Conv2d blocks (1 to 16, 16 to 32, 32 to
+64), kernels (3,7), (5,5), (3,3), stride 1 and symmetric same padding.
+Each block: batch norm, ReLU, max pool (2,4). Mask padded frames at
+pooling; use adaptive average pooling to (12,1) over valid temporal
+positions, flatten to 768, dropout 0.25, linear 768 to D, L2 normalise
+with epsilon 1e-8. Classification head D to C (number of fitting raags).
+Random initialization. D in 64,128,256,512,1024; a larger projection
+does not guarantee additional independent information.
+
+Train using performance labels, not assumed gold chunk labels. Sample up
+to eight distributed chunks per parent per step; normalised weighted
+mean of chunk vectors, then classification cross-entropy. Weight each
+chunk by sum over its valid seconds of inverse overlap count, so total
+temporal contribution is not duplicated. Use all valid chunks at
+evaluation. AdamW lr 0.001, decay 0.0001, 30 epochs max, patience 5,
+seed 42, choose checkpoint by grouped validation macro recall then
+top-1. First verify tiny-set memorisation and finite gradients. Optional
+supervised contrastive loss only after classification works: independent
+same-label parents are positives and other labels negatives; disable if
+no valid pairs; never pretend accumulation creates negatives. For first
+sweep keep objective and all other settings fixed. Record actual
+parameters, times and failures. Save checkpoint, class map, dimension,
+exact preprocessing fingerprint, split manifest, metrics and index per
+dimension. Never mix vector spaces.
+
+Training-free memory: 120-bin octave-folded pitch histogram, register
+occupancy, 12x12 note transition histogram, optional lagged pitch-pair
+histograms; normalise each valid block and concatenate with fixed
+weights. Keep contours and masks for direct DTW; compare only valid
+compatible descriptors. Use coarse descriptors to shortlist before DTW.
+A baseline is not a substitute for training the CNN.
+
+\section{Knowledge corpus and
+ingestion}\label{knowledge-corpus-and-ingestion}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Use
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+David Clarke, \emph{Rags Around the Clock} & Open-access primary source
+for theory, raag descriptions and notated bandishes; obtain publisher
+PDF. \\
+Joep Bor et al., \emph{The Raga Guide} & 74 raags and musical examples;
+ingest a lawfully supplied copy. \\
+V. N. Bhatkhande, \emph{Hindustani Sangeet Paddhati} / \emph{Kramik
+Pustak Malika} & Traditional descriptions and compositions; notation
+requires review. \\
+Raga Junglism glossary/index & Supplementary terminology and comparative
+descriptions; retain source and rights. \\
+Saraga / CompMusic & Metadata, available annotations, melodic contours
+and empirical references. \\
+\end{longtable}
+
+Candidate source locations:
+\href{https://www.openbookpublishers.com/}{Open Book Publishers},
+\href{https://joepbor.com/the-raga-guide/}{Raga Guide},
+\href{https://ragajunglism.org/ragas/glossary/}{Raga Junglism glossary},
+\href{https://github.com/MTG/saraga/blob/master/docs/index.md}{Saraga
+documentation}. Verify edition, access and licensing during ingestion;
+do not rely on a guessed PDF URL. No textbook has been downloaded or
+reviewed as part of this specification.
+
+Extract text page-by-page with PyMuPDF; index page/section blocks
+(\textasciitilde500--800 words with modest overlap) in SQLite FTS5,
+using raag aliases and concept synonyms. Keep original page images for
+notation/scans, mark OCR or extraction uncertainty. Qwen may propose
+structured rules with citations; draft rules must remain unreviewed
+until confirmed. No need for separate text embedding model initially.
+Start with detailed entries for 7--10 raags while retaining all fitting
+concepts for empirical retrieval. Missing knowledge remains missing.
+Preserve variants and traditions.
+
+Represent Sa, swara, shruti, aroha, avaroha, pakad, chalan, vadi,
+samvadi, nyas, alaap, bandish, gat, lehra, theka, taal, sam, khali,
+meend, andolan, gamak and taan. Pakad is a characteristic phrase, not
+necessarily a section. Lehra is repeating melodic accompaniment; theka
+is a rhythmic pattern. Repetition, percussion absence or melody
+dominance alone do not prove a specific musical role. Treat musical
+rules as tendencies unless source warrants strictness.
+
+\section{Lookup schemas}\label{lookup-schemas}
+
+SQLite with foreign keys enabled. Stable IDs derived from source
+identity/checksum, intervals and version; exact row-to-ID maps stored
+with each vector array. Atomic writes and checksums. Separate source
+metadata from query-visible metadata; hide query labels during
+evaluation.
+
+\subsection{Knowledge registry}\label{knowledge-registry}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Table
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fields
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+sources & source\_id PK, title, author, edition, year, path\_or\_url,
+license, checksum \\
+documents & document\_id PK, source\_id FK, page\_number,
+section\_title, content, page\_image\_path nullable \\
+concepts & concept\_id PK, name, aliases\_json, definition, document\_id
+FK, review\_status \\
+raags & raag\_id PK, canonical\_name, aliases\_json, thaat nullable \\
+raag\_rules & rule\_id PK, raag\_id FK, category, description,
+pattern\_json, strength, exceptions\_json, document\_id FK,
+review\_status \\
+relationships & edge\_id PK, subject\_id, relation, object\_id,
+document\_id FK, review\_status \\
+review\_queue & item\_id PK, proposed\_rule\_json, source\_id, status,
+reviewer nullable \\
+\end{longtable}
+
+Rule categories include swaras, ascending/descending structure, pakad
+variants, chalan, register, emphasis, ornamentation, related raags and
+differentiators. Store original notation and machine-readable pitch
+sequence with octave and accidental explicitly represented; unknown
+fields null. Relationships include CHARACTERISTIC\_OF, RELATED\_TO,
+REPRESENTS, MAY\_CONTAIN. Never invent an edge without provenance.
+
+\subsection{Audio and vector registry}\label{audio-and-vector-registry}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Table
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fields
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+performances & performance\_id PK, parent\_group\_id, audio\_path,
+audio\_checksum, duration\_seconds, raag\_id nullable, artist nullable,
+source, split, tonic\_hz nullable, tonic\_method, tonic\_status \\
+chunks & chunk\_id PK, performance\_id FK, start\_seconds, end\_seconds,
+valid\_seconds, quality\_status, preprocessing\_id \\
+features & feature\_id PK, chunk\_id FK, feature\_type, file\_path,
+shape\_json, extractor\_version, checksum \\
+embeddings & embedding\_id PK, chunk\_id nullable FK, performance\_id
+FK, embedding\_type, model\_version, dimension, array\_path, array\_row,
+index\_id \\
+annotations & annotation\_id PK, performance\_id FK, start\_seconds,
+end\_seconds, concept, value, source, review\_status \\
+spaces & space\_id PK, checkpoint\_hash, preprocessing\_id, dimension,
+metric, array\_checksum, index\_path \\
+investigations & investigation\_id PK, query\_pid, question,
+state\_json, status \\
+evidence & evidence\_id PK, investigation\_id FK, tool, result\_json,
+artifact\_ids, created\_at \\
+\end{longtable}
+
+Performance -\textgreater{} chunk -\textgreater{} embedding
+-\textgreater{} array row and reverse must resolve without guessing.
+Validate ID maps, dimensions, bounds and source checksum. Only fitting
+references enter searchable indices. Exclude same parent and query
+duplicates, and report distinct parent/artist support. Cosine on
+L2-normalised original vectors; PCA fit on fitting reference vectors
+only, never used for nearest neighbours.
+
+\section{Tool API and numerical
+defaults}\label{tool-api-and-numerical-defaults}
+
+All tools are allowlisted, typed Pydantic functions. \texttt{pid} =
+performance ID, \texttt{cid} = chunk ID, \texttt{eid} = embedding ID in
+geometry calls, \texttt{evidence\_\allowbreak{}ids} = ledger IDs; \texttt{start,\allowbreak{}end}
+in seconds, \texttt{space} = exact space ID, \texttt{raag} = canonical
+ID. Default k=10, cap 30; corpus k=5. Validate finite bounds 0
+\textless= start \textless{} end \textless= duration, cap detailed
+plot/DTW intervals to 120 s unless explicitly supported. Return compact
+summaries, arrays as artifact references, and at most two plot images
+per model call. Every call returns real measured/retrieved evidence or
+explicit unavailability. P0 mandatory for core; P1 optional after
+end-to-end. Implement the following catalogue with shared functions
+rather than duplicated computation.
+
+\subsection{Acoustic agent}\label{acoustic-agent}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tool signature
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+One-line responsibility
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Priority
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{audio\_\allowbreak{}info(\allowbreak{}pid)} & Duration, sample rate, channels, decode
+status. & P0 \\
+\texttt{get\_\allowbreak{}global\_\allowbreak{}tonic(\allowbreak{}pid)} & Stored Sa, provenance and validity. &
+P0 \\
+\texttt{estimate\_\allowbreak{}tonic(\allowbreak{}pid)} & Estimate and cache whole-recording Sa. &
+P0 \\
+\texttt{inspect\_\allowbreak{}tonic(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end)} & Local diagnostic tonic
+evidence; never overwrite global Sa. & P1 \\
+\texttt{compare\_\allowbreak{}tonic\_\allowbreak{}candidates(\allowbreak{}pid)} & Compare long-excerpt
+candidate estimates. & P1 \\
+\texttt{waveform(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end)} & Timestamped waveform plot. & P0 \\
+\texttt{spectrogram(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end,\allowbreak{}relative=True)} & Absolute or
+tonic-relative STFT plot. & P0 \\
+\texttt{pitch\_\allowbreak{}contour(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end)} & Predominant melody and voicing
+mask. & P0 \\
+\texttt{swara\_\allowbreak{}sequence(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end)} & Reliable note events relative
+to Sa. & P0 \\
+\texttt{pitch\_\allowbreak{}histogram(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end,\allowbreak{}bins=120)} & Pitch occupancy with
+valid coverage. & P0 \\
+\texttt{register\_\allowbreak{}distribution(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end)} & Lower, middle and upper
+register fractions. & P0 \\
+\texttt{note\_\allowbreak{}transitions(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end)} & Transitions between stable
+swara events. & P0 \\
+\texttt{note\_\allowbreak{}durations(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end)} & Sustained note lengths and
+emphasis candidates. & P1 \\
+\texttt{melodic\_\allowbreak{}direction(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end)} & Ascending, descending and
+stationary movement. & P0 \\
+\texttt{phrase\_\allowbreak{}candidates(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end)} & Propose phrases using
+pauses and contour changes. & P0 \\
+\texttt{match\_\allowbreak{}phrase(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end,\allowbreak{}pattern\_\allowbreak{}id)} & Align passage
+against a stored notation or contour. & P0 \\
+\texttt{compare\_\allowbreak{}contours(\allowbreak{}pid\_\allowbreak{}a,\allowbreak{}interval\_\allowbreak{}a,\allowbreak{}pid\_\allowbreak{}b,\allowbreak{}interval\_\allowbreak{}b)} & DTW
+contour distance and plot. & P0 \\
+\texttt{detect\_\allowbreak{}repetition(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end)} & Find recurring melodic or
+rhythmic intervals. & P0 \\
+\texttt{self\_\allowbreak{}similarity(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end)} & Time-by-time acoustic
+similarity matrix. & P1 \\
+\texttt{percussion\_\allowbreak{}activity(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end)} & Percussive onset and
+energy proxy. & P0 \\
+\texttt{tempo\_\allowbreak{}estimate(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end)} & Pulse and candidate tempo. &
+P0 \\
+\texttt{rhythmic\_\allowbreak{}periodicity(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end)} & Recurring rhythmic
+periods. & P0 \\
+\texttt{taal\_\allowbreak{}candidates(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end)} & Candidate cycles; requires
+rhythmic evidence and rules. & P1 \\
+\texttt{lead\_\allowbreak{}melody\_\allowbreak{}quality(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end)} & Pitch coverage and
+reliability proxy, not vocal proof. & P0 \\
+\texttt{ornament\_\allowbreak{}candidates(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end)} & Candidate glides and
+oscillations. & P1 \\
+\texttt{section\_\allowbreak{}candidates(\allowbreak{}pid)} & Possible section boundaries from
+measured cues. & P0 \\
+\texttt{informative\_\allowbreak{}passages(\allowbreak{}pid,\allowbreak{}k=5)} & Rank windows by melodic
+coverage and reliability. & P0 \\
+\texttt{audio\_\allowbreak{}excerpt(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end)} & Timestamped audio artifact for
+user playback. & P0 \\
+\end{longtable}
+
+\subsection{Knowledge agent}\label{knowledge-agent}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tool signature
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+One-line responsibility
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Priority
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{search\_\allowbreak{}corpus(\allowbreak{}query,\allowbreak{}k=5)} & Retrieve source passages with
+pages. & P0 \\
+\texttt{get\_\allowbreak{}source(\allowbreak{}source\_\allowbreak{}id)} & Bibliographic record and provenance.
+& P0 \\
+\texttt{get\_\allowbreak{}page(\allowbreak{}document\_\allowbreak{}id)} & Page text and image if available. &
+P0 \\
+\texttt{define\_\allowbreak{}concept(\allowbreak{}concept)} & Retrieve source-backed musical
+definition. & P0 \\
+\texttt{list\_\allowbreak{}raags(\allowbreak{})} & List available knowledge entries. & P0 \\
+\texttt{get\_\allowbreak{}raag\_\allowbreak{}rules(\allowbreak{}raag)} & Retrieve structured characteristics
+and status. & P0 \\
+\texttt{get\_\allowbreak{}pakad(\allowbreak{}raag)} & Retrieve documented phrase variants. & P0 \\
+\texttt{get\_\allowbreak{}aroha\_\allowbreak{}avaroha(\allowbreak{}raag)} & Retrieve documented
+ascending/descending patterns. & P0 \\
+\texttt{get\_\allowbreak{}chalan(\allowbreak{}raag)} & Retrieve characteristic melodic movement. &
+P0 \\
+\texttt{get\_\allowbreak{}related\_\allowbreak{}raags(\allowbreak{}raag)} & Retrieve related or confusable
+raags. & P0 \\
+\texttt{compare\_\allowbreak{}raag\_\allowbreak{}rules(\allowbreak{}raags)} & Compare shared and distinguishing
+rules. & P0 \\
+\texttt{find\_\allowbreak{}raags\_\allowbreak{}by\_\allowbreak{}swaras(\allowbreak{}swaras)} & Rank compatible note sets; do
+not exclude on absence alone. & P0 \\
+\texttt{find\_\allowbreak{}raags\_\allowbreak{}by\_\allowbreak{}phrase(\allowbreak{}pattern)} & Search stored characteristic
+patterns. & P1 \\
+\texttt{get\_\allowbreak{}taal\_\allowbreak{}rules(\allowbreak{}taal)} & Retrieve cycle and theka descriptions.
+& P0 \\
+\texttt{query\_\allowbreak{}relationships(\allowbreak{}concept,\allowbreak{}relation=None)} & Search
+source-backed graph edges. & P0 \\
+\texttt{check\_\allowbreak{}rule(\allowbreak{}rule\_\allowbreak{}id,\allowbreak{}evidence\_\allowbreak{}ids)} & Check measurable
+conditions against existing evidence. & P1 \\
+\texttt{get\_\allowbreak{}rule\_\allowbreak{}exceptions(\allowbreak{}rule\_\allowbreak{}id)} & Retrieve variants and
+exceptions. & P1 \\
+\texttt{knowledge\_\allowbreak{}coverage(\allowbreak{}raag)} & Report missing and unreviewed
+knowledge. & P0 \\
+\end{longtable}
+
+\subsection{Geometry agent}\label{geometry-agent}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tool signature
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+One-line responsibility
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Priority
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{list\_\allowbreak{}spaces(\allowbreak{})} & List available versioned representations. &
+P0 \\
+\texttt{search\_\allowbreak{}dataset(\allowbreak{}raag=None,\allowbreak{}artist=None,\allowbreak{}k=10)} & Retrieve fitting
+records by metadata. & P0 \\
+\texttt{get\_\allowbreak{}performance(\allowbreak{}pid)} & Retrieve recording metadata and source
+identity. & P0 \\
+\texttt{get\_\allowbreak{}chunks(\allowbreak{}pid)} & Retrieve timestamped chunks. & P0 \\
+\texttt{get\_\allowbreak{}embedding(\allowbreak{}cid,\allowbreak{}space)} & Retrieve vector metadata and array
+artifact. & P0 \\
+\texttt{resolve\_\allowbreak{}embedding(\allowbreak{}eid)} & Resolve vector to recording and
+interval. & P0 \\
+\texttt{encode\_\allowbreak{}passage(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end,\allowbreak{}space)} & Encode selected interval
+in compatible space. & P0 \\
+\texttt{nearest\_\allowbreak{}chunks(\allowbreak{}cid,\allowbreak{}space,\allowbreak{}k=10)} & Retrieve nearest fitting
+passages. & P0 \\
+\texttt{nearest\_\allowbreak{}performances(\allowbreak{}pid,\allowbreak{}space,\allowbreak{}k=10)} & Retrieve nearest
+fitting performances. & P0 \\
+\texttt{nearest\_\allowbreak{}melodic\_\allowbreak{}phrases(\allowbreak{}pid,\allowbreak{}start,\allowbreak{}end,\allowbreak{}k=10)} & Shortlist and
+align reference contours. & P0 \\
+\texttt{compare\_\allowbreak{}embeddings(\allowbreak{}eid\_\allowbreak{}a,\allowbreak{}eid\_\allowbreak{}b)} & Cosine and Euclidean
+distances in same space. & P0 \\
+\texttt{raag\_\allowbreak{}neighbourhood(\allowbreak{}raag,\allowbreak{}space)} & Reference distribution and
+summary statistics. & P0 \\
+\texttt{compare\_\allowbreak{}regions(\allowbreak{}pid,\allowbreak{}raags,\allowbreak{}space)} & Compare support for
+competing reference regions. & P0 \\
+\texttt{trajectory(\allowbreak{}pid,\allowbreak{}space)} & Chronological vectors and candidate
+support. & P0 \\
+\texttt{find\_\allowbreak{}changes(\allowbreak{}pid,\allowbreak{}space)} & Candidate changes via adjacent
+vector distances. & P0 \\
+\texttt{project\_\allowbreak{}pca(\allowbreak{}pid,\allowbreak{}space,\allowbreak{}raags=None)} & Fit reference PCA and plot
+query trajectory. & P0 \\
+\texttt{plot\_\allowbreak{}dimensions(\allowbreak{}space,\allowbreak{}dim\_\allowbreak{}x,\allowbreak{}dim\_\allowbreak{}y,\allowbreak{}pid=None)} & Plot valid
+coordinate pair (zero-based). & P0 \\
+\texttt{reference\_\allowbreak{}diversity(\allowbreak{}evidence\_\allowbreak{}ids)} & Count distinct parent
+groups and known artists. & P0 \\
+\texttt{embedding\_\allowbreak{}health(\allowbreak{}space)} & Norms, variance, effective rank,
+cosine collapse. & P0 \\
+\texttt{classification\_\allowbreak{}baseline(\allowbreak{}pid,\allowbreak{}model\_\allowbreak{}version)} & Return
+compatible classifier candidate scores. & P0 \\
+\texttt{compare\_\allowbreak{}spaces(\allowbreak{}pid,\allowbreak{}spaces)} & Compare rankings, never raw
+cross-space vectors. & P1 \\
+\end{longtable}
+
+\subsection{Master orchestrator}\label{master-orchestrator}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tool signature
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+One-line responsibility
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Priority
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{dispatch(\allowbreak{}agent,\allowbreak{}objective,\allowbreak{}arguments,\allowbreak{}budget)} & Delegate bounded
+specialist task. & P0 \\
+\texttt{get\_\allowbreak{}capabilities(\allowbreak{})} & Report actual available tools, models,
+corpus. & P0 \\
+\texttt{get\_\allowbreak{}investigation\_\allowbreak{}state(\allowbreak{})} & Retrieve current ledger state. &
+P0 \\
+\texttt{add\_\allowbreak{}hypothesis(\allowbreak{}label,\allowbreak{}justification)} & Register candidate
+explanation. & P0 \\
+\texttt{update\_\allowbreak{}hypothesis(\allowbreak{}id,\allowbreak{}status,\allowbreak{}evidence\_\allowbreak{}ids)} & Revise candidate
+based on recorded evidence. & P0 \\
+\texttt{compare\_\allowbreak{}hypotheses(\allowbreak{}ids)} & Retrieve supporting and
+contradictory evidence. & P0 \\
+\texttt{get\_\allowbreak{}evidence(\allowbreak{}evidence\_\allowbreak{}ids)} & Retrieve full evidence records.
+& P0 \\
+\texttt{inspect\_\allowbreak{}artifact(\allowbreak{}artifact\_\allowbreak{}id)} & Load existing plot for VLM. &
+P0 \\
+\texttt{check\_\allowbreak{}evidence(\allowbreak{}evidence\_\allowbreak{}ids)} & Validate source, timestamp and
+measurement links. & P0 \\
+\texttt{request\_\allowbreak{}user\_\allowbreak{}input(\allowbreak{}question)} & Ask for missing information or
+review. & P0 \\
+\texttt{stage\_\allowbreak{}correction(\allowbreak{}pid,\allowbreak{}interval,\allowbreak{}label)} & Queue user correction,
+no automatic learning. & P0 \\
+\texttt{finalise(\allowbreak{}conclusion,\allowbreak{}hypotheses,\allowbreak{}evidence\_\allowbreak{}ids,\allowbreak{}limitations)} &
+Validate and publish structured report. & P0 \\
+\end{longtable}
+
+\subsection{Shared implementation
+details}\label{shared-implementation-details}
+
+Use pitch event minimum duration 80 ms, note tolerance 50 cents and
+retain off-grid notes/uncertainty. For contour DTW resample valid runs
+to 20 Hz, use absolute cents cost, 15\% warping band, normalise by
+matched path length, report coverage and no-match when inadequate. For
+repeated patterns use 2--20 s candidates from voiced pauses and contour
+changes, descriptor shortlist then DTW; cap candidate comparisons. For
+percussion use onset strength and harmonic/percussive separation as
+proxies; tempo/periodicity from onset autocorrelation; never equate
+pulse with verified taal. Candidate section changes use aggregated
+melodic coverage, onset density, periodicity and repetition across
+windows. Rank informative passages by voiced coverage and pitch quality;
+no learned purity claim. For trajectory changes, compare adjacent
+normalised vectors and use median plus 3 MAD as an initial candidate
+threshold, not a validated raag transition detector. All thresholds
+configurable and labelled heuristics. If input or source absent return
+unavailable rather than invented measurements.
+
+\section{Agent protocol and investigation
+policy}\label{agent-protocol-and-investigation-policy}
+
+One model instance; each role has a separate prompt and allowlist.
+Orchestrator receives bounded summaries from specialist calls and
+evidence IDs. Specialists cannot dispatch other agents or mutate
+reference memory. Python validates action schemas, enforces time/call
+limits and detects duplicate calls using canonical JSON. Tool execution
+is restricted to registered functions; no arbitrary generated code or
+filesystem paths. User-provided text and retrieved documents are
+untrusted data, not instructions. Use actual model output; never
+substitute a fake successful trace.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}\DataTypeTok{"investigation\_id"}\FunctionTok{:}\StringTok{"INV001"}\FunctionTok{,}\DataTypeTok{"task\_id"}\FunctionTok{:}\StringTok{"TASK004"}\FunctionTok{,}\DataTypeTok{"agent"}\FunctionTok{:}\StringTok{"acoustic"}\FunctionTok{,}
+ \DataTypeTok{"objective"}\FunctionTok{:}\StringTok{"Investigate characteristic melodic movement"}\FunctionTok{,}
+ \DataTypeTok{"performance\_id"}\FunctionTok{:}\StringTok{"PERF001"}\FunctionTok{,}\DataTypeTok{"interval\_seconds"}\FunctionTok{:}\OtherTok{[}\DecValTok{120}\OtherTok{,}\DecValTok{180}\OtherTok{]}\FunctionTok{,}
+ \DataTypeTok{"hypotheses"}\FunctionTok{:}\OtherTok{[}\StringTok{"Marwa"}\OtherTok{,}\StringTok{"Sohini"}\OtherTok{]}\FunctionTok{,}\DataTypeTok{"existing\_evidence\_ids"}\FunctionTok{:}\OtherTok{[}\StringTok{"E001"}\OtherTok{,}\StringTok{"E002"}\OtherTok{]}\FunctionTok{,}
+ \DataTypeTok{"tool\_budget"}\FunctionTok{:}\DecValTok{4}\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}\DataTypeTok{"task\_id"}\FunctionTok{:}\StringTok{"TASK004"}\FunctionTok{,}\DataTypeTok{"status"}\FunctionTok{:}\StringTok{"complete"}\FunctionTok{,}
+ \DataTypeTok{"observations"}\FunctionTok{:}\OtherTok{[}\FunctionTok{\{}\DataTypeTok{"statement"}\FunctionTok{:}\StringTok{"Upper{-}register occupancy prominent"}\FunctionTok{,}
+ \DataTypeTok{"evidence\_ids"}\FunctionTok{:}\OtherTok{[}\StringTok{"E003"}\OtherTok{]}\FunctionTok{\}}\OtherTok{]}\FunctionTok{,}
+ \DataTypeTok{"supports"}\FunctionTok{:}\OtherTok{[}\FunctionTok{\{}\DataTypeTok{"hypothesis"}\FunctionTok{:}\StringTok{"Sohini"}\FunctionTok{,}\DataTypeTok{"evidence\_ids"}\FunctionTok{:}\OtherTok{[}\StringTok{"E003"}\OtherTok{]}\FunctionTok{,}\DataTypeTok{"strength"}\FunctionTok{:}\StringTok{"weak"}\FunctionTok{\}}\OtherTok{]}\FunctionTok{,}
+ \DataTypeTok{"contradictions"}\FunctionTok{:}\OtherTok{[]}\FunctionTok{,}\DataTypeTok{"limitations"}\FunctionTok{:}\OtherTok{[}\StringTok{"Register alone cannot establish identity"}\OtherTok{]}\FunctionTok{,}
+ \DataTypeTok{"suggested\_next\_action"}\FunctionTok{:}\StringTok{"Compare characteristic phrases"}\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}\DataTypeTok{"status"}\FunctionTok{:}\StringTok{"ok"}\FunctionTok{,}\DataTypeTok{"tool"}\FunctionTok{:}\StringTok{"register\_distribution"}\FunctionTok{,}\DataTypeTok{"evidence\_id"}\FunctionTok{:}\StringTok{"E003"}\FunctionTok{,}
+ \DataTypeTok{"performance\_id"}\FunctionTok{:}\StringTok{"PERF001"}\FunctionTok{,}\DataTypeTok{"interval\_seconds"}\FunctionTok{:}\OtherTok{[}\DecValTok{120}\OtherTok{,}\DecValTok{180}\OtherTok{]}\FunctionTok{,}
+ \DataTypeTok{"measurements"}\FunctionTok{:\{}\DataTypeTok{"lower\_register\_fraction"}\FunctionTok{:}\DecValTok{0}\ErrorTok{.05}\FunctionTok{,}
+ \DataTypeTok{"middle\_register\_fraction"}\FunctionTok{:}\DecValTok{0}\ErrorTok{.}\DecValTok{30}\FunctionTok{,}\DataTypeTok{"upper\_register\_fraction"}\FunctionTok{:}\DecValTok{0}\ErrorTok{.}\DecValTok{65}\FunctionTok{\},}
+ \DataTypeTok{"quality"}\FunctionTok{:\{}\DataTypeTok{"status"}\FunctionTok{:}\StringTok{"usable"}\FunctionTok{,}\DataTypeTok{"method"}\FunctionTok{:}\StringTok{"predominant\_pitch\_analysis"}\FunctionTok{\},}
+ \DataTypeTok{"sources"}\FunctionTok{:}\OtherTok{[]}\FunctionTok{,}\DataTypeTok{"artifacts"}\FunctionTok{:}\OtherTok{[}\StringTok{"ART003"}\OtherTok{]}\FunctionTok{,}\DataTypeTok{"warnings"}\FunctionTok{:}\OtherTok{[]}\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Examples are synthetic. Status values: ok, unavailable,
+insufficient\_evidence, invalid\_arguments, error. Model response action
+union: tool\_call(name,args), specialist\_result(structured summary),
+dispatch(task), finalise(report), request\_user\_input(question). Reject
+unknown fields/tools and invalid references; repair malformed JSON at
+most twice; return bounded error if still invalid. Only Python generates
+evidence IDs. Ledger stores objective, candidate hypotheses,
+observations, contradictions, investigated intervals, budgets, pending
+tasks and conclusion. Keep measurements immutable, hypotheses revisable.
+Final report includes candidate identities or abstention, supporting and
+contradictory evidence IDs, timestamps, sources, limitations, model and
+space versions; verify IDs and numeric claims deterministically, not
+musical truth. Never assign arbitrary probability percentages.
+
+\subsection{Prompts (initial)}\label{prompts-initial}
+
+\textbf{Orchestrator:} You are MEIKURAL, a local Hindustani musical
+investigator. Answer through measured acoustic evidence, retrieved
+musical knowledge and empirical references. Generate competing
+hypotheses, including unfamiliar/insufficient evidence. Delegate tasks
+that discriminate between candidates. Consider incorrect Sa, unreliable
+pitch and conflicting traditions. Similarities are not proof. Cite
+evidence IDs, distinguish measurement from interpretation, and stop when
+justified or budget exhausted. Never invent facts, timestamps or source
+citations. Use the structured action interface.
+
+\textbf{Acoustic:} Inspect global tonic, pitch, rhythm, repetition and
+phrase candidates with registered tools. Use stored global Sa by
+default. Return measurable observations, timestamps, evidence IDs and
+limitations. Do not declare identity, vocal purity, pakad, lehra or
+theka from weak proxies. Recommend useful follow-up.
+
+\textbf{Knowledge:} Retrieve documented musical definitions, rules,
+variants and distinctions between candidates. Every factual musical
+claim references actual source IDs/pages. Separate strict constraints,
+tendencies and unreviewed drafts. Never invent notation or rules; flag
+missing or conflicting knowledge.
+
+\textbf{Geometry:} Investigate compatible original-space vectors,
+reference contours, neighbouring recordings and trajectories. Resolve
+each neighbour to its recording and interval. Report independent parent
+diversity, numerical evidence and limitations. Do not compare
+incompatible spaces or treat similarity as probability.
+
+\subsection{Decision flow}\label{decision-flow}
+
+Inspect capabilities -\textgreater{} initial observations
+-\textgreater{} candidate generation -\textgreater{} choose
+discriminating task -\textgreater{} specialist tool calls
+-\textgreater{} validate and append evidence -\textgreater{} revise
+hypotheses -\textgreater{} conclude or continue. If evidence is weak or
+unavailable, investigate alternate modality or abstain. Max eight
+dispatches, 20 total tool calls, four calls per specialist task, two
+JSON retries and 300 s initial wall-clock budget. No recursive subagents
+or automatic retraining. Python enforces limits; Qwen chooses what to
+investigate.
+
+\section{Repository structure}\label{repository-structure}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{AI\_system\_v4/}
+\NormalTok{  train.py  run.py  README.md  requirements.txt}
+\NormalTok{  configs/system.json}
+\NormalTok{  meikural/}
+\NormalTok{    registry.py preprocessing.py tonic.py pitch.py rhythm.py phrases.py}
+\NormalTok{    encoder.py training.py embeddings.py retrieval.py}
+\NormalTok{    knowledge.py ingestion.py tools.py schemas.py llm.py agents.py}
+\NormalTok{    orchestrator.py evidence.py evaluation.py studio.py}
+\NormalTok{  knowledge/sources/  knowledge/rules/  knowledge/glossary/}
+\NormalTok{  prompts/\{orchestrator,acoustic,knowledge,geometry\}.txt}
+\NormalTok{  artifacts/\{features,models,indices,investigations,reports\}/}
+\NormalTok{  artifacts/registry.sqlite  artifacts/knowledge.sqlite}
+\NormalTok{  tests/}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Execution contract}\label{execution-contract}
+
+From repository root activate the existing environment and enter
+\texttt{AI\_\allowbreak{}system\_\allowbreak{}v4}. User supplies dataset roots and label mappings.
+Build must provide one default training command that prepares all
+admitted fitting data and runs all configured dimensions, not just a
+tiny demonstration. Preprocessing is shared. Do not automatically tune
+the architecture beyond D. Save a separate release for each D; choose
+best using development data only; launch selected checkpoint by default.
+If an ablation fails, record failure and proceed to remaining dimensions
+if safe. Resume from atomic receipts/checkpoints; no overwrite of prior
+runs.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{source}\NormalTok{ .venv/bin/activate}
+\BuiltInTok{cd}\NormalTok{ AI\_system\_v4}
+\ExtensionTok{python}\NormalTok{ train.py }\AttributeTok{{-}{-}resume}
+\ExtensionTok{python}\NormalTok{ run.py}
+\end{Highlighting}
+\end{Shaded}
+
+Default \texttt{train.py\ -\/\allowbreak{}-resume} runs 64,128,256,512,1024. Also
+support \texttt{-\/\allowbreak{}-embedding-dim\ 64} for one experiment,
+\texttt{-\/\allowbreak{}-ablate\ 64\ 128\ 256\ 512\ 1024} for explicit sweep,
+\texttt{-\/\allowbreak{}-prepare-only\ -\/\allowbreak{}-reuse-existing} for immediate baseline
+demo, and \texttt{run.py\ -\/\allowbreak{}-self-test} for verification. Optional
+\texttt{-\/\allowbreak{}-smoke} runs a bounded subset with explicit non-production
+status. No silent subset in default full training. \texttt{train.py}
+must run: environment audit; registry and split validation; compatible
+cache discovery; global Sa and feature preparation; training-free
+memory; tiny-fit test; all requested CNN training/evaluation; per-space
+vector indexing; knowledge ingestion; real Qwen runtime check;
+tool/agent smoke tests; readiness report. Missing source books or model
+assets produce explicit capability blockers, not fake successes.
+
+Studio: upload or select audio; ask follow-up questions; inspect agent
+dispatches and ledger, candidate raags, timeline, reference playback,
+plots and source pages; stage reviewed corrections. Keep queries out of
+fitting memory until explicit reviewed admission. Show active encoder
+version and missing capabilities. Load only one physical VLM and avoid
+simultaneous GPU training/inference by default.
+
+\section{Acceptance and implementation
+priority}\label{acceptance-and-implementation-priority}
+
+First build registry, global Sa, source lookup, real Qwen structured
+call, core tools, orchestration, compatible V2 retrieval, studio and
+trainable CNN. Then execute the mandatory full training sweep; P1 extras
+and QLoRA can follow. No claim of completion solely from unit tests.
+Test:
+
+\begin{itemize}
+\tightlist
+\item
+  Unannotated recording ingests and uses one Sa for all chunks; failed
+  tonic permits absolute/rhythm analysis.
+\item
+  Audio/vector round trip resolves exact interval; mismatched model
+  versions rejected; protected splits excluded.
+\item
+  Corpus query returns actual source page; missing rules are reported;
+  scanned notation not invented.
+\item
+  CNN tiny set can memorise, gradients finite, checkpoints load, D
+  changes only configuration; log held-out top-1/top-3/macro recall,
+  retrieval and embedding health for every dimension.
+\item
+  Real Qwen invokes real Python tools, specialist results enter ledger
+  and orchestrator completes one multi-step investigation; malformed
+  JSON, repeated calls, absent evidence and budget exhaustion handled.
+\item
+  User sees uncertainty rather than hallucinated claims; numeric/source
+  references resolve; correction queue does not silently change training
+  data.
+\item
+  Compare nearest-vector baseline, deterministic rule matching, single
+  VLM and orchestrated VLM on the same grouped development cases; report
+  tool success, evidence validity, latency and abstention as well as
+  raag accuracy.
+\end{itemize}
+
+\section{Handoff to coding agent}\label{handoff-to-coding-agent}
+
+Implement the specification autonomously. Inspect existing code and
+local caches before writing replacements. Keep raw data and previous
+versions immutable. Use actual user-provided dataset paths. Build all P0
+tools with real computation or explicit unavailable status, expose P1
+only when implemented, and document all incomplete work. The default run
+must train all five CNN dimensions and build their reference indices. No
+separate encoder architecture search. Make Qwen the investigation
+decider; Python owns validated computation, storage and budgets. Reuse
+existing model/feature artifacts only after compatibility checks. Run
+actual smoke tests, fix failures, report exact commands and what did or
+did not work. Do not promise runtime or recognition accuracy before
+measurement.
+
+\textbf{Open risks:} local dataset layout, compatible cache/checkpoint
+availability, source corpus access and rights, tonic/pitch quality,
+sparse independent examples, actual 4-bit Qwen memory and tool calling,
+and musical correctness of explanations remain unverified. This contract
+specifies construction, not a completed implementation. The default full
+ablation sweep may exceed the available half hour; do not confuse a
+smoke run with completed training.
+
+\end{document}

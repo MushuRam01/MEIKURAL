@@ -1,0 +1,113 @@
+{
+  "version": "v4_dataset_001",
+  "identity": "71c902ef444b4a404e78c1a7fe860728a8a890be51d79237876b749915b02055",
+  "summary": {
+    "assets": 2088,
+    "corpus_assets": 2068,
+    "protected_external": 20,
+    "source_counts": {
+      "saraga_hindustani_1.5": 108,
+      "neerajaabhyankar/hindustani-raag-small": 1960,
+      "handpicked_external": 20
+    },
+    "roles": {
+      "unlabelled": 15,
+      "fit": 1450,
+      "calibration_fit": 38,
+      "selection": 136,
+      "sealed_external_test": 132,
+      "quarantine": 28,
+      "release_audit": 33,
+      "policy_validation": 42,
+      "sealed_test": 19,
+      "sealed_ood_test": 66,
+      "unknown_policy": 40,
+      "unknown_audit": 32,
+      "sealed_ood_validation_test_reserved": 6,
+      "development_unknown": 31,
+      "external_development": 20
+    },
+    "fitting_assets": 1450,
+    "fitting_concepts": 61,
+    "fitting_parents": 332,
+    "provided_tonics": 2068,
+    "sidecars": {
+      "bpm": 67,
+      "provided_tonic": 108,
+      "source_metadata": 108,
+      "provided_pitch": 108,
+      "sama": 75,
+      "section": 75,
+      "tempo": 75,
+      "phrase": 53
+    },
+    "chunks": 17030,
+    "annotations": 3305,
+    "annotation_review_items": 2480,
+    "sample_rate": 22050,
+    "technical_audio_decode": "complete",
+    "cnn_feature_arrays": "not_generated",
+    "audio_estimated_v4_tonics": "not_generated",
+    "knowledge_pdfs": "awaiting_user"
+  },
+  "source_coverage": {
+    "saraga_raw_audio": 108,
+    "saraga_per_recording_files": 777,
+    "missing_per_recording_files": 0,
+    "extra": 0,
+    "non_recording_inventory_and_OS_files_not_linked": [
+      ".DS_Store",
+      "Geetinandan : Part-3 by Ajoy Chakrabarty/.DS_Store",
+      "New Signature by Brajeshwar Mukherjee/.DS_Store",
+      "Raag Abhogi & Megh by Anol Chatterjee/.DS_Store",
+      "Raag Abhogi, Rageshree & Khamaj by Ajoy Chakrabarty/.DS_Store",
+      "Raag Bhoopali & Gavti by Omkar Dadarkar/.DS_Store",
+      "Raag Kedar & Sohani by Sameehan Kashalkar/.DS_Store",
+      "Raag Lalit & Bibhas by Omkar Dadarkar/.DS_Store",
+      "Raag Mian Malhar & Ramdasi Malhar by Deborshee Bhattacharya/.DS_Store",
+      "Raag Puriya & Bhimpalasi by Brajeshwar Mukherjee/.DS_Store",
+      "Subha Chale Sham Dhale by Ajoy Chakrabarty/.DS_Store",
+      "file_paths.csv"
+    ]
+  },
+  "all_label_concepts": 82,
+  "chunk_counts_by_role": {
+    "unlabelled": 1158,
+    "fit": 9051,
+    "calibration_fit": 365,
+    "selection": 315,
+    "sealed_external_test": 267,
+    "quarantine": 278,
+    "release_audit": 319,
+    "policy_validation": 440,
+    "sealed_test": 1635,
+    "sealed_ood_test": 132,
+    "unknown_policy": 80,
+    "unknown_audit": 217,
+    "sealed_ood_validation_test_reserved": 12,
+    "development_unknown": 178,
+    "external_development": 2583
+  },
+  "hours": 65.95337566137566,
+  "checks": {
+    "full_audio_decode": "2088/2088 passed; 22050-Hz mono, no failures",
+    "all_saraga_per_recording_files_retained": "777/777 audio and sidecars",
+    "all_chunk_masks_order_weights_roles": "passed for all 17030 chunks",
+    "query_export_hides_truth_and_provided_tonic": "passed",
+    "fitting_view": "1450 only; no other roles eligible",
+    "production_book_sources": 0,
+    "focused_tests": "8 passed in 0.10s",
+    "ruff": "passed",
+    "full_checksum_and_database_verification": "passed via build and explicit --verify",
+    "idempotent_rebuild": "passed; same immutable identity, existing version verified and reused"
+  },
+  "limitations": [
+    "Raw audio is linked, not copied; keep original source trees in place and treat links as read-only.",
+    "Provided tonic/pitch are source-derived diagnostic evidence, not gold or mandatory query inputs.",
+    "CNN feature arrays and audio-estimated V4 global Sa are not generated in this dataset packaging pass.",
+    "No textbook PDFs supplied; OCR, page/notation review, musical rule extraction and semantic indexing remain future stages.",
+    "Unknown HF artists and absolute excerpt offsets remain null; no artist-disjoint or continuous-HF-parent claim.",
+    "Unreviewed annotation flags and malformed/out-of-bounds lines are retained in review.jsonl; no automatic gold target creation.",
+    "No model fitting, V3 modification or sealed-set prediction performed."
+  ]
+}
