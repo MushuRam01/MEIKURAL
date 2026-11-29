@@ -2,7 +2,7 @@
 
 A local Hindustani music investigator with a small scratch CNN, source-backed acoustic/geometry tools, one Qwen3-VL-4B serving four logical roles, and an encoder-selectable Studio.
 
-**Optimized training profile `meikural_v4_002` is ready; no full CNN training has run.** The interrupted preparation was reset while preserving four verified assets (177 CNN chunks). The commands below finish fitting/selection preparation before training. There are no trained V4 CNNs or full V4 reference indexes yet. Recognition quality remains unmeasured.
+**D64 is trained and indexed under `meikural_v4_002`.** All 1,586 fitting/selection assets are prepared. The user-launched D64 run stopped after six epochs and its saved model scored only 1/28 correct on grouped development selection; recognition quality is poor. D128/D256/D512/D1024 are prepared for separate user-launched runs. See [individual encoder training and Studio budgets](docs/encoder_training.md).
 
 From the repository root:
 
@@ -10,7 +10,7 @@ From the repository root:
 # Open the interface now: http://127.0.0.1:8769
 .venv/bin/python3 AI_system_v4/run.py
 
-# Fastest useful run: shared preparation → D64 → fitting index → grouped selection metrics.
+# Resume/verify D64, or prepare it if required on another installation.
 .venv/bin/python3 -u AI_system_v4/train.py --resume --embedding-dim 64
 
 # Optional: compare all five dimensions; completed D64 is verified/reused.

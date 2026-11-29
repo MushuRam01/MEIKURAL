@@ -181,7 +181,11 @@ def main():
         "--ablate", type=int, nargs="+", choices=[64, 128, 256, 512, 1024]
     )
     parser.add_argument("--prepare-only", action="store_true")
-    parser.add_argument("--reuse-existing", action="store_true")
+    parser.add_argument(
+        "--reuse-existing",
+        action="store_true",
+        help="Skip music preparation; training still validates all required existing inputs",
+    )
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument(
         "--full-controls",
@@ -191,8 +195,6 @@ def main():
     args = parser.parse_args()
     if args.embedding_dim and args.ablate:
         parser.error("Choose --embedding-dim or --ablate")
-    if args.reuse_existing and not args.prepare_only:
-        parser.error("--reuse-existing is only for preparation-only inspection")
     from scripts.prepare_dataset import writer
 
     campaign = (
@@ -200,6 +202,8 @@ def main():
         / ("smoke_campaign" if args.smoke else "campaign")
         / config()["version"]
     )
+    if args.embedding_dim and not args.prepare_only and not args.smoke:
+        campaign /= f"D{args.embedding_dim}"
     campaign.mkdir(parents=True, exist_ok=True)
     with writer(campaign / ".lock"):
         import torch

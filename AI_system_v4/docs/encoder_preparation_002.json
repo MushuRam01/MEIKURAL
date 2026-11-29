@@ -1,0 +1,40 @@
+{
+  "scope": "read-only existing source/receipt/model/index validation; no extraction, fitting, VLM generation or other encoder launch",
+  "version": "meikural_v4_002",
+  "budget": {
+    "llm": {
+      "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+      "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "context_tokens": 8192,
+      "max_new_tokens": 1536,
+      "max_images": 2
+    },
+    "investigation": {
+      "max_dispatches": 12,
+      "max_tool_calls": 60,
+      "calls_per_task": 8,
+      "json_retries": 2,
+      "wall_seconds": 900
+    },
+    "trajectory_max_chunks": 200
+  },
+  "required_assets_verified": 1586,
+  "fit_assets": 1450,
+  "selection_assets": 136,
+  "fit_parents": 332,
+  "fit_concepts": 61,
+  "D64": {
+    "checkpoint_sha256": "f4141e85fee5fa2f8215eb5fa4a3ef4c7bf66a4ae72007b0cb17d2e3923fb393",
+    "index_sha256": "5e1505d9927c5d5a758351f8146d6e0dc0c323324cde76c18e93aef60aba3193",
+    "training_settings_match": true,
+    "numerical_sources_match": true,
+    "index_performances": 1450,
+    "index_chunks": 9051
+  },
+  "remaining_dimensions": [
+    128,
+    256,
+    512,
+    1024
+  ]
+}

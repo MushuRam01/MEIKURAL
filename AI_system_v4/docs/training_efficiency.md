@@ -1,6 +1,6 @@
 # Faster V4 training — profile 002
 
-The interrupted run was still preparing audio; no V4 CNN checkpoints existed. Its main immediate bottleneck was serial global-Sa and pitch extraction. Full preprocessing and corpus fitting remain user-launched.
+At the optimization pass, the interrupted run was still preparing audio and no V4 CNN checkpoints existed. Its main bottleneck was serial global-Sa and pitch extraction. The user subsequently completed fitting/selection preparation and D64. Current status, increased Studio budgets and independent remaining-encoder launchers are documented in [encoder training](encoder_training.md). The timing and cleanup results below describe the original optimization pass.
 
 ```bash
 cd /home/mushu-cislab/GitHub/MEIKURAL
