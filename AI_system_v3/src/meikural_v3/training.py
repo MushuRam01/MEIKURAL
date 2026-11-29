@@ -106,7 +106,7 @@ def score(model, extractor, groups, device):
     return rows
 
 
-def supervised_contrastive(embeddings, labels, temperature=0.1):
+def supervised_contrastive(embeddings, labels, temperature=0.1, parents=None):
     if len(embeddings) < 2:
         return embeddings.sum() * 0
     similarity = (
@@ -115,12 +115,17 @@ def supervised_contrastive(embeddings, labels, temperature=0.1):
         / temperature
     )
     eye = torch.eye(len(labels), device=labels.device, dtype=torch.bool)
-    positives = (labels[:, None] == labels[None]) & ~eye
-    keep = positives.any(1)
+    allowed = ~eye
+    if parents is not None:
+        allowed = allowed & torch.tensor(
+            [[a != b for b in parents] for a in parents], device=labels.device
+        )
+    positives = (labels[:, None] == labels[None]) & allowed
+    keep = positives.any(1) & ((labels[:, None] != labels[None]) & allowed).any(1)
     if not keep.any():
         return embeddings.sum() * 0
     logp = similarity - torch.logsumexp(
-        similarity.masked_fill(eye, -torch.inf), dim=1, keepdim=True
+        similarity.masked_fill(~allowed, -torch.inf), dim=1, keepdim=True
     )
     return -(logp.masked_fill(~positives, 0).sum(1) / positives.sum(1).clamp_min(1))[
         keep
@@ -203,7 +208,7 @@ def _fit(
             raise ValueError("Previously reviewed learning source changed")
         fit_groups[row["evidence_group"]] = [row]
     selection = role_groups(registry, "selection", selected)
-    if not fit_groups or not selection:
+    if not fit_groups or (not selection and not cfg.get("fixed_epoch_refit")):
         raise ValueError("Disjoint fitting and selection parent groups required")
     labels = sorted({v[0]["label_id"] for v in fit_groups.values()})
     base = Path(target) if target else output(cfg) / "models"
@@ -262,10 +267,53 @@ def _fit(
         np.random.seed(seed)
         torch.manual_seed(seed)
         model = Hierarchy(cfg["perception"], len(labels)).to(device)
+        if cfg.get("warm_start_release"):
+            warm = cfg["warm_start_release"]
+            warm_path = Path(warm["path"])
+            if file_hash(warm_path / "release.json") != warm["release_sha256"]:
+                raise ValueError("Warm-start release changed")
+            manifest = json.loads((warm_path / "release.json").read_text())
+            previous, _ = load(manifest["config"], warm_path)
+            if manifest["labels"] != labels or set(manifest["fit_groups"]) != set(
+                fit_groups
+            ):
+                raise ValueError("Warm-start fitting roster/class map differs")
+            member = manifest["models"][
+                [r["seed"] for r in manifest["models"]].index(seed)
+            ]
+            status = model.load_state_dict(
+                torch.load(member["weights"], weights_only=True, map_location=device),
+                strict=False,
+            )
+            if status.unexpected_keys or any(
+                not key.startswith("frontend.") for key in status.missing_keys
+            ):
+                raise ValueError(
+                    "Warm-start architecture differs beyond the new adapters"
+                )
+            del previous
+        adapter_ids = (
+            {id(p) for p in model.frontend.parameters()}
+            if model.frontend is not None
+            else set()
+        )
+        parameter_groups = [
+            {
+                "params": [p for p in model.parameters() if id(p) not in adapter_ids],
+                "lr": cfg["training"]["head_learning_rate"],
+                "base_lr": cfg["training"]["head_learning_rate"],
+            }
+        ]
+        if adapter_ids:
+            parameter_groups.append(
+                {
+                    "params": list(model.frontend.parameters()),
+                    "lr": cfg["training"]["adapter_learning_rate"],
+                    "base_lr": cfg["training"]["adapter_learning_rate"],
+                }
+            )
         optimizer = torch.optim.AdamW(
-            model.parameters(),
-            lr=cfg["training"]["head_learning_rate"],
-            weight_decay=cfg["training"]["weight_decay"],
+            parameter_groups, weight_decay=cfg["training"]["weight_decay"]
         )
         folder = base / f"seed_{seed}"
         folder.mkdir(exist_ok=True)
@@ -308,21 +356,31 @@ def _fit(
         )
         for epoch in epoch_range:
             model.train()
-            generator = np.random.default_rng(seed + epoch)
-            probabilities = np.asarray(
-                [1 / frequencies[fit_groups[k][0]["label_id"]] for k in keys], float
-            )
-            order = generator.choice(
-                len(keys),
-                len(keys),
-                replace=False,
-                p=probabilities / probabilities.sum(),
-            )
-            losses = []
             width = cfg["train_groups_per_step"]
             effective = cfg["training"]["effective_batch_recording_groups"]
             if effective < width or effective % width:
                 raise ValueError("Effective batch must be a multiple of the microbatch")
+            contrastive_enabled = (
+                cfg["training"]["loss_weights"]["supervised_contrastive"] > 0
+            )
+            if contrastive_enabled:
+                from meikural_v3.sampling import parent_batches
+
+                batches, occurrences = parent_batches(fit_groups, width, seed + epoch)
+                schedule = [key for batch in batches for key in batch]
+                if not any(
+                    len({fit_groups[k][0]["label_id"] for k in batch}) > 1
+                    and len({fit_groups[k][0]["label_id"] for k in batch}) < len(batch)
+                    for batch in batches
+                ):
+                    raise ValueError(
+                        "Contrastive recipe has no independent positive-and-negative batch"
+                    )
+            else:
+                schedule = list(np.random.default_rng(seed + epoch).permutation(keys))
+                occurrences = Counter(schedule)
+            order = [keys.index(key) for key in schedule]
+            losses, contrastive_losses = [], []
             for start in range(0, len(order), width):
                 fraction = (epoch + start / max(len(order), 1)) / count
                 warmup = cfg["training"]["warmup_fraction"]
@@ -334,9 +392,7 @@ def _fit(
                 )
                 if start % effective == 0:
                     for param_group in optimizer.param_groups:
-                        param_group["lr"] = (
-                            cfg["training"]["head_learning_rate"] * multiplier
-                        )
+                        param_group["lr"] = param_group["base_lr"] * multiplier
                     optimizer.zero_grad(set_to_none=True)
                 batch = [fit_groups[keys[i]] for i in order[start : start + width]]
                 cap = cfg["train_assets_per_group"]
@@ -378,6 +434,15 @@ def _fit(
                     label_smoothing=cfg["training"]["label_smoothing"],
                     reduction="none",
                 )
+                values = (
+                    values
+                    * len(order)
+                    / len(keys)
+                    / torch.tensor(
+                        [occurrences[keys[i]] for i in order[start : start + width]],
+                        device=device,
+                    )
+                )
                 if new_mass:
                     replay_weight = torch.tensor(
                         [
@@ -392,10 +457,21 @@ def _fit(
                         device=device,
                     )
                     values = values * replay_weight
-                loss = values.mean()
-                loss = loss + cfg["training"]["loss_weights"][
-                    "supervised_contrastive"
-                ] * supervised_contrastive(embedding, truth)
+                loss = (
+                    values.mean() * cfg["training"]["loss_weights"]["performance_raag"]
+                )
+                contrastive = supervised_contrastive(
+                    embedding,
+                    truth,
+                    cfg["training"]["contrastive_temperature"],
+                    [assets[0]["evidence_group"] for assets in batch],
+                )
+                contrastive_losses.append(float(contrastive.detach()))
+                loss = (
+                    loss
+                    + cfg["training"]["loss_weights"]["supervised_contrastive"]
+                    * contrastive
+                )
                 loss = (
                     loss
                     + torch.stack(
@@ -480,9 +556,17 @@ def _fit(
                 losses.append(float(loss.detach()))
             selected_scores = score(model, extractor, selection, device)
             result = metrics(selected_scores, labels)
-            if result["known_groups"] == 0:
+            if result["known_groups"] == 0 and not cfg.get("fixed_epoch_refit"):
                 raise ValueError("Selection contains no trained identities")
-            key = (result["macro_recall"], result["accuracy"])
+            if cfg.get("fixed_epoch_refit"):
+                result["scope"] = (
+                    "Fixed epochs selected before refit; no selection/calibration/test scoring"
+                )
+            key = (
+                (epoch + 1, epoch + 1)
+                if cfg.get("fixed_epoch_refit")
+                else (result["macro_recall"], result["accuracy"])
+            )
             if key > best:
                 best, stale = key, 0
                 atomic_torch(
@@ -491,7 +575,18 @@ def _fit(
                 )
             else:
                 stale += 1
-            result.update(epoch=epoch + 1, training_loss=float(np.mean(losses)))
+            if contrastive_enabled and not any(v > 0 for v in contrastive_losses):
+                raise ValueError(
+                    "Contrastive term never became positive; refuse a silently inactive recipe"
+                )
+            result.update(
+                epoch=epoch + 1,
+                training_loss=float(np.mean(losses)),
+                contrastive_loss=float(np.mean(contrastive_losses)),
+                contrastive_active_batches=sum(v > 0 for v in contrastive_losses),
+                scheduled_groups=len(order),
+                unique_fit_groups=len(set(schedule)),
+            )
             history.append(result)
             atomic_torch(
                 checkpoint,
@@ -542,6 +637,7 @@ def _fit(
         "source_hashes": sources(),
         "task_support": task_support(annotations, registry),
         "smoke": cfg["smoke"],
+        "limited_experiment": bool(cfg.get("episode_manifest") or cfg["smoke"]),
         "calibration": {
             "temperature": 1.0,
             "status": "not_fitted",

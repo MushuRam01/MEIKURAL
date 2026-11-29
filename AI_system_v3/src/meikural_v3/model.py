@@ -75,6 +75,26 @@ def masked_stem(stem, values, valid):
     return x.transpose(1, 2)
 
 
+def phrase_groups(
+    times, boundary_scores=None, minimum=2.0, maximum=20.0, threshold=0.5
+):
+    if boundary_scores is None:
+        return torch.floor(times / 5).long()
+    clock = times.detach().cpu().tolist()
+    scores = boundary_scores.detach().cpu().tolist()
+    identifiers, group, began = [], 0, clock[0]
+    for i, time in enumerate(clock):
+        if i and (
+            time - began >= maximum
+            or time - clock[i - 1] > 0.1
+            or (time - began >= minimum and scores[i] >= threshold)
+        ):
+            group += 1
+            began = time
+        identifiers.append(group)
+    return torch.tensor(identifiers, device=times.device)
+
+
 class Hierarchy(nn.Module):
     def __init__(self, c, classes):
         super().__init__()
@@ -120,6 +140,11 @@ class Hierarchy(nn.Module):
         self.quality_head = nn.Linear(d, c["quality_outputs"])
         self.known_class_weights = nn.Linear(c["embedding_dim"], classes, bias=False)
         self.cosine_log_scale = nn.Parameter(torch.tensor(math.log(10.0)))
+        self.frontend = None
+        if c.get("mert_lora", {}).get("enabled"):
+            from meikural_v3.adaptation import MERTLoRA
+
+            self.frontend = MERTLoRA(c["mert_lora"])
 
     def window(self, item):
         a, m, r, valid = (item[k] for k in ("acoustic", "melody", "rhythm", "valid"))
@@ -132,6 +157,8 @@ class Hierarchy(nn.Module):
             raise ValueError("Invalid feature dimensions")
         if not valid.any() or not all(torch.isfinite(z).all() for z in (a, m, r)):
             raise ValueError("Insufficient/nonfinite input")
+        if self.frontend is not None:
+            a = self.frontend(item)
         n = a.shape[1]
         audio_mask = valid.repeat_interleave(4, dim=1)
         m = m * audio_mask[:, : m.shape[1], None]
@@ -141,6 +168,14 @@ class Hierarchy(nn.Module):
             self.acoustic_projection(a),
             masked_stem(self.melody_stem, m, audio_mask)[:, :n],
             masked_stem(self.rhythm_stem, r, audio_mask)[:, :n],
+        ]
+        enabled = self.c.get("streams", [True, True, True])
+        if len(enabled) != 3 or not any(enabled):
+            raise ValueError(
+                "At least one of the three musical streams must be enabled"
+            )
+        streams = [
+            z if enabled[i] else torch.zeros_like(z) for i, z in enumerate(streams)
         ]
         reliability = torch.stack(
             [
@@ -152,6 +187,7 @@ class Hierarchy(nn.Module):
             ],
             -1,
         )
+        reliability = reliability * torch.tensor(enabled, device=a.device)
         weight = self.fusion_gate(torch.cat([*streams, reliability], -1)).float()
         weight = torch.softmax(weight.masked_fill(reliability <= 0, -1e4), -1)
         h = (
@@ -198,8 +234,17 @@ class Hierarchy(nn.Module):
         denominator = torch.zeros(len(time), device=w.device).index_add(0, inverse, w)
         h = h / denominator[:, None]
         t = (time.float() + 0.5) / 25
-        # Fixed five-second phrase proposals until independently reviewed boundaries can be fitted.
-        phrase_ids = torch.floor(t / 5).long()
+        boundary_scores = (
+            self.boundary_head(h)[:, 0].sigmoid()
+            if self.c.get("phrase_mode") == "learned_experimental"
+            else None
+        )
+        phrase_ids = phrase_groups(
+            t,
+            boundary_scores,
+            self.c["phrase_min_seconds"],
+            self.c["phrase_max_seconds"],
+        )
         phrases, centres, lengths = [], [], []
         for identifier in torch.unique(phrase_ids, sorted=True):
             selected = phrase_ids == identifier

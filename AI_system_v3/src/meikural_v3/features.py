@@ -147,10 +147,16 @@ class Features:
                 ]
             },
             "audio": cfg["audio"],
+            "encoder_adaptation": cfg["perception"].get("mert_lora"),
             "clock": "nominal_25hz_centres_0.02s_not_verified_receptive_field_centres",
         }
         self.protocol = digest(self.protocol_data)
-        self.folder = self.base / "features" / self.protocol
+        cache = (
+            ROOT / cfg.get("feature_cache_root", str(self.base / "features"))
+        ).resolve()
+        if not cache.is_relative_to((ROOT / "AI_system_v3/artifacts").resolve()):
+            raise ValueError("Feature cache must remain under V3 artifacts")
+        self.folder = cache / self.protocol
         self.folder.mkdir(parents=True, exist_ok=True)
         save_json(self.folder / "protocol.json", self.protocol_data)
 
@@ -222,14 +228,16 @@ class Features:
                 ):
                     raise ValueError("Shared contour provenance mismatch")
             else:
-                contours, contour_meta = extract(
-                    path,
-                    dict(self.melody_cfg, artifact_root=str(self.base / "contours")),
-                    progress,
-                )
+                contour_root = self.folder.parent / "contours"
+                with writer(contour_root / "locks" / (checksum + ".lock")):
+                    contours, contour_meta = extract(
+                        path,
+                        dict(self.melody_cfg, artifact_root=str(contour_root)),
+                        progress,
+                    )
                 shared = (
-                    self.base
-                    / "contours/features"
+                    contour_root
+                    / "features"
                     / self.melody_protocol
                     / (checksum + ".npz")
                 )
@@ -337,6 +345,7 @@ class Features:
                     )
             meta = {
                 "checksum": checksum,
+                "source_path": str(path),
                 "protocol": self.protocol,
                 "duration_s": duration,
                 "payload": str(payload),
@@ -359,7 +368,7 @@ class Features:
         for row in meta["acoustic"]:
             self._load(row["path"], row["sha256"])
 
-    def load(self, receipt, device="cpu", window_limit=None):
+    def load(self, receipt, device="cpu", window_limit=None, audio_path=None):
         meta = json.loads(Path(receipt).read_text())
         if Path(receipt).parent.name != meta["checksum"]:
             raise ValueError("Sequence receipt/content identity mismatch")
@@ -397,6 +406,33 @@ class Features:
                 raise ValueError("Nonfinite sequence input")
             if not valid.any():
                 continue
+            if self.cfg["perception"].get("mert_lora", {}).get("enabled"):
+                from ragsense.audio.segments import segment
+                from ragsense.encoders.mert import prepare_waveform
+
+                encoder_cfg = json.loads(
+                    (
+                        ROOT / self.cfg["perception"]["mert_lora"]["encoder_config"]
+                    ).read_text()
+                )
+                source = Path(audio_path or meta["source_path"])
+                stat = source.stat()
+                signature = (
+                    str(source),
+                    meta["checksum"],
+                    stat.st_size,
+                    stat.st_mtime_ns,
+                )
+                if signature not in self._verified:
+                    if file_hash(source) != meta["checksum"]:
+                        raise ValueError(
+                            "Adaptation waveform changed after feature preparation"
+                        )
+                    self._verified[signature] = True
+                waveform, _ = prepare_waveform(
+                    segment(source, start, end, 24000), 24000, encoder_cfg
+                )
+                values["waveform"] = waveform.astype(np.float32)
             result.append(
                 {
                     **{

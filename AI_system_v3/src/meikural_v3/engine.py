@@ -1,6 +1,7 @@
 """Raw audio, train-only neighbours and typed estimates; unsupported tasks stay unavailable."""
 
 import json
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -32,7 +33,9 @@ class Engine:
         self.models, self.release = ([], None)
         self.calibration = {"temperature": 1.0}
         if (self.base / "COMPLETE").exists():
-            self.models, self.release = load(cfg, self.base)
+            self.models, self.release = load(
+                cfg, self.base, cfg.get("evaluation_device", "cpu")
+            )
             self.registry.labels = list(self.release["labels"])
             self.registry.names.update(self.release["names"])
             calibration_path = self.base / "calibration.json"
@@ -56,6 +59,44 @@ class Engine:
             self.memory_vectors = verified_npz(
                 self.base / "memory.npz", self.memory["payload_sha256"]
             )["embeddings"]
+        self.policy, self.policy_audit = None, None
+        policy_path, audit_path = (
+            self.base / "policy.json",
+            self.base / "policy_audit.json",
+        )
+        if self.release and policy_path.exists():
+            policy = json.loads(policy_path.read_text())
+            detector_path = output(cfg) / "novelty/detector.json"
+            identity = {
+                "release": self.release["identity"],
+                "calibration": digest(self.calibration),
+                "memory": digest(self.memory),
+                "detector": file_hash(detector_path)
+                if detector_path.exists()
+                else None,
+            }
+            if policy["identity"] != identity:
+                raise ValueError("Decision policy dependencies changed")
+            self.policy = policy
+            if audit_path.exists():
+                audit = json.loads(audit_path.read_text())
+                if audit["identity"] != identity or audit["policy_sha256"] != file_hash(
+                    policy_path
+                ):
+                    raise ValueError("Decision audit belongs to another policy")
+                self.policy_audit = audit
+        self.task_audit = None
+        task_audit_path = self.base / "task_audit.json"
+        if self.release and task_audit_path.exists():
+            self.task_audit = json.loads(task_audit_path.read_text())
+            if self.task_audit["release_identity"] != self.release[
+                "identity"
+            ] or self.task_audit["annotation_sha256"] != cfg.get(
+                "reviewed_annotations_sha256"
+            ):
+                raise ValueError(
+                    "Task audit belongs to another release/annotation version"
+                )
         for row in (self.release or {}).get("extra_rows", []):
             if file_hash(row["source_path"]) != row["file_checksum"]:
                 raise ValueError("Learned source changed")
@@ -73,9 +114,18 @@ class Engine:
             "classes": len(self.release["labels"])
             if self.release
             else len(self.registry.labels),
-            "task_support": self.release["task_support"] if self.release else {},
+            "task_support": dict(
+                self.release["task_support"],
+                named_roles_validated=(self.task_audit or {}).get(
+                    "named_roles_validated", {}
+                ),
+            )
+            if self.release
+            else {},
             "llm_enabled": self.cfg["llm_enabled"],
-            "accepted_identity_enabled": False,
+            "accepted_identity_enabled": bool(
+                self.policy_audit and self.policy_audit["acceptance_enabled"]
+            ),
             "registry": self.registry.summary(),
         }
 
@@ -87,7 +137,9 @@ class Engine:
         identity = self.origin(path)
         progress("Preparing aligned evidence")
         receipt = self.features.prepare(path, progress=progress)
-        windows, meta = self.features.load(receipt)
+        windows, meta = self.features.load(
+            receipt, self.cfg.get("evaluation_device", "cpu"), audio_path=path
+        )
         novelty_path = output(self.cfg) / "novelty/detector.json"
         novelty_signature = file_hash(novelty_path) if novelty_path.exists() else None
         identifier = digest(
@@ -99,6 +151,9 @@ class Engine:
                 identity["protected"],
                 digest(self.memory),
                 novelty_signature,
+                digest(self.policy),
+                digest(self.policy_audit),
+                digest(self.task_audit),
             ]
         )[:24]
         release_id = self.release["identity"] if self.release else "not_trained"
@@ -133,7 +188,7 @@ class Engine:
                 "summary": "Model not trained. Acoustic estimates are experimental.",
                 "claims": [],
                 "limitations": [
-                    "No validated section/theka/lehra detectors",
+                    "Task estimates require reviewed supervision and their recorded audit scope",
                     "No validated unknown-raag decision policy",
                     "Nominal encoder timestamps; receptive-field centres unverified",
                 ],
@@ -154,17 +209,19 @@ class Engine:
                 "quality": "automatic",
             }
         )
-        embedding = None
+        embedding, novelty = None, None
         if self.models:
             progress("Scoring hierarchical V3 models")
             with torch.inference_mode():
                 outputs = [model(windows, progress) for model in self.models]
-            logits = np.asarray([r["logits"].numpy() for r in outputs])
+            logits = np.asarray([r["logits"].float().cpu().numpy() for r in outputs])
             scores = softmax(logits.mean(0) / self.calibration["temperature"])
             order = np.argsort(-scores, kind="stable")
-            support = self.registry.summary()["training_parent_support"]
-            for row in self.release.get("extra_rows", []):
-                support[row["label_id"]] = support.get(row["label_id"], 0) + 1
+            support_groups = defaultdict(set)
+            for row in self.registry.rows + self.release.get("extra_rows", []):
+                if row["evidence_group"] in self.release["fit_groups"]:
+                    support_groups[row["label_id"]].add(row["evidence_group"])
+            support = {label: len(parents) for label, parents in support_groups.items()}
             result["ranking"] = [
                 {
                     "concept_id": self.release["labels"][i],
@@ -178,11 +235,13 @@ class Engine:
             result["decision"]["state"] = "known_candidate_unvalidated"
             support_tasks = self.release["task_support"]
             if support_tasks["sections"] or support_tasks["roles"]:
-                times = outputs[0]["time_s"].numpy()
+                times = outputs[0]["time_s"].float().cpu().numpy()
                 section_logits = np.mean(
-                    [r["section_logits"].numpy() for r in outputs], 0
+                    [r["section_logits"].float().cpu().numpy() for r in outputs], 0
                 )
-                role_logits = np.mean([r["role_logits"].numpy() for r in outputs], 0)
+                role_logits = np.mean(
+                    [r["role_logits"].float().cpu().numpy() for r in outputs], 0
+                )
                 for second in np.unique(np.floor(times).astype(int)):
                     keep = (times >= second) & (times < second + 1)
                     span = {
@@ -191,6 +250,20 @@ class Engine:
                     }
                     labels = []
                     if support_tasks["sections"]:
+                        allowed = support_tasks.get(
+                            "trained_section_labels",
+                            self.cfg["perception"]["section_labels"],
+                        )
+                        section_logits[
+                            :,
+                            [
+                                i
+                                for i, label in enumerate(
+                                    self.cfg["perception"]["section_labels"]
+                                )
+                                if label not in allowed
+                            ],
+                        ] = -np.inf
                         labels.append(
                             (
                                 "section",
@@ -203,9 +276,20 @@ class Engine:
                         labels.extend(
                             ("role", label)
                             for i, label in enumerate(
-                                self.cfg["perception"]["role_labels"][:8]
+                                self.cfg["perception"]["role_labels"]
                             )
-                            if role_logits[keep, i].mean() > 0
+                            if label
+                            in support_tasks.get(
+                                "trained_role_labels",
+                                self.cfg["perception"]["role_labels"][:8],
+                            )
+                            and (
+                                label not in ("theka", "lehra")
+                                or (self.task_audit or {})
+                                .get("named_roles_validated", {})
+                                .get(label, False)
+                            )
+                            and role_logits[keep, i].mean() > 0
                         )
                     for axis, label in labels:
                         eid = identifier + ":task:" + str(len(result["segments"]))
@@ -232,7 +316,9 @@ class Engine:
                                 "evidence_ids": [eid],
                             }
                         )
-            embedding = np.mean([r["embedding"].numpy() for r in outputs], 0)
+            embedding = np.mean(
+                [r["embedding"].float().cpu().numpy() for r in outputs], 0
+            )
             embedding /= max(np.linalg.norm(embedding), 1e-12)
             novelty_meta = output(self.cfg) / "novelty/detector.json"
             if self.memory and novelty_signature is not None:
@@ -312,8 +398,13 @@ class Engine:
                     )
                     if len(result["evidence"]) >= 6:
                         break
+            from meikural_v3.policy import decision
+
+            result["decision"] = decision(
+                result["ranking"], novelty, self.policy, self.policy_audit
+            )
             result["explanation"]["summary"] = (
-                f"Leading V3 candidate: {result['ranking'][0]['display_name']}. Identity remains unvalidated."
+                f"Leading V3 candidate: {result['ranking'][0]['display_name']}. Decision: {result['decision']['state']}."
             )
         result["explanation"]["claims"] = [
             {

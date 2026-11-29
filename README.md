@@ -1,6 +1,6 @@
 # MEIKURAL
 
-**V3 is implemented and ready for training:** [V3 guide](AI_system_v3/README.md) · [Training commands](AI_system_v3/docs/training.md) · [Implementation status](AI_system_v3/docs/implementation.md). Start the local V3 Studio with `.venv/bin/python3 AI_system_v3/run.py serve` at **http://127.0.0.1:8767**. Launch full preparation/training/basic evaluation with `bash AI_system_v3/scripts/train.sh`. Only bounded V3 mechanics checks have run; the trained demonstration below remains V2.
+**V3 profile 002 is prepared for training:** [V3 guide](AI_system_v3/README.md) · [Current pipeline and commands](AI_system_v3/docs/pipeline_002.md) · [Verified preparation](AI_system_v3/docs/pipeline_002_summary.json). Start the prepared short pilot with `bash AI_system_v3/scripts/pilot.sh`, or the full core recipe with `bash AI_system_v3/scripts/train.sh`. Local V3 Studio: `.venv/bin/python3 AI_system_v3/run.py serve` at **http://127.0.0.1:8767**. Only bounded V3 training/mechanics checks have run; the trained demonstration below remains V2.
 
 **[Open Raag Studio v2 → http://127.0.0.1:8766](http://127.0.0.1:8766)**
 

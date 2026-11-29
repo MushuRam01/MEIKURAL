@@ -1,6 +1,7 @@
 """Optional independently reviewed task labels; absent annotation never means negative."""
 
 import json
+import math
 from collections import defaultdict
 
 import torch
@@ -21,7 +22,7 @@ def load_annotations(cfg, registry):
         raise ValueError("Reviewed annotations belong to a different registry")
     for row in document["entries"]:
         source = registry.by_id.get(row["inventory_id"])
-        if not source or source["role"] not in ("fit", "selection"):
+        if not source or source["role"] not in ("fit", "selection", "release_audit"):
             raise ValueError("Task annotations cannot reclassify protected data")
         if (
             row.get("reviewed") is not True
@@ -33,6 +34,35 @@ def load_annotations(cfg, registry):
             raise ValueError("Unsupported task")
         if not 0 <= row["start_s"] < row["end_s"]:
             raise ValueError("Invalid reviewed interval")
+        if not math.isfinite(row["end_s"]):
+            raise ValueError("Finite reviewed timing required")
+        labels = (
+            cfg["perception"]["section_labels"]
+            if row["kind"] == "section"
+            else cfg["perception"]["role_labels"]
+            if row["kind"] == "role"
+            else ["phrase", "section"]
+            if row["kind"] == "boundary"
+            else ["beat", "sam", "pulse", "log_tempo", "log_density", "tempo_valid"]
+            if row["kind"] == "rhythm"
+            else [
+                "voicing_reliability",
+                "tonic_consistency",
+                "lead_dominance",
+                "decode_quality",
+                "coverage",
+            ]
+        )
+        if row["label"] not in labels:
+            raise ValueError("Unknown reviewed task label")
+        if row["kind"] != "section":
+            if not math.isfinite(float(row["value"])):
+                raise ValueError("Finite reviewed target required")
+            if (
+                row["label"] not in ("log_tempo", "log_density")
+                and not 0 <= float(row["value"]) <= 1
+            ):
+                raise ValueError("Binary/quality targets must lie in [0,1]")
         grouped[row["inventory_id"]].append(row)
     return grouped
 
@@ -107,9 +137,31 @@ def task_support(annotations, registry):
         if row["role"] == "fit":
             for target in targets:
                 groups[target["kind"]].add(row["evidence_group"])
+    labels = defaultdict(set)
+    positives, negatives = defaultdict(set), defaultdict(set)
+    for identifier, targets in annotations.items():
+        source = registry.by_id[identifier]
+        if source["role"] != "fit":
+            continue
+        for target in targets:
+            if target["kind"] == "section":
+                labels[target["label"]].add(source["evidence_group"])
+            if target["kind"] == "role":
+                pool = positives if target["value"] >= 0.5 else negatives
+                pool[target["label"]].add(source["evidence_group"])
+    section_labels = sorted(
+        label for label, parents in labels.items() if len(parents) >= 2
+    )
+    role_labels = sorted(
+        label
+        for label, parents in positives.items()
+        if len(parents) >= 2 and len(negatives[label]) >= 2
+    )
     return {
-        "sections": len(groups["section"]) >= 2,
-        "roles": len(groups["role"]) >= 2,
+        "sections": len(section_labels) >= 2,
+        "roles": bool(role_labels),
+        "trained_section_labels": section_labels,
+        "trained_role_labels": role_labels,
         "rhythm": len(groups["rhythm"]) >= 2,
         "quality": len(groups["quality"]) >= 2,
         "learned_boundaries": False,

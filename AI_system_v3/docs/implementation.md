@@ -1,6 +1,10 @@
 # Implemented V3 reference profile
 
+This page records the original 001 build. The [002 pipeline guide](pipeline_002.md) and [preparation checks](pipeline_002_summary.json) describe the active corrected implementation. The material contrastive issue below has been fixed in 002; encoder LoRA and the downstream evaluation paths are now implemented, with data/service/validation gates retained.
+
 This is an executable **training-ready research implementation**, not a trained V3 accuracy result. Entry: `.venv/bin/python3 AI_system_v3/run.py`. Runtime: `configs/system.json`. Architecture reference: `configs/design_v0_1.json`. Earlier systems and their frozen scientific artifacts remain unchanged.
+
+The subsequent [readiness audit](readiness_2026-11-29.md) found that the default two-group microbatch makes the contrastive objective identically zero. Correct or explicitly disable that objective in a new profile before the main experiment. The core frozen-encoder path supports a controlled pilot; full intended-pipeline and encoder-fine-tuning readiness are not established.
 
 ## Working components
 

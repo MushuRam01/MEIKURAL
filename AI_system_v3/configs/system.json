@@ -1,6 +1,6 @@
 {
-  "version": "raag_v3_001",
-  "artifact_root": "AI_system_v3/artifacts/raag_v3_001",
+  "version": "raag_v3_002",
+  "artifact_root": "AI_system_v3/artifacts/raag_v3_002",
   "design_config": "AI_system_v3/configs/design_v0_1.json",
   "encoder": "mert",
   "device": "cuda",
@@ -14,7 +14,7 @@
   "maximum_audio_seconds": 7200,
   "reviewed_annotations": null,
   "train_window_limit": 8,
-  "train_groups_per_step": 2,
+  "train_groups_per_step": 4,
   "llm_endpoint": "http://127.0.0.1:8768/v1/chat/completions",
   "llm_enabled": false,
   "port": 8767,
@@ -79,5 +79,9 @@
     ],
     "gradient_checkpointing": true
   },
-  "train_assets_per_group": 2
+  "train_assets_per_group": 2,
+  "role_overlay": "AI_system_v3/configs/roles_002.json",
+  "role_overlay_sha256": "a80fe163cac863cac54276ba48c17eb45de9cc1ea96d110d3202e322c61b1af5",
+  "evaluation_device": "cuda",
+  "feature_cache_root": "AI_system_v3/artifacts/features_v2"
 }

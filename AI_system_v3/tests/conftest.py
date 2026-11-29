@@ -21,6 +21,7 @@ def cfg():
     value.update(
         artifact_root="AI_system_v3/artifacts/test_" + uuid.uuid4().hex,
         device="cpu",
+        evaluation_device="cpu",
         smoke=True,
     )
     yield value

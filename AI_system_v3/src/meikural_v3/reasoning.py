@@ -61,10 +61,42 @@ class Tools:
             start, end = args["start_s"], args["end_s"]
             if not 0 <= start < end <= self.analysis["duration_s"]:
                 raise ValueError("Interval exceeds real audio")
-            if args["refine"] or args["measurement"] not in ("pitch", "tonic"):
+            if args["refine"]:
                 result.update(
                     status="unavailable", error_code="unvalidated_refinement_or_task"
                 )
+            elif args["measurement"] not in ("pitch", "tonic"):
+                requested = args["measurement"]
+                identifiers = {
+                    eid
+                    for row in self.analysis["segments"]
+                    if row["span"]["start_s"] < end and row["span"]["end_s"] > start
+                    for eid in row["evidence_ids"]
+                }
+                evidence = [
+                    row
+                    for row in self.analysis["evidence"]
+                    if (requested == "activity" and row["id"] in identifiers)
+                    or (requested == "novelty" and row["units"] == "novelty_ranking")
+                ]
+                if evidence:
+                    evidence = [
+                        evidence[i]
+                        for i in np.linspace(
+                            0, len(evidence) - 1, min(12, len(evidence))
+                        ).astype(int)
+                    ]
+                    result["evidence"] = evidence
+                    result["data"] = {
+                        "span": {"start_s": start, "end_s": end},
+                        "measurement": requested,
+                        "evidence_ids": [row["id"] for row in evidence],
+                        "refinement_performed": False,
+                    }
+                else:
+                    result.update(
+                        status="unavailable", error_code="task_evidence_unavailable"
+                    )
             else:
                 private = self.engine.saved(self.analysis["analysis_id"], private=True)
                 receipt = json.loads(Path(private["receipt"]).read_text())

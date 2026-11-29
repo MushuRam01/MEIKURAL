@@ -123,13 +123,17 @@ def train_novelty(cfg):
         )
         folder = base / f"fold_{fold}"
         fit(episode_cfg, selected=selected, target=folder, resume=True)
-        models, release = load(episode_cfg, folder)
+        models, release = load(episode_cfg, folder, cfg.get("evaluation_device", "cpu"))
         support_groups = role_groups(registry, "fit", support)
-        references = ensemble_scores(models, extractor, support_groups)
+        references = ensemble_scores(
+            models, extractor, support_groups, cfg.get("evaluation_device", "cpu")
+        )
         for rows in queries:
             group = rows[0]["evidence_group"]
             assert group not in release["fit_groups"]
-            result = ensemble_scores(models, extractor, {group: rows})[0]
+            result = ensemble_scores(
+                models, extractor, {group: rows}, cfg.get("evaluation_device", "cpu")
+            )[0]
             is_novel = result["truth"] in withheld
             if is_novel and result["truth"] in release["labels"]:
                 raise ValueError("Novel query identity entered episode fitting")

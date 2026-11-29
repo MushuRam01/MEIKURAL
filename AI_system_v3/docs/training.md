@@ -1,5 +1,7 @@
 # Prepare and train V3
 
+This is the historical 001 guide. Use the [002 pipeline guide](pipeline_002.md) for the corrected sampler, already prepared pilot, new roles, external evaluator, real LoRA and downstream commands. The 001 settings remain available as `configs/system_001.json`; do not launch the old two-group contrastive recipe.
+
 The runnable profile is `configs/system.json`, version `raag_v3_001`. It uses the existing pinned frozen MERT encoder and the corrected combined-development registry. The design JSON remains a separate architectural reference. Full preparation/training has **not** been launched as part of the build; only bounded mechanics runs were performed.
 
 Run from the populated project workspace: the raw corpus and frozen V1/V2 registries, encoder caches and melody contours are ignored local dependencies, not files shipped by Git. A fresh checkout needs those existing sources in place. The audit refuses missing or changed provenance rather than silently reconstructing a different experiment.

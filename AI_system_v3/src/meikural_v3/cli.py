@@ -91,6 +91,43 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("audit")
     sub.add_parser("status")
+    sub.add_parser("preflight")
+    p = sub.add_parser("plan-lora")
+    p.add_argument("--from-release")
+    sub.add_parser("plan-ablations")
+    p = sub.add_parser("plan-refit")
+    p.add_argument("--from-release", required=True)
+    p.add_argument("--replacement-config", required=True)
+    p = sub.add_parser("plan-pilot")
+    p.add_argument("--prepare", action="store_true")
+    p = sub.add_parser("pipeline")
+    p.add_argument(
+        "--stage",
+        choices=["core", "external", "open-world", "tasks", "llm", "all"],
+        default="core",
+    )
+    p.add_argument("--execute", action="store_true")
+    p = sub.add_parser("audit-external")
+    p.add_argument("--source-config", required=True)
+    p = sub.add_parser("freeze-handpicked")
+    p.add_argument("--source-config")
+    p = sub.add_parser("evaluate-handpicked")
+    p.add_argument("--source-config")
+    mode = p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--all", action="store_true")
+    mode.add_argument("--limit", type=int)
+    sub.add_parser("fit-policy")
+    p = sub.add_parser("evaluate-open-world")
+    p.add_argument("--audit", action="store_true")
+    p = sub.add_parser("evaluate-controls")
+    p.add_argument("--all", action="store_true", required=True)
+    sub.add_parser("annotation-worklist")
+    p = sub.add_parser("evaluate-tasks")
+    p.add_argument(
+        "--role", choices=["selection", "release_audit"], default="selection"
+    )
+    p = sub.add_parser("evaluate-llm")
+    p.add_argument("--all", action="store_true", required=True)
     p = sub.add_parser("prepare")
     mode = p.add_mutually_exclusive_group(required=True)
     mode.add_argument("--all", action="store_true")
@@ -128,7 +165,64 @@ def main():
     p.add_argument("--llm", action="store_true")
     args = parser.parse_args()
     cfg = config(args.config)
-    if args.command == "audit":
+    if args.command == "plan-refit":
+        from meikural_v3.planning import plan_refit
+
+        result = plan_refit(cfg, args.from_release, args.replacement_config)
+    elif args.command in ("plan-lora", "plan-ablations"):
+        from meikural_v3.planning import plan_ablations, plan_lora
+
+        result = (
+            plan_lora(cfg, args.from_release)
+            if args.command == "plan-lora"
+            else plan_ablations(cfg)
+        )
+    elif args.command in ("plan-pilot", "preflight", "pipeline"):
+        from meikural_v3.planning import pilot_plan, pipeline, preflight
+
+        if args.command == "plan-pilot":
+            result = pilot_plan(cfg, args.prepare)
+        elif args.command == "preflight":
+            result = preflight(cfg)
+        else:
+            result = pipeline(args.config, args.stage, args.execute)
+    elif args.command == "audit-external":
+        from meikural_v3.external import audit_external
+
+        result = audit_external(args.source_config)
+    elif args.command in ("freeze-handpicked", "evaluate-handpicked"):
+        from meikural_v3.external import evaluate_handpicked, freeze_handpicked
+
+        result = (
+            freeze_handpicked(cfg, args.source_config)
+            if args.command == "freeze-handpicked"
+            else evaluate_handpicked(cfg, args.limit, source_config=args.source_config)
+        )
+    elif args.command in ("fit-policy", "evaluate-open-world"):
+        from meikural_v3.policy import evaluate_open_world, fit_policy
+
+        result = (
+            fit_policy(cfg)
+            if args.command == "fit-policy"
+            else evaluate_open_world(cfg, args.audit)
+        )
+    elif args.command == "evaluate-controls":
+        from meikural_v3.controls import evaluate_controls
+
+        result = evaluate_controls(cfg)
+    elif args.command in ("annotation-worklist", "evaluate-tasks"):
+        from meikural_v3.task_evaluation import annotation_worklist, evaluate_tasks
+
+        result = (
+            annotation_worklist(cfg)
+            if args.command == "annotation-worklist"
+            else evaluate_tasks(cfg, args.role)
+        )
+    elif args.command == "evaluate-llm":
+        from meikural_v3.llm_evaluation import evaluate_llm
+
+        result = evaluate_llm(cfg)
+    elif args.command == "audit":
         from meikural_v3.data import audit
 
         result = audit(cfg)

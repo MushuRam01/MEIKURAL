@@ -163,7 +163,12 @@ class Ledger:
             raise PermissionError(
                 "Explicit consolidation authorisation, reviewer and opt-in required"
             )
-        if not self.engine.release or self.engine.release["smoke"]:
+        if (
+            not self.engine.release
+            or self.engine.release["smoke"]
+            or self.engine.release.get("limited_experiment")
+            or self.cfg.get("fixed_epoch_refit")
+        ):
             raise ValueError("A complete non-smoke base release is required")
         self.engine.registry.assert_external_stable()
         if not ids or len(set(ids)) != len(ids):

@@ -11,6 +11,8 @@ from meikural_v3.model import Hierarchy
 def test_real_numeric_fit_reload_and_eval(cfg, item, monkeypatch):
     from meikural_v3 import evaluation, training
 
+    cfg["training"] = copy.deepcopy(cfg["training"])
+    cfg["training"]["loss_weights"]["supervised_contrastive"] = 0
     cfg["perception"] = dict(
         cfg["perception"], d_model=24, ffn_dim=96, local_layers=1, performance_layers=1
     )
@@ -71,6 +73,16 @@ def test_real_numeric_fit_reload_and_eval(cfg, item, monkeypatch):
         teacher={"config": cfg, "path": str(output(cfg) / "models")},
     )
     assert trained["models"][0]["parameters"] == release["models"][0]["parameters"]
+    refit_cfg = dict(cfg, fixed_epoch_refit=True)
+    refit = training.fit(
+        refit_cfg,
+        selected=[r for r in rows if r["role"] == "fit"],
+        target=output(cfg) / "fixed_refit",
+        epochs=2,
+        seeds=[2026],
+    )
+    assert refit["selection_groups"] == []
+    assert refit["models"][0]["selection"]["accuracy"] is None
     weights = Path(reloaded["models"][0]["weights"])
     weights.write_bytes(weights.read_bytes() + b"corruption")
     with pytest.raises(ValueError, match="checksum"):

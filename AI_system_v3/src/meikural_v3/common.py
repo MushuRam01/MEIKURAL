@@ -25,9 +25,23 @@ def config(path=None):
         )
     if cfg["encoder"] != "mert":
         raise ValueError("This admitted profile requires the pinned MERT encoder")
-    if cfg["training"]["adapter_trial"]["enabled_initially"]:
+    if cfg["training"]["adapter_trial"]["enabled_initially"] and not cfg[
+        "perception"
+    ].get("mert_lora", {}).get("enabled"):
         raise ValueError(
             "Encoder adapters require a separately admitted implementation/profile"
+        )
+    if cfg["perception"].get("phrase_mode", "fixed") not in (
+        "fixed",
+        "learned_experimental",
+    ):
+        raise ValueError("Unknown phrase segmentation mode")
+    if (
+        cfg["perception"].get("phrase_mode") == "learned_experimental"
+        and not cfg["reviewed_annotations"]
+    ):
+        raise ValueError(
+            "Learned phrase experiments require reviewed boundary supervision"
         )
     return cfg
 
@@ -50,6 +64,16 @@ def packages():
 def sources():
     paths = sorted((ROOT / "AI_system_v3/src/meikural_v3").glob("*.py"))
     return {str(p.relative_to(ROOT)): file_hash(p) for p in paths}
+
+
+def freeze_json(path, value):
+    path = Path(path)
+    value = json.loads(json.dumps(value, allow_nan=False))
+    with writer(path.with_suffix(path.suffix + ".lock")):
+        if path.exists() and json.loads(path.read_text()) != value:
+            raise ValueError("Frozen artifact differs; use a new version: " + str(path))
+        save_json(path, value)
+    return value
 
 
 @contextmanager

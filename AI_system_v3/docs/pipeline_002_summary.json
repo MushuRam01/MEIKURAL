@@ -1,0 +1,187 @@
+{
+  "date": "2026-11-29",
+  "profile": "raag_v3_002",
+  "status": "prepared_for_controlled_training",
+  "full_neural_campaign_started": false,
+  "three_epoch_pilot_started": false,
+  "pilot_prepared": true,
+  "pilot": {
+    "version": "raag_v3_002_pilot",
+    "feature_receipts_present": 206,
+    "feature_receipts_needed": 206,
+    "full_preparation_complete": true,
+    "contrastive_batches": 6
+  },
+  "pilot_groups": {
+    "selection": 6,
+    "calibration_fit": 6,
+    "policy_validation": 2,
+    "fit": 18,
+    "development_unknown": 2,
+    "unknown_audit": 2,
+    "unknown_policy": 2,
+    "release_audit": 2
+  },
+  "pilot_classes": 6,
+  "main_group_roles": {
+    "fit": 332,
+    "selection": 28,
+    "calibration_fit": 10,
+    "policy_validation": 10,
+    "development_unknown": 7,
+    "unknown_audit": 7,
+    "unknown_policy": 7,
+    "release_audit": 9
+  },
+  "main_full_preparation_complete": false,
+  "tests": {
+    "passed": 114,
+    "failed": 0,
+    "elapsed_seconds": 7.28,
+    "command": ".venv/bin/python3 -m pytest -q AI_system_v3/tests AI_system_v2/tests AI_system/tests"
+  },
+  "runtime_checks": {
+    "status": "passed",
+    "scope": "Bounded mechanics only; no full V3 accuracy",
+    "smoke_version": "smoke_1795944751757670007",
+    "contrastive_loss": 1.1114506721496582,
+    "contrastive_active_batches": 1,
+    "smoke_fit_groups": 4,
+    "smoke_selection_groups": 2,
+    "smoke_top1_mechanics_only": 0.5,
+    "schema_valid": true,
+    "raw_cached_logits_equal": true,
+    "live_http_host_token_upload_jobs_export_contour_playback_reference_questions": true,
+    "fitted_parent_support_exact": true,
+    "canonical_scoring_device": "cuda",
+    "external_runner": {
+      "groups": 1,
+      "known_groups": 0,
+      "unknown_groups": 1,
+      "candidate_count": 2,
+      "smoke_model": true,
+      "limited_training": true,
+      "limited": true,
+      "learning_allowed": false
+    },
+    "pilot_preflight": {
+      "version": "raag_v3_002_pilot",
+      "registry": {
+        "version": "raag_v3_002_pilot",
+        "identity": "80e82d3f179bda6174773316f9d5d48d4a6f5fd39b3ad0093c24135aa0d4d74a",
+        "assets": 206,
+        "classes": 6,
+        "roles": {
+          "selection": 30,
+          "calibration_fit": 26,
+          "policy_validation": 10,
+          "fit": 90,
+          "development_unknown": 10,
+          "unknown_audit": 15,
+          "unknown_policy": 15,
+          "release_audit": 10
+        },
+        "group_roles": {
+          "selection": 6,
+          "calibration_fit": 6,
+          "policy_validation": 2,
+          "fit": 18,
+          "development_unknown": 2,
+          "unknown_audit": 2,
+          "unknown_policy": 2,
+          "release_audit": 2
+        },
+        "training_parent_support": {
+          "a99e07d5-20a0-467b-8dcd-aa5a095177fd": 3,
+          "62b79291-73b0-4c77-a353-0f8bc6ed8362": 3,
+          "179a85b3-ab72-4316-96e5-4e9e408639d7": 3,
+          "64e5fb9e-5569-4e80-8e6c-f543af9469c7": 3,
+          "46997b02-f09c-4969-8138-4e1861f61967": 3,
+          "hf:Shivranjani": 3
+        },
+        "policy_validation_groups": 2,
+        "release_audit_groups": 2,
+        "limitations": [
+          "Combined exploratory profile; HF artists unresolved",
+          "Policy/audit roles are sparse development evidence, not universal acceptance support",
+          "Original final/OOD and handpicked sources remain nonlearning"
+        ]
+      },
+      "contrastive_batches": 6,
+      "feature_receipts_present": 206,
+      "feature_receipts_needed": 206,
+      "full_preparation_complete": true,
+      "reviewed_tasks": false,
+      "encoder_mode": "frozen",
+      "core_preflight": "passed",
+      "limitations": [
+        "Preflight is not training, full cache validation, accuracy or musical validation"
+      ]
+    },
+    "pilot_prototype_control": {
+      "scope": "Six-class pilot selection only",
+      "top1": 0.16666666666666666,
+      "top3": 0.3333333333333333,
+      "known_groups": 6
+    },
+    "lora_training_smoke": {
+      "version": "smoke_1795944766597136590",
+      "parameters": 18764014,
+      "fit_groups": 4,
+      "selection_groups": 2,
+      "schema_valid": true,
+      "accepted_identity": null
+    },
+    "lora_numeric_probe": {
+      "status": "passed",
+      "version": "lora_check_1795943642509091656",
+      "scope": "Actual pinned MERT CUDA LoRA on two seconds derived from fitting audio; squared-logit numerical objective, no musical label or accuracy",
+      "duration_s": 2,
+      "trainable_custom_plus_adapter_parameters": 18779118,
+      "adapter_parameters": 131072,
+      "base_gradients_absent": true,
+      "adapter_gradients_finite_and_nonzero": true,
+      "base_weights_excluded_from_saved_state": true,
+      "reload_logits_equal": true,
+      "rotary_cache_precision": "float32",
+      "elapsed_seconds": 4.349593523002113
+    }
+  },
+  "default_microbatch_resource_probe": {
+    "status": "passed",
+    "scope": "Synthetic full-size corrected default microbatch, not musical accuracy or epoch throughput",
+    "groups": 4,
+    "assets_per_group": 2,
+    "contexts_per_asset": 8,
+    "extra_consistency_contexts": 8,
+    "tokens_per_context": 750,
+    "contrastive_loss": 1.098611831665039,
+    "finite_gradients": true,
+    "peak_allocated_GiB": 2.1020593643188477,
+    "peak_reserved_GiB": 2.125,
+    "elapsed_seconds": 2.4422781500034034
+  },
+  "publication_checks": {
+    "ruff": "passed; 48 files already formatted",
+    "pip_check": "No broken requirements found",
+    "shell_syntax": "all four launchers passed",
+    "javascript_syntax": "passed",
+    "design_consistency": "15 JSON files, 88 local links, 3 schema/example pairs, 6 negative cases, 6 source/SVG renders, exact parameter count",
+    "git_whitespace": "passed"
+  },
+  "pending_inputs_and_validation": [
+    "Independently reviewed musical task and pitch/Sa references",
+    "Actual local Qwen service on suitable hardware and human grounding review",
+    "New separately handpicked audited test for fixed-epoch source refit",
+    "Full preparation and neural pilot/main/novelty campaigns",
+    "Real reviewed learning/retention experiment",
+    "No deployable accuracy or universal unknown claim"
+  ],
+  "data_policy": "Current source fit/validation protection preserved. Future source-development refit requires a separately versioned pinned replacement-test audit, overlap exclusion and fixed preselected epochs. Original final/OOD and old handpicked audio remain nonlearning.",
+  "actual_stage_journal_check": {
+    "stage": "tasks",
+    "state": "completed_with_unavailable_capabilities",
+    "unavailable_commands": 2,
+    "neural_training_started": false
+  }
+}

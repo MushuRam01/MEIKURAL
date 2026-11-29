@@ -83,6 +83,93 @@ class Registry:
                     discovery_memory=False,
                 )
             )
+        if cfg.get("role_overlay"):
+            path = ROOT / cfg["role_overlay"]
+            if file_hash(path) != cfg["role_overlay_sha256"]:
+                raise ValueError("Role overlay checksum changed")
+            overlay = json.loads(path.read_text())
+            if (
+                cfg.get("fixed_epoch_refit")
+                and overlay.get("scope") != "fixed_epoch_source_refit"
+            ):
+                raise ValueError(
+                    "Fixed refitting requires its explicit role-reclassification snapshot"
+                )
+            if overlay["base_registry_identity"] != digest(self.rows):
+                raise ValueError("Role overlay belongs to another source snapshot")
+            transitions = {
+                "calibration_fit": {
+                    "calibration_fit",
+                    "policy_validation",
+                    "release_audit",
+                },
+                "development_unknown": {
+                    "development_unknown",
+                    "unknown_policy",
+                    "unknown_audit",
+                },
+            }
+            replacement = None
+            if overlay.get("scope") == "fixed_epoch_source_refit":
+                if not cfg.get("fixed_epoch_refit") or not cfg.get("replacement_test"):
+                    raise ValueError(
+                        "Refitting development roles requires a pinned replacement test audit"
+                    )
+                from ragsense.evaluation.handpicked import protected_config
+
+                replacement = cfg["replacement_test"]
+                if (
+                    file_hash(ROOT / replacement["config"])
+                    != replacement["config_sha256"]
+                    or file_hash(ROOT / replacement["protection"])
+                    != replacement["protection_sha256"]
+                ):
+                    raise ValueError("Replacement-test audit changed")
+                _, _, replacement_protection = protected_config(
+                    json.loads((ROOT / replacement["config"]).read_text())
+                )
+                if not set(replacement_protection["excluded_evidence_groups"]) <= set(
+                    overlay["exclude_groups"]
+                ):
+                    raise ValueError(
+                        "Refit overlay omitted replacement-test overlap components"
+                    )
+                transitions = {
+                    role: {"fit"}
+                    for role in ("selection", "calibration_fit", "development_unknown")
+                }
+            if not set(overlay["assignments"]) <= set(groups):
+                raise ValueError("Unknown role-overlay parent")
+            for row in self.rows:
+                role = overlay["assignments"].get(row["evidence_group"], row["role"])
+                if role != row["role"] and role not in transitions.get(
+                    row["role"], set()
+                ):
+                    raise ValueError(
+                        "Role overlay cannot promote protected data to fitting"
+                    )
+                row.update(role=role, fit=role == "fit", reference_memory=role == "fit")
+            if replacement:
+                excluded = set(overlay["exclude_groups"])
+                self.rows = [
+                    r
+                    for r in self.rows
+                    if r["evidence_group"] not in excluded
+                    and self.catalog.records[r["inventory_id"]]["leakage_group"]
+                    not in excluded
+                ]
+        self.full_identity = digest(self.rows)
+        if cfg.get("episode_manifest"):
+            path = ROOT / cfg["episode_manifest"]
+            if file_hash(path) != cfg["episode_manifest_sha256"]:
+                raise ValueError("Episode manifest changed")
+            episode = json.loads(path.read_text())
+            if episode["registry_identity"] != self.full_identity:
+                raise ValueError("Episode belongs to another registry")
+            selected = set(episode["inventory_ids"])
+            if not selected or not selected <= {r["inventory_id"] for r in self.rows}:
+                raise ValueError("Episode has unknown/empty source roster")
+            self.rows = [row for row in self.rows if row["inventory_id"] in selected]
         self.by_id = {r["inventory_id"]: r for r in self.rows}
         self.labels = sorted({r["label_id"] for r in self.rows if r["role"] == "fit"})
         self.names = {r["label_id"]: r["label"] for r in self.rows}
@@ -93,6 +180,24 @@ class Registry:
         self.external = json.loads(
             (ROOT / self.external_cfg["output_root"] / "protection.json").read_text()
         )
+        self.evaluation_external = self.external
+        self.replacement_cfg = None
+        if cfg.get("replacement_test"):
+            pinned = cfg["replacement_test"]
+            self.replacement_cfg = json.loads((ROOT / pinned["config"]).read_text())
+            self.replacement_external = json.loads(
+                (ROOT / pinned["protection"]).read_text()
+            )
+            if {r["file_checksum"] for r in self.external["assets"]} & {
+                r["file_checksum"] for r in self.replacement_external["assets"]
+            }:
+                raise ValueError(
+                    "Replacement test contains an already exposed handpicked recording"
+                )
+            self.external = dict(
+                self.external,
+                assets=self.external["assets"] + self.replacement_external["assets"],
+            )
         self.by_checksum = defaultdict(list)
         for row in self.catalog.records.values():
             self.by_checksum[row["file_checksum"]].append(row)
@@ -106,6 +211,10 @@ class Registry:
         ]
         protected = (
             path.is_relative_to((ROOT / self.external_cfg["root"]).resolve())
+            or bool(
+                self.replacement_cfg
+                and path.is_relative_to((ROOT / self.replacement_cfg["root"]).resolve())
+            )
             or bool(external)
             or any(
                 r["combined_split"] != "train"
@@ -145,17 +254,26 @@ class Registry:
             "roles": dict(Counter(r["role"] for r in self.rows)),
             "group_roles": dict(Counter(groups.values())),
             "training_parent_support": {k: len(v) for k, v in support.items()},
-            "policy_validation_groups": 0,
-            "release_audit_groups": 0,
+            "policy_validation_groups": sum(
+                v == "policy_validation" for v in groups.values()
+            ),
+            "release_audit_groups": sum(v == "release_audit" for v in groups.values()),
             "limitations": [
                 "Combined exploratory profile; HF artists unresolved",
-                "No independent policy/release-audit support; supported identity disabled",
+                "Policy/audit roles are sparse development evidence, not universal acceptance support",
                 "Original final/OOD and handpicked sources remain nonlearning",
             ],
         }
 
     def assert_external_stable(self):
         from ragsense.evaluation.handpicked import external_files_identity
+
+        if (
+            self.replacement_cfg
+            and external_files_identity(self.replacement_cfg)
+            != self.replacement_external["external_listing_sha256"]
+        ):
+            raise ValueError("Replacement external listing drift")
 
         if (
             external_files_identity(self.external_cfg)

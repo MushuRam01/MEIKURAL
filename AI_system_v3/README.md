@@ -4,6 +4,8 @@ V3 is designed as an **open-world musical analysis and learning system**: recogn
 
 **Status: experimental implementation, ready for training, 29 November 2026.** The executable reference profile uses frozen MERT sequences, the hierarchical V3 model, basic development evaluation, read-only LLM tools and reversible reviewed learning. Full V3 preparation/training has not been launched. Bounded CUDA smoke runs verify mechanics; they do not establish V3 recognition accuracy. The original architecture and research targets remain below as the design reference.
 
+**Active profile: `raag_v3_002`.** The contrastive recipe is corrected, the six-concept/one-seed pilot has its 206 asset features prepared, and external evaluation, novelty/policy audit, reviewed-task metrics, actual-service LLM checks and optional real MERT LoRA paths are wired. Start with the [current pipeline guide](docs/pipeline_002.md) and [verified preparation summary](docs/pipeline_002_summary.json). The three-epoch pilot and full campaign are not yet run.
+
 ## Run and train
 
 From repository root:
@@ -20,6 +22,12 @@ Launch complete preparation, resumable fitting and basic evaluation when ready:
 
 ```bash
 bash AI_system_v3/scripts/train.sh
+```
+
+For the prepared short pilot first:
+
+```bash
+bash AI_system_v3/scripts/pilot.sh
 ```
 
 Read [the training guide](docs/training.md), [actual implementation and remaining gates](docs/implementation.md), and [recorded basic checks](docs/run_summary.json). Runtime settings are [configs/system.json](configs/system.json). Additional-source access, independent pitch/section/role references and accepted-identity calibration remain gates; unavailable tasks are not fabricated. The optional Qwen3-32B service needs separately provisioned hardware and an isolated serving environment.

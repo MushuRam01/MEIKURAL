@@ -1,6 +1,7 @@
 """Basic group-level development evaluation, with sealed final roles inaccessible."""
 
 import json
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -45,7 +46,7 @@ def ensemble_scores(models, extractor, groups, device="cpu"):
 def evaluate(cfg, role="selection", base=None, selected=None, limit=None):
     if role not in ROLES:
         raise ValueError("Only explicit development roles may be evaluated")
-    models, release = load(cfg, base)
+    models, release = load(cfg, base, cfg.get("evaluation_device", "cpu"))
     registry = Registry(cfg)
     extractor = Features(cfg, registry)
     if (
@@ -61,7 +62,14 @@ def evaluate(cfg, role="selection", base=None, selected=None, limit=None):
     successes, failures = [], []
     for group, rows in groups.items():
         try:
-            successes.extend(ensemble_scores(models, extractor, {group: rows}))
+            successes.extend(
+                ensemble_scores(
+                    models,
+                    extractor,
+                    {group: rows},
+                    cfg.get("evaluation_device", "cpu"),
+                )
+            )
         except (ValueError, OSError, RuntimeError) as error:
             failures.append(
                 {"group": group, "truth": rows[0]["label_id"], "error": str(error)}
@@ -84,7 +92,11 @@ def evaluate(cfg, role="selection", base=None, selected=None, limit=None):
                 "logits" in row
                 and labels[int(np.argmax(row["logits"]))] == row["truth"]
             )
+    from meikural_v3.external import classification_report
+
+    ranking_report = classification_report(successes, labels, failures)
     report = {
+        **ranking_report,
         "role": role,
         "smoke": cfg["smoke"],
         "limited": limit is not None or selected is not None,
@@ -98,6 +110,9 @@ def evaluate(cfg, role="selection", base=None, selected=None, limit=None):
         else None,
         "failures": failures,
         "rows": successes,
+        "prediction_counts": dict(
+            Counter(labels[int(np.argmax(r["logits"]))] for r in successes)
+        ),
         "accepted_identities": 0,
         "novelty_status": "no_cross_fitted_detector_or_policy_thresholds",
         "identity": digest([release["identity"], role, sorted(groups)]),
@@ -120,7 +135,7 @@ def evaluate(cfg, role="selection", base=None, selected=None, limit=None):
 
 
 def build_memory(cfg, base=None, selected=None):
-    models, release = load(cfg, base)
+    models, release = load(cfg, base, cfg.get("evaluation_device", "cpu"))
     registry = Registry(cfg)
     extractor = Features(cfg, registry)
     groups = role_groups(registry, "fit", selected)
@@ -128,7 +143,9 @@ def build_memory(cfg, base=None, selected=None):
         groups[row["evidence_group"]] = [row]
     if set(groups) != set(release["fit_groups"]):
         raise ValueError("Training memory requires complete fitted-group coverage")
-    rows = ensemble_scores(models, extractor, groups)
+    rows = ensemble_scores(
+        models, extractor, groups, cfg.get("evaluation_device", "cpu")
+    )
     folder = Path(base) if base else output(cfg) / "models"
     destination = folder / "memory.npz"
     metadata = folder / "memory.json"
@@ -162,12 +179,17 @@ def build_memory(cfg, base=None, selected=None):
 
 
 def calibrate(cfg, base=None):
-    models, release = load(cfg, base)
+    models, release = load(cfg, base, cfg.get("evaluation_device", "cpu"))
     if cfg["smoke"]:
         raise ValueError("Smoke releases cannot acquire deployment calibration")
     registry = Registry(cfg)
     extractor = Features(cfg, registry)
-    rows = ensemble_scores(models, extractor, role_groups(registry, "calibration_fit"))
+    rows = ensemble_scores(
+        models,
+        extractor,
+        role_groups(registry, "calibration_fit"),
+        cfg.get("evaluation_device", "cpu"),
+    )
     known = [r for r in rows if r["truth"] in release["labels"]]
     result = calibration_record(
         np.asarray([r["logits"] for r in known]),
