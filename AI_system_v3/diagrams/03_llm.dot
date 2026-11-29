@@ -9,7 +9,7 @@ digraph G {
  llm [label="Qwen3-4B coordinator (local NF4, pinned)\n8K context; 8 rounds / 16 calls\nEvidence tools; no model/registry writes",fillcolor="#efe6ff"];
  validate [label="Tool-call guard\nSchema / scope / interval / budget / release checks",fillcolor="#fff1d5"];
  tools [label="Read-only musical tools\nInspect interval; compare candidates; retrieve examples/theory\nGeometry / PCA / STFT; review question; get decision"];
- perception [label="Bounded targeted measurement\n≤120 unique audio seconds; complete timeline retained"];
+ perception [label="Bounded targeted measurement\n≤60 seconds per spectral inspection; timeline retained"];
  service [label="Evidence service + reviewed knowledge\nPositive evidence, counterevidence, provenance"];
  policy [label="Deterministic decision recomputation\nFrozen adaptive policy is calibrated end to end"];
  draft [label="Structured answer\nTyped claims + IDs + spans + quantities + uncertainty"];

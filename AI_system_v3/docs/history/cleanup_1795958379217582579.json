@@ -1,0 +1,147 @@
+{
+  "runs": [
+    {
+      "name": "check_final_runtime.py",
+      "kind": "file",
+      "bytes": 4737,
+      "files": 1
+    },
+    {
+      "name": "delivery_002_checks.json",
+      "kind": "file",
+      "bytes": 3290,
+      "files": 1
+    },
+    {
+      "name": "delivery_002_checks.log",
+      "kind": "file",
+      "bytes": 5314,
+      "files": 1
+    },
+    {
+      "name": "delivery_002_final.json",
+      "kind": "file",
+      "bytes": 3520,
+      "files": 1
+    },
+    {
+      "name": "delivery_002_final.log",
+      "kind": "file",
+      "bytes": 5787,
+      "files": 1
+    },
+    {
+      "name": "delivery_002_frozen_source.log",
+      "kind": "file",
+      "bytes": 5787,
+      "files": 1
+    },
+    {
+      "name": "delivery_audit.json",
+      "kind": "file",
+      "bytes": 3163,
+      "files": 1
+    },
+    {
+      "name": "pipeline_002_plan.json",
+      "kind": "file",
+      "bytes": 4608,
+      "files": 1
+    },
+    {
+      "name": "preflight_002_final.json",
+      "kind": "file",
+      "bytes": 3949,
+      "files": 1
+    },
+    {
+      "name": "readiness.json",
+      "kind": "file",
+      "bytes": 3532,
+      "files": 1
+    },
+    {
+      "name": "resource_002_final.json",
+      "kind": "file",
+      "bytes": 445,
+      "files": 1
+    },
+    {
+      "name": "smoke_1795957417816649684",
+      "kind": "directory",
+      "bytes": 297885137,
+      "files": 39
+    },
+    {
+      "name": "smoke_1795957424356039347",
+      "kind": "directory",
+      "bytes": 300090425,
+      "files": 53
+    },
+    {
+      "name": "smoke_1795957767878416670",
+      "kind": "directory",
+      "bytes": 297888177,
+      "files": 39
+    },
+    {
+      "name": "smoke_1795957774530336812",
+      "kind": "directory",
+      "bytes": 300083037,
+      "files": 53
+    },
+    {
+      "name": "smoke_1795957963986250692",
+      "kind": "directory",
+      "bytes": 297887976,
+      "files": 39
+    },
+    {
+      "name": "smoke_1795957970766991839",
+      "kind": "directory",
+      "bytes": 300084487,
+      "files": 53
+    },
+    {
+      "name": "smoke_1795958121216530418",
+      "kind": "directory",
+      "bytes": 297888310,
+      "files": 39
+    },
+    {
+      "name": "smoke_1795958127955565251",
+      "kind": "directory",
+      "bytes": 300084442,
+      "files": 53
+    },
+    {
+      "name": "smoke_1795958271788733218",
+      "kind": "directory",
+      "bytes": 297888338,
+      "files": 39
+    },
+    {
+      "name": "smoke_1795958278336201085",
+      "kind": "directory",
+      "bytes": 300084812,
+      "files": 53
+    },
+    {
+      "name": "task_stage_verification.log",
+      "kind": "file",
+      "bytes": 1484,
+      "files": 1
+    },
+    {
+      "name": "v3_002_preflight.json",
+      "kind": "file",
+      "bytes": 3947,
+      "files": 1
+    }
+  ],
+  "bytes": 2989914704,
+  "executed": true,
+  "disposable_excerpt_caches": [],
+  "manifest": "AI_system_v3/docs/history/cleanup_1795958379217582579.json",
+  "listing_sha256": "b72af420fe752801d3dde4091911b143361a910c4811d0055260ea26e2c9ba7a"
+}

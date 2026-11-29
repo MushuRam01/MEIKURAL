@@ -180,3 +180,21 @@ def test_cleanup_only_targets_disposable_directories(tmp_path):
     )
     with pytest.raises(ValueError, match="real"):
         module.plan(tmp_path)
+
+
+def test_llm_snapshot_preparation_is_repeatable_and_checks_integrity(
+    cfg, tmp_path, monkeypatch
+):
+    import huggingface_hub
+    from meikural_v3 import local_llm
+
+    monkeypatch.setattr(local_llm, "MODEL_DIR", tmp_path)
+    monkeypatch.setattr(
+        huggingface_hub, "snapshot_download", lambda *args, **kwargs: str(tmp_path)
+    )
+    (tmp_path / "model.safetensors").write_bytes(b"fixture")
+    assert local_llm.prepare_llm(cfg) == local_llm.prepare_llm(cfg)
+    assert local_llm.verify_model(cfg)
+    (tmp_path / "model.safetensors").write_bytes(b"tamper")
+    with pytest.raises(ValueError, match="checksum"):
+        local_llm.verify_model(cfg)

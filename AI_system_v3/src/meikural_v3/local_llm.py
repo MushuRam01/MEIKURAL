@@ -34,7 +34,7 @@ def prepare_llm(cfg):
         "files": {
             p.name: file_hash(p)
             for p in sorted(MODEL_DIR.iterdir())
-            if p.is_file() and p.name != "verified.json"
+            if p.is_file() and p.name not in ("verified.json", "verified.json.lock")
         },
     }
     if not any(name.endswith(".safetensors") for name in manifest["files"]):

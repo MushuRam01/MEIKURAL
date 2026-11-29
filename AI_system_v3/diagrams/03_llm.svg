@@ -101,9 +101,9 @@
 <!-- perception -->
 <g id="node6" class="node">
 <title>perception</title>
-<path fill="#edf4ff" stroke="#8098b8" d="M370,-200C370,-200 35,-200 35,-200 29,-200 23,-194 23,-188 23,-188 23,-170 23,-170 23,-164 29,-158 35,-158 35,-158 370,-158 370,-158 376,-158 382,-164 382,-170 382,-170 382,-188 382,-188 382,-194 376,-200 370,-200"/>
+<path fill="#edf4ff" stroke="#8098b8" d="M366,-200C366,-200 39,-200 39,-200 33,-200 27,-194 27,-188 27,-188 27,-170 27,-170 27,-164 33,-158 39,-158 39,-158 366,-158 366,-158 372,-158 378,-164 378,-170 378,-170 378,-188 378,-188 378,-194 372,-200 366,-200"/>
 <text text-anchor="middle" x="202.5" y="-182.4" font-family="DejaVu Sans" font-size="12.00">Bounded targeted measurement</text>
-<text text-anchor="middle" x="202.5" y="-169.4" font-family="DejaVu Sans" font-size="12.00">≤120 unique audio seconds; complete timeline retained</text>
+<text text-anchor="middle" x="202.5" y="-169.4" font-family="DejaVu Sans" font-size="12.00">≤60 seconds per spectral inspection; timeline retained</text>
 </g>
 <!-- tools&#45;&gt;perception -->
 <g id="edge5" class="edge">
@@ -114,41 +114,41 @@
 <!-- service -->
 <g id="node7" class="node">
 <title>service</title>
-<path fill="#edf4ff" stroke="#8098b8" d="M561,-42C561,-42 272,-42 272,-42 266,-42 260,-36 260,-30 260,-30 260,-12 260,-12 260,-6 266,0 272,0 272,0 561,0 561,0 567,0 573,-6 573,-12 573,-12 573,-30 573,-30 573,-36 567,-42 561,-42"/>
-<text text-anchor="middle" x="416.5" y="-24.4" font-family="DejaVu Sans" font-size="12.00">Evidence service + reviewed knowledge</text>
-<text text-anchor="middle" x="416.5" y="-11.4" font-family="DejaVu Sans" font-size="12.00">Positive evidence, counterevidence, provenance</text>
+<path fill="#edf4ff" stroke="#8098b8" d="M557,-42C557,-42 268,-42 268,-42 262,-42 256,-36 256,-30 256,-30 256,-12 256,-12 256,-6 262,0 268,0 268,0 557,0 557,0 563,0 569,-6 569,-12 569,-12 569,-30 569,-30 569,-36 563,-42 557,-42"/>
+<text text-anchor="middle" x="412.5" y="-24.4" font-family="DejaVu Sans" font-size="12.00">Evidence service + reviewed knowledge</text>
+<text text-anchor="middle" x="412.5" y="-11.4" font-family="DejaVu Sans" font-size="12.00">Positive evidence, counterevidence, provenance</text>
 </g>
 <!-- tools&#45;&gt;service -->
 <g id="edge6" class="edge">
 <title>tools&#45;&gt;service</title>
-<path fill="none" stroke="#5d6f86" d="M327.52,-246.89C352.34,-236.16 375.85,-221.1 392.5,-200 426.9,-156.39 425.05,-87.29 420.74,-49.29"/>
-<polygon fill="#5d6f86" stroke="#5d6f86" points="423.14,-48.76 419.85,-42.12 418.28,-49.36 423.14,-48.76"/>
+<path fill="none" stroke="#5d6f86" d="M323.97,-246.82C348.62,-236.09 372.02,-221.05 388.5,-200 422.74,-156.27 420.95,-87.22 416.69,-49.25"/>
+<polygon fill="#5d6f86" stroke="#5d6f86" points="419.1,-48.74 415.82,-42.09 414.24,-49.34 419.1,-48.74"/>
 </g>
 <!-- policy -->
 <g id="node8" class="node">
 <title>policy</title>
-<path fill="#edf4ff" stroke="#8098b8" d="M363.5,-121C363.5,-121 85.5,-121 85.5,-121 79.5,-121 73.5,-115 73.5,-109 73.5,-109 73.5,-91 73.5,-91 73.5,-85 79.5,-79 85.5,-79 85.5,-79 363.5,-79 363.5,-79 369.5,-79 375.5,-85 375.5,-91 375.5,-91 375.5,-109 375.5,-109 375.5,-115 369.5,-121 363.5,-121"/>
-<text text-anchor="middle" x="224.5" y="-103.4" font-family="DejaVu Sans" font-size="12.00">Deterministic decision recomputation</text>
-<text text-anchor="middle" x="224.5" y="-90.4" font-family="DejaVu Sans" font-size="12.00">Frozen adaptive policy is calibrated end to end</text>
+<path fill="#edf4ff" stroke="#8098b8" d="M360.5,-121C360.5,-121 82.5,-121 82.5,-121 76.5,-121 70.5,-115 70.5,-109 70.5,-109 70.5,-91 70.5,-91 70.5,-85 76.5,-79 82.5,-79 82.5,-79 360.5,-79 360.5,-79 366.5,-79 372.5,-85 372.5,-91 372.5,-91 372.5,-109 372.5,-109 372.5,-115 366.5,-121 360.5,-121"/>
+<text text-anchor="middle" x="221.5" y="-103.4" font-family="DejaVu Sans" font-size="12.00">Deterministic decision recomputation</text>
+<text text-anchor="middle" x="221.5" y="-90.4" font-family="DejaVu Sans" font-size="12.00">Frozen adaptive policy is calibrated end to end</text>
 </g>
 <!-- perception&#45;&gt;policy -->
 <g id="edge7" class="edge">
 <title>perception&#45;&gt;policy</title>
-<path fill="none" stroke="#5d6f86" d="M208.28,-157.77C210.88,-148.66 213.99,-137.78 216.79,-127.99"/>
-<polygon fill="#5d6f86" stroke="#5d6f86" points="219.19,-128.5 218.76,-121.1 214.48,-127.15 219.19,-128.5"/>
+<path fill="none" stroke="#5d6f86" d="M207.49,-157.77C209.74,-148.66 212.42,-137.78 214.84,-127.99"/>
+<polygon fill="#5d6f86" stroke="#5d6f86" points="217.24,-128.48 216.54,-121.1 212.49,-127.3 217.24,-128.48"/>
 </g>
 <!-- service&#45;&gt;llm -->
 <g id="edge9" class="edge">
 <title>service&#45;&gt;llm</title>
-<path fill="none" stroke="#5d6f86" d="M573.14,-31.11C721.74,-41.93 922.5,-63.18 922.5,-99 922.5,-361 922.5,-361 922.5,-361 922.5,-382.97 882.16,-401.76 836.93,-415.91"/>
+<path fill="none" stroke="#5d6f86" d="M569.33,-30.93C719.21,-41.63 922.5,-62.82 922.5,-99 922.5,-361 922.5,-361 922.5,-361 922.5,-382.97 882.16,-401.76 836.93,-415.91"/>
 <polygon fill="#5d6f86" stroke="#5d6f86" points="836.2,-413.57 830.22,-417.96 837.63,-418.26 836.2,-413.57"/>
 <text text-anchor="middle" x="995" y="-221" font-family="DejaVu Sans" font-size="10.00">observations, not instructions</text>
 </g>
 <!-- policy&#45;&gt;service -->
 <g id="edge8" class="edge">
 <title>policy&#45;&gt;service</title>
-<path fill="none" stroke="#5d6f86" d="M274.44,-78.97C300.56,-68.5 332.65,-55.63 359.71,-44.78"/>
-<polygon fill="#5d6f86" stroke="#5d6f86" points="360.89,-46.94 366.47,-42.06 359.06,-42.39 360.89,-46.94"/>
+<path fill="none" stroke="#5d6f86" d="M271.18,-78.97C297.17,-68.5 329.08,-55.63 356,-44.78"/>
+<polygon fill="#5d6f86" stroke="#5d6f86" points="357.16,-46.95 362.73,-42.06 355.32,-42.41 357.16,-46.95"/>
 </g>
 <!-- verify -->
 <g id="node10" class="node">
@@ -166,15 +166,15 @@
 <!-- answer -->
 <g id="node11" class="node">
 <title>answer</title>
-<path fill="#e4f4eb" stroke="#8098b8" d="M814,-121C814,-121 549,-121 549,-121 543,-121 537,-115 537,-109 537,-109 537,-91 537,-91 537,-85 543,-79 549,-79 549,-79 814,-79 814,-79 820,-79 826,-85 826,-91 826,-91 826,-109 826,-109 826,-115 820,-121 814,-121"/>
-<text text-anchor="middle" x="681.5" y="-103.4" font-family="DejaVu Sans" font-size="12.00">Cited answer + playable timeline</text>
-<text text-anchor="middle" x="681.5" y="-90.4" font-family="DejaVu Sans" font-size="12.00">Accepted identity only from decision service</text>
+<path fill="#e4f4eb" stroke="#8098b8" d="M788,-121C788,-121 523,-121 523,-121 517,-121 511,-115 511,-109 511,-109 511,-91 511,-91 511,-85 517,-79 523,-79 523,-79 788,-79 788,-79 794,-79 800,-85 800,-91 800,-91 800,-109 800,-109 800,-115 794,-121 788,-121"/>
+<text text-anchor="middle" x="655.5" y="-103.4" font-family="DejaVu Sans" font-size="12.00">Cited answer + playable timeline</text>
+<text text-anchor="middle" x="655.5" y="-90.4" font-family="DejaVu Sans" font-size="12.00">Accepted identity only from decision service</text>
 </g>
 <!-- verify&#45;&gt;answer -->
 <g id="edge12" class="edge">
 <title>verify&#45;&gt;answer</title>
-<path fill="none" stroke="#5d6f86" d="M716.98,-253.37C712.82,-230.24 705.45,-191.21 697.5,-158 695.15,-148.2 692.26,-137.55 689.58,-128.14"/>
-<polygon fill="#5d6f86" stroke="#5d6f86" points="691.88,-127.26 687.58,-121.21 687.17,-128.62 691.88,-127.26"/>
+<path fill="none" stroke="#5d6f86" d="M719.13,-253.08C716.94,-229.34 711.37,-189.42 697.5,-158 692.61,-146.92 685.26,-135.92 678.07,-126.59"/>
+<polygon fill="#5d6f86" stroke="#5d6f86" points="679.91,-124.96 673.63,-121 676.07,-128.01 679.91,-124.96"/>
 </g>
 <!-- verify&#45;&gt;fallback -->
 <g id="edge14" class="edge">
@@ -186,8 +186,8 @@
 <!-- fallback&#45;&gt;answer -->
 <g id="edge15" class="edge">
 <title>fallback&#45;&gt;answer</title>
-<path fill="none" stroke="#5d6f86" d="M600.11,-157.97C614.39,-147.98 631.77,-135.81 646.8,-125.29"/>
-<polygon fill="#5d6f86" stroke="#5d6f86" points="648.32,-127.22 652.65,-121.2 645.51,-123.2 648.32,-127.22"/>
+<path fill="none" stroke="#5d6f86" d="M593.57,-157.77C604.18,-148.04 617,-136.29 628.22,-126.01"/>
+<polygon fill="#5d6f86" stroke="#5d6f86" points="630.07,-127.63 633.58,-121.1 626.76,-124.02 630.07,-127.63"/>
 </g>
 </g>
 </svg>
