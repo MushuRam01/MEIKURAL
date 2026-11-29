@@ -1,0 +1,136 @@
+{
+  "scope": "bounded real pinned local Qwen through Studio API test client, actual acoustic and trained D64 tools; not accuracy or general musical reasoning evaluation",
+  "pid": "hf-2c27fa7321d20f2802883193",
+  "investigation_id": "INV-2a67c593755b4fe1874ee06d2faefdb5",
+  "elapsed_seconds": 28.392929611,
+  "tool_calls": 2,
+  "dispatch_count": 2,
+  "model_turns": 7,
+  "smoke_limits": {
+    "max_dispatches": 2,
+    "max_tool_calls": 6,
+    "calls_per_task": 2,
+    "json_retries": 2,
+    "wall_seconds": 150
+  },
+  "checks": {
+    "api_job_complete": true,
+    "investigation_complete": true,
+    "real_acoustic_tool": true,
+    "real_D64_tool": true,
+    "final_citations_valid": true,
+    "final_reads_tonic": true,
+    "final_reads_reference_id": true,
+    "final_reads_cosine": true,
+    "both_measurements_cited": true,
+    "tool_outputs_returned_to_model": true
+  },
+  "final_report": {
+    "candidates": [],
+    "conclusion": "Global tonic estimated at 82.46 Hz using Essentia TonicIndianArtMusic method over full recording (0.0–20.0s) with evidence ID E0001. Nearest performance in D64 space is hf-a8d22071d89a0fe3d3923231 with label Jog and cosine similarity 0.9985837936401367, with evidence ID E0002. No further evidence or tools available to confirm musical identity or raag classification.",
+    "evidence_ids": [
+      "E0001",
+      "E0002"
+    ],
+    "limitations": [
+      "Nearest performance does not guarantee stylistic or structural equivalence; cosine similarity is not probabilistic",
+      "No external validation or encoder available for raag classification"
+    ],
+    "status": "insufficient_evidence",
+    "type": "finalise"
+  },
+  "validation_errors": [],
+  "status": "tool_io_passed_with_explanation_error",
+  "model": {
+    "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+    "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "context_tokens": 8192,
+    "max_new_tokens": 1536,
+    "max_images": 2
+  },
+  "entry": "Actual Studio /api/investigate and /api/jobs through Flask test client; real local Qwen, real prepared fitting audio and trained D64 tools; no mocked inference/tools",
+  "tool_results": [
+    {
+      "tool": "get_global_tonic",
+      "arguments": {
+        "pid": "hf-2c27fa7321d20f2802883193"
+      },
+      "evidence_id": "E0001",
+      "result": {
+        "measurements": {
+          "calibrated_confidence": null,
+          "failures": [],
+          "hz": 82.46282196044922,
+          "method": "Essentia TonicIndianArtMusic",
+          "observations": [
+            {
+              "end_seconds": 20.0,
+              "hz": 82.46282196044922,
+              "kind": "full_unpadded_recording",
+              "start_seconds": 0.0
+            }
+          ],
+          "provided_tonic_used": false,
+          "reviewed": false,
+          "scope": "recording",
+          "status": "experimental_full_recording_estimate"
+        },
+        "status": "ok",
+        "tool": "get_global_tonic"
+      }
+    },
+    {
+      "tool": "nearest_performances",
+      "arguments": {
+        "k": 1,
+        "pid": "hf-2c27fa7321d20f2802883193",
+        "space": "D64"
+      },
+      "evidence_id": "E0002",
+      "result": {
+        "measurements": {
+          "distinct_parents": 1,
+          "interpretation": "comparative similarity, not probability",
+          "neighbours": [
+            {
+              "artist_ids": [],
+              "cosine": 0.9985837936401367,
+              "id": "hf-a8d22071d89a0fe3d3923231",
+              "label_id": "063ea5a0-23b1-4bb5-8537-3d924fe8ebb3",
+              "label_name": "Jog",
+              "parent_group_id": "hf-2a717d3bb07e281cddeb4da4",
+              "performance_id": "hf-a8d22071d89a0fe3d3923231"
+            }
+          ],
+          "query_duplicate_screen": "canonical registry parent and checksum",
+          "space_id": "D64-f4141e85fee5fa2f"
+        },
+        "status": "ok",
+        "tool": "nearest_performances"
+      }
+    }
+  ],
+  "semantic_findings": [
+    {
+      "quote": "No external validation or encoder available for raag classification",
+      "finding": "Unsupported/misleading encoder-unavailability claim after successful trained D64 retrieval; evidence-ID/numeric verifier does not check semantic entailment."
+    },
+    {
+      "quote": "No further evidence or tools available to confirm musical identity or raag classification.",
+      "finding": "Two selected tool calls do not establish absence of other available tools/evidence. The test explicitly requested a narrow task, not an exhaustive investigation."
+    }
+  ],
+  "not_checked": [
+    "Image understanding",
+    "Book retrieval",
+    "Unconstrained long-recording investigation",
+    "Musical correctness or recognition accuracy",
+    "General free-text entailment"
+  ],
+  "artifacts": {
+    "AI_system_v4/artifacts/verification/llm_tools_live_002/model_turns.json": "249587ee196c3aeb726e717f3a9edb4d8d2e9dcba3567c016b5254e5a869746e",
+    "AI_system_v4/artifacts/verification/llm_tools_live_002/result.json": "4a9587645a8f505f4a3db5a50ac59aa14de913e3d891e28172dad0d3c2564473",
+    "AI_system_v4/artifacts/verification/llm_tools_live_002/summary.json": "e10ad7f07e0e892b5f4618b524af968c93c99d07a751e544fe0c8eeb4b33e9b2"
+  },
+  "gpu_cleanup": "Model unloaded in finally; observed GPU returned to 0% utilisation/2MiB used; no training process launched"
+}
