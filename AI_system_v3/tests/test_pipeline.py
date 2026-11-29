@@ -297,6 +297,51 @@ def test_pipeline_is_plan_only_without_execute(cfg, monkeypatch):
     assert any("train-novelty" in command for command in report["commands"])
 
 
+def test_pilot_keeps_all_concepts_including_singletons_without_validation_examples(
+    cfg, monkeypatch
+):
+    from meikural_v3 import planning
+    from meikural_v3.common import ROOT, digest
+
+    cfg = dict(cfg, artifact_root=cfg["artifact_root"] + "/planner")
+    rows = [
+        {
+            "inventory_id": str(i),
+            "evidence_group": str(i),
+            "role": role,
+            "label_id": label,
+        }
+        for i, (role, label) in enumerate(
+            [
+                ("fit", "a"),
+                ("fit", "a"),
+                ("fit", "b"),
+                ("fit", "singleton"),
+                ("selection", "a"),
+                ("calibration_fit", "a"),
+                ("development_unknown", "unseen"),
+            ]
+        )
+    ]
+
+    class Registry:
+        def __init__(self, settings):
+            self.rows = rows
+            self.identity = digest(rows)
+
+        def summary(self):
+            return {"classes": 3}
+
+    monkeypatch.setattr(planning, "Registry", Registry)
+    result = planning.pilot_plan(cfg)
+    runtime = json.loads((ROOT / result["config"]).read_text())
+    episode = json.loads((ROOT / runtime["episode_manifest"]).read_text())
+    assert episode["concepts"] == ["a", "b", "singleton"]
+    assert set(episode["inventory_ids"]) == {row["inventory_id"] for row in rows}
+    assert runtime["perception"]["ensemble_seeds"] == [2026]
+    assert runtime["training"]["max_epochs"] == 3
+
+
 def test_external_audit_cannot_write_frozen_earlier_artifacts(cfg):
     from meikural_v3.common import output
     from meikural_v3.external import audit_external

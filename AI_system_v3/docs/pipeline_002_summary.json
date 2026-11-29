@@ -1,7 +1,7 @@
 {
   "date": "2026-11-29",
   "profile": "raag_v3_002",
-  "status": "prepared_for_controlled_training",
+  "status": "historical_bounded_checks_before_all_concept_pilot",
   "full_neural_campaign_started": false,
   "three_epoch_pilot_started": false,
   "pilot_prepared": true,
@@ -183,5 +183,6 @@
     "state": "completed_with_unavailable_capabilities",
     "unavailable_commands": 2,
     "neural_training_started": false
-  }
+  },
+  "superseded_pilot_scope": "Six-concept fixture only; current plan is docs/pilot_all_known.json"
 }

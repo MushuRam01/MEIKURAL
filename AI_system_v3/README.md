@@ -4,7 +4,7 @@ V3 is designed as an **open-world musical analysis and learning system**: recogn
 
 **Status: experimental implementation, ready for training, 29 November 2026.** The executable reference profile uses frozen MERT sequences, the hierarchical V3 model, basic development evaluation, read-only LLM tools and reversible reviewed learning. Full V3 preparation/training has not been launched. Bounded CUDA smoke runs verify mechanics; they do not establish V3 recognition accuracy. The original architecture and research targets remain below as the design reference.
 
-**Active profile: `raag_v3_002`.** The contrastive recipe is corrected, the six-concept/one-seed pilot has its 206 asset features prepared, and external evaluation, novelty/policy audit, reviewed-task metrics, actual-service LLM checks and optional real MERT LoRA paths are wired. Start with the [current pipeline guide](docs/pipeline_002.md) and [verified preparation summary](docs/pipeline_002_summary.json). The three-epoch pilot and full campaign are not yet run.
+**Active profile: `raag_v3_002`.** The corrected pilot uses **all 61 admitted fitting concepts and all 332 fitting parent groups**, with one seed and three epochs. The earlier six-concept subset was only a mechanics fixture and is superseded. The launcher reuses compatible features and prepares the remaining assets before fitting. See the [current pilot scope](docs/pilot_all_known.json), [pipeline guide](docs/pipeline_002.md) and [historical bounded checks](docs/pipeline_002_summary.json). Neither the all-concept pilot nor the full campaign has started. Open-world novelty/discovery/learning code is separate from the known-concept head and still needs its training and evaluation.
 
 ## Run and train
 

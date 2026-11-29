@@ -24,57 +24,17 @@ from meikural_v3.training import role_groups
 
 def pilot_plan(cfg, prepare_features=False):
     registry = Registry(cfg)
-    grouped = {
-        role: role_groups(registry, role)
-        for role in ("fit", "selection", "calibration_fit")
-    }
-    labels = sorted(
-        set.intersection(
-            *[
-                {rows[0]["label_id"] for rows in groups.values()}
-                for groups in grouped.values()
-            ]
-        )
-    )
-    labels = [
-        label
-        for label in labels
-        if sum(rows[0]["label_id"] == label for rows in grouped["fit"].values()) >= 2
-    ][:8]
-    if len(labels) < 2:
+    # A pilot limits optimisation time, never the admitted concept roster.
+    labels = sorted({row["label_id"] for row in registry.rows if row["role"] == "fit"})
+    if not labels or not role_groups(registry, "selection"):
         raise ValueError(
-            "Pilot requires two concepts with independent fit/selection/calibration parents"
+            "Pilot requires fitting concepts and disjoint selection parents"
         )
-    chosen = []
-    for role, groups in grouped.items():
-        for label in labels:
-            options = [
-                rows
-                for _, rows in sorted(groups.items())
-                if rows[0]["label_id"] == label
-            ]
-            # Include complete parent bags; prefer bounded sources without fragmenting a recording.
-            options.sort(
-                key=lambda rows: sum(
-                    registry.catalog.records[r["inventory_id"]]["duration_seconds"]
-                    for r in rows
-                )
-            )
-            for rows in options[: 3 if role == "fit" else 1]:
-                chosen.extend(row["inventory_id"] for row in rows)
-    for role in (
-        "development_unknown",
-        "policy_validation",
-        "release_audit",
-        "unknown_policy",
-        "unknown_audit",
-    ):
-        for _, rows in sorted(role_groups(registry, role).items())[:2]:
-            chosen.extend(row["inventory_id"] for row in rows)
+    chosen = [row["inventory_id"] for row in registry.rows]
     pilot = copy.deepcopy(cfg)
     pilot.update(
-        version=cfg["version"] + "_pilot",
-        artifact_root=cfg["artifact_root"] + "_pilot",
+        version=cfg["version"] + "_pilot_all_known",
+        artifact_root=cfg["artifact_root"] + "_pilot_all_known",
         smoke=False,
     )
     pilot["perception"]["ensemble_seeds"] = [2026]
@@ -85,7 +45,7 @@ def pilot_plan(cfg, prepare_features=False):
         "version": pilot["version"],
         "registry_identity": registry.identity,
         "inventory_ids": sorted(set(chosen)),
-        "scope": "bounded_development_pilot_not_full_accuracy",
+        "scope": "all_admitted_concepts_one_seed_three_epochs_not_final_accuracy",
         "concepts": labels,
     }
     freeze_json(path, episode)

@@ -10,17 +10,17 @@ From repository root:
 bash AI_system_v3/scripts/pilot.sh
 ```
 
-The pilot is already planned and its **206 asset features are prepared** in this workspace. The launcher revalidates/reuses them, then fits one seed (2026) for three epochs, builds train-only reference memory, fits empirical temperature calibration and reports development metrics plus a simple frozen-MERT prototype control. Its fitting subset has six concepts/18 parent groups; selection has six parents and calibration six. Small extra policy/unknown/audit subsets are retained for diagnostics, not release certification. Full parent bags remain intact. This is a bounded feasibility experiment, not a 61-class accuracy benchmark.
+The pilot is planned for **all 61 admitted fitting concepts and all 332 fitting parent groups**, with the complete existing role snapshot retained. Its 1,802-asset manifest includes 1,450 fitting assets; the rest remain in their existing selection/calibration/policy/audit/unknown roles. The launcher revalidates compatible prepared features and prepares the remaining assets, then fits one seed (2026) for three epochs, builds train-only reference memory, fits empirical temperature calibration and reports development metrics plus a frozen-MERT prototype control. The pilot is short in optimisation time, not restricted to a handful of raags. Sparse validation coverage is reported and never used to drop fitting concepts. The previous 206-asset/six-concept mechanics fixture remains historical; the new pilot is not yet fully prepared or trained.
 
-The saved runtime is `AI_system_v3/artifacts/raag_v3_002_pilot/config.json`. Commands for preparation and training alone:
+The saved runtime is `AI_system_v3/artifacts/raag_v3_002_pilot_all_known/config.json`. Commands for preparation and training alone:
 
 ```bash
 .venv/bin/python3 AI_system_v3/run.py plan-pilot --prepare
-.venv/bin/python3 AI_system_v3/run.py --config AI_system_v3/artifacts/raag_v3_002_pilot/config.json preflight
-.venv/bin/python3 AI_system_v3/run.py --config AI_system_v3/artifacts/raag_v3_002_pilot/config.json train --all --resume
+.venv/bin/python3 AI_system_v3/run.py --config AI_system_v3/artifacts/raag_v3_002_pilot_all_known/config.json preflight
+.venv/bin/python3 AI_system_v3/run.py --config AI_system_v3/artifacts/raag_v3_002_pilot_all_known/config.json train --all --resume
 ```
 
-No three-epoch pilot or full campaign was launched during preparation. Bounded one-epoch controls separately checked the actual training mechanics. Pilot/smoke releases cannot consolidate real feedback. The small pilot does not guarantee enough support for the full novelty cross-fitting/policy campaign; run that stage on the full profile after the core pilot succeeds.
+No three-epoch pilot or full campaign was launched during preparation. Bounded one-epoch controls separately checked the actual training mechanics. Pilot/smoke releases cannot consolidate real feedback. The core pilot trains known-concept representations; novelty cross-fitting/policy evaluation and reviewed concept expansion remain explicit subsequent stages. The known head has no fixed 61-class architectural cap: its rows come from the admitted fitting roster. Unfamiliar material can remain provisional, and reviewed new concepts can expand that roster; open-world quality has not yet been established.
 
 ## Corrected contrastive training
 
@@ -133,4 +133,4 @@ Preview every command with `pipeline --stage all`; run them with `scripts/comple
 
 ## Remaining inputs and scope
 
-Core pilot code and its features are ready. Still needed for the broader musical system: independently reviewed task/pitch/Sa references, the new separate evaluation set, actual LLM hardware/service and experimental validation of recognition/novelty/retention/grounding. These are data and scientific-validation requirements, not assertions that training alone will deliver the target accuracy. See the recorded build checks in `pipeline_002_summary.json`.
+The all-concept pilot code/manifest are ready; the launcher performs the remaining feature preparation before training. Still needed for the broader musical system: independently reviewed task/pitch/Sa references, the new separate evaluation set, actual LLM hardware/service and experimental validation of recognition/novelty/retention/grounding. These are data and scientific-validation requirements, not assertions that training alone will deliver the target accuracy. See the historical bounded build checks in `pipeline_002_summary.json` and the current scope in `pilot_all_known.json`.

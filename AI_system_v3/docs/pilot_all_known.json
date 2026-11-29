@@ -1,0 +1,30 @@
+{
+  "status": "all_concept_pilot_planned_not_started",
+  "version": "raag_v3_002_pilot_all_known",
+  "config": "AI_system_v3/artifacts/raag_v3_002_pilot_all_known/config.json",
+  "seed": 2026,
+  "epochs": 3,
+  "training_concepts": 61,
+  "fitting_parent_groups": 332,
+  "fitting_assets": 1450,
+  "total_assets": 1802,
+  "group_roles": {
+    "fit": 332,
+    "selection": 28,
+    "calibration_fit": 10,
+    "policy_validation": 10,
+    "development_unknown": 7,
+    "unknown_audit": 7,
+    "unknown_policy": 7,
+    "release_audit": 9
+  },
+  "existing_feature_receipts": 209,
+  "required_feature_receipts": 1802,
+  "all_feature_preparation_complete": false,
+  "core_preflight": "passed",
+  "preparation_at_launch": true,
+  "training_started": false,
+  "open_world_scope": "Known-concept head uses the full admitted roster; unfamiliar detection/discovery and reviewed concept expansion are separate stages, not a fixed class cap",
+  "tests": "115 passed in 7.38s; regression preserves singleton and no-validation-support concepts",
+  "historical_fixture": "Prior six-concept pilot remains historical and is not launched by pilot.sh"
+}
