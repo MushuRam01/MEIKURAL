@@ -96,6 +96,22 @@ tail -f AI_system_v3/artifacts/raag_v3_003/master/logs/hierarchy.log
 
 Models, checkpoints, large caches, uploads and local Qwen weights are ignored generated artifacts. The raw corpora and V1/V2/STFT remain in place. Old disposable V3 smoke/pilot weights and logs were removed after preserving [the failed pilot outcome](history/pilot_002_outcome.json); cleanup manifests live in `docs/history/`. Shared corpus features were preserved.
 
+## Reference-memory GPU recovery
+
+The first full master campaign completed hierarchy and adapter training, then ran out of GPU memory at reference-memory creation. The old command constructed `Engine` (loading an ensemble) before calling evaluation functions that loaded another ensemble. The public `run.py` entry now dispatches memory, calibration and evaluation directly, preserving the same active-release/configuration and role guards.
+
+Inference commands also load verified weights into CPU storage and run one ensemble member at a time on CUDA, returning it to CPU afterward. This leaves room for local Qwen and long performance inputs. Forward computation remains on the configured CUDA backend; CPU storage is not CPU acoustic scoring. CPU/GPU transfers add time.
+
+The repair changes entry-point deployment only. The frozen numerical package, master plan, model/roster/release files and all six fitted weights were preserved and verified. The master command resumes at memory and skips completed fitting. Recovery records live in `artifacts/raag_v3_003/master/recovery/`; the original failure log is retained. [Recovery checks](memory_recovery_003.json) include 133 passing tests and one real fitting-context comparison with zero tensor differences between resident and offloaded CUDA execution. This is a deployment check, not a new accuracy evaluation.
+
+For the automatically resumed run:
+
+```bash
+tail -f AI_system_v3/artifacts/raag_v3_003/master/resume_dispatch.log
+```
+
+Do not start a second campaign while that process is running. The same `master.sh` remains the restart command if a process stops.
+
 ## Remaining scientific limits
 
 No independently reviewed task manifest exists. Consequently aalap/section, theka/lehra, role, boundary, rhythm-target and quality-target heads cannot all be meaningfully supervised by this campaign. The code supports them; it does not fabricate their labels. The master writes an annotation worklist and unavailable reports. Automatic pitch/Sa remains experimental, not independent gold.

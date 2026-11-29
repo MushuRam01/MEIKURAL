@@ -1,0 +1,36 @@
+{
+  "original_entry_sha256": "c81596be1b2b89cdf7565ad51d5a3a7e215e1145c473649102c602f52a5bee06",
+  "repaired_entry_sha256": "ff6b9e516afe70787f79d4157d3c062cab2e9a92c1ec60e8e4ebedb267c965a4",
+  "frozen_plan_sha256": "0d344962b3e45ab2db55ce649e1f84daa0273a9d25b55bc991a239ee3e89fb4a",
+  "numerical_sources_unchanged": true,
+  "all_six_trained_weights_verified_unchanged": true,
+  "training_steps_skipped": [
+    "hierarchy",
+    "adapters"
+  ],
+  "deployment": "Load checked ensemble on CPU; CUDA forward one member at a time; CPU offload in finally",
+  "tests": {
+    "suite_passed": 133,
+    "seconds": 8.72,
+    "new_dispatch_and_placement_tests": 6
+  },
+  "master_state": "running",
+  "master_stage": "memory",
+  "real_cuda_comparison": {
+    "release": "1a078729fe89e6fae3b989c47889b107616e88acd9de55d6915918ab9537edba",
+    "asset": "hf-0014d869e0bcfe762676d802",
+    "scope": "One real fitting context; deployment equivalence only, not accuracy",
+    "maximum_absolute_differences": {
+      "logits": 0.0,
+      "embedding": 0.0,
+      "time_s": 0.0,
+      "section_logits": 0.0,
+      "role_logits": 0.0,
+      "boundary_logits": 0.0,
+      "rhythm": 0.0,
+      "quality": 0.0
+    },
+    "weights_saved": false,
+    "status": "passed"
+  }
+}
