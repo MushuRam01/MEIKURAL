@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,longtable,array,hyperref,tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal}
+\sloppy
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\tikzset{box/.style={draw,rounded corners,align=center,text width=35mm,minimum height=12mm,font=\small},flow/.style={-{Stealth},thick}}
+\title{MEIKURAL V4\\Architecture, mathematics and intuition}
+\author{Project implementation guide}
+\date{30 November 2026}
+\begin{document}\maketitle\tableofcontents\newpage
+\section{Purpose and current capabilities}
+V4 is a local Hindustani music investigation workspace. It combines acoustic measurements, selectable representations, fitting-only reference recordings, attributable textual sources and a local Qwen coordinator. Its output is an evidence-linked tentative interpretation, not a verified musical identity.
+
+A new recording and a genuinely unseen raag are different problems. A reference system can compare a new recording with known labels. It cannot establish a new raag identity merely because some existing references are nearby. Universal novelty detection, reliable musical explanation and improvement from feedback remain unvalidated.
+
+\section{Data and provenance}
+The canonical dataset lives under \path{data/v4/}. Original sources remain read-only. The fitting/reference pool contains 1,450 assets, 332 parent groups and 61 concepts. Selection has 136 assets across 28 parent groups. Protected final/OOD roles remain separate. The 20 handpicked external performances were previously explored and are development evidence, not pristine blind tests. Unknown HF artists limit performer-independence claims.
+
+Every useful observation needs a recording ID, source checksum and time interval. HF excerpt indices do not establish chronology across clips with unknown absolute offsets. User uploads receive query-only identities and never enter fitting or reference memory automatically.
+
+\section{Audio preparation and time}
+The scratch path uses continuous mono audio at 22,050 Hz, 30-second windows and a 15-second stride starting at zero. Padding preserves tensor shape; masks preserve the distinction between real audio and padding. Native pretrained encoders use their separately pinned 24-kHz protocol.
+
+For window length $L$ and stride $H$, window $i$ covers $[iH,\min(iH+L,T))$. Overlap does not create independent observations. Duration weights account for overlapping coverage rather than counting the same time repeatedly.
+
+\begin{center}\begin{tikzpicture}[x=.11cm,y=.6cm]
+\draw[flow](0,0)--(92,0);
+\foreach \x in {0,15,30,45,60,75,90}\draw(\x,.1)--(\x,-.1)node[below]{\small\x};
+\draw[very thick,teal](0,1)--(30,1);
+\draw[very thick,teal](15,2)--(45,2);
+\draw[very thick,teal](30,3)--(60,3);
+\node at (65,2){\small Seconds};
+\end{tikzpicture}\end{center}
+
+\section{Tonic, spectrum and melody}
+Estimated Sa provides a relative pitch origin. Supplied Saraga tonic/pitch annotations remain diagnostic evidence and are not inference inputs or independent gold.
+\[
+ c(f)=1200\log_2(f/f_{\mathrm{Sa}}).
+\]
+An octave spans 1,200 cents. Aligning frequency to Sa helps compare recordings with different absolute tonics, while a wrong tonic can shift the entire representation. Missing tonic remains missing rather than receiving a fabricated default.
+
+The short-time Fourier transform is
+\[
+ X(m,k)=\sum_{n=0}^{N-1}x[n+mH_a]w[n]e^{-j2\pi kn/N}.
+\]
+It describes local frequency content over time. The aligned scratch input has 240 relative-frequency bins and 1,292 time frames, using an 8,192-point FFT and 512-sample hop. Log compression reduces the dominance of large magnitudes. A spectral component is not automatically a sung swara: harmonics, drone and accompaniment also contribute.
+
+Predominant-pitch extraction produces time, frequency, confidence and voiced-proxy arrays. Relative note candidates use minimum duration and cents tolerance; off-grid and missing observations remain uncertain. The voiced fraction
+\[
+ q_v=\frac{\sum_t \mathbf1[\text{voiced proxy at }t]}{\text{number of analysed frames}}
+\]
+is an estimator-derived coverage measure, not vocal purity or confidence in a raag. The training-free melodic baseline combines 120 pitch-occupancy values, three register quantities and 144 movement/transition values into 267 dimensions, with validity masks.
+
+\section{Scratch CNN and supervised representation}
+The CNN accepts $B\times1\times240\times1292$ inputs. Three convolution/BatchNorm/ReLU/max-pool blocks use 16,32,64 channels, kernels $(3,7),(5,5),(3,3)$ and pooling $(2,4)$. Masks suppress padded frames. Masked temporal averaging and frequency pooling to $(12,1)$ yield 768 values.
+\[
+ \mathbf z_i=\frac{W_D\operatorname{Dropout}(\mathbf h_i)+b_D}
+ {\|W_D\operatorname{Dropout}(\mathbf h_i)+b_D\|_2},\qquad \mathbf z_i\in\mathbb R^D.
+\]
+A 64-dimensional vector is one passage described by 64 coordinates, not 64 musical points. Coordinates have no assigned meanings such as a particular swara. Different runs and dimensions define different spaces.
+
+\begin{center}\begin{tikzpicture}[node distance=6mm]
+\node[box](a){Relative STFT\\and masks};
+\node[box,right=of a](b){CNN blocks\\and pooling};
+\node[box,right=of b](c){Projection\\and unit vector};
+\draw[flow](a)--(b);\draw[flow](b)--(c);
+\end{tikzpicture}\end{center}
+
+\subsection{Performance pooling and training}
+\[
+ \mathbf z_P=\operatorname{unit}\left(\sum_i
+ \frac{w_i}{\sum_jw_j}\mathbf z_i\right),\quad
+ \boldsymbol\ell=W_C\mathbf z_P+b_C,
+\]
+\[
+ \mathcal L=-\log\frac{e^{\ell_y}}{\sum_{c=1}^{61}e^{\ell_c}}.
+\]
+Intuitively, passages vote in vector space, with overlap-corrected duration weights. This does not imply that every passage contains equal raag evidence. Current weights do not implement learned pure-vocal confidence. V4's default recipe is supervised cross-entropy, without a contrastive objective.
+
+Training samples up to eight distributed chunks per parent and accumulates eight performance losses per update. It uses AdamW, learning rate 0.001, weight decay 0.0001, seed42, at most30 epochs and patience5. Training uses bounded microbatches/BF16 while selection/reference vectors use the pinned evaluation protocol and all usable chunks.
+\begin{center}\begin{tabular}{rr}\toprule
+$D$ & Parameters with61 classes\\\midrule
+64&85,085\\128&138,205\\256&244,445\\512&456,925\\1024&881,885\\\bottomrule
+\end{tabular}\end{center}
+D64,D128,D256 are fitted/indexed on the prepared workstation. Their selection top-1 counts are1/28,1/28,2/28 respectively. These weak development results do not establish dependable recognition. D512/D1024 remain optional.
+
+\section{Frozen pretrained alternatives}
+CultureMERT uses native768-dimensional representations and MuQ uses1,024 dimensions. Both are frozen, separately pinned raw-audio encoders. Each uses real unpadded contexts of at most5 seconds, pools encoder frames into context features, duration-pools into the existing windows and combines window vectors using overlap-corrected weights. They do not consume estimated Sa and are not guaranteed tonic-invariant.
+
+Their complete fitting-only indexes exist locally. They have no fitted raag classifier heads. Available embeddings and reference retrieval must not be confused with supervised classification or validated recognition. Their weights, numerical preprocessing and cache/index identities remain distinct.
+
+\section{Geometry and reference evidence}
+For compatible unit vectors, cosine similarity is
+\[
+ s(\mathbf z,\mathbf r)=\mathbf z^\top\mathbf r,\qquad
+ \theta=\arccos(\operatorname{clip}(s,-1,1)).
+\]
+A neighbour is an acoustically similar fitting example under that encoder. Similarity can reflect instrumentation or other factors besides raag. Same-source/checksum/parent and conservatively detected duplicate-linked references are excluded. Fingerprint screening is heuristic, not certified independence.
+
+Compare ranks and candidate labels across encoders, not raw cosine values or coordinates from incompatible spaces. A cosine of0.93 in one space does not outrank0.85 in another on a common confidence scale.
+
+A trajectory retains chronological passage vectors. Adjacent unit-vector changes are
+\[
+ d_i=\|\mathbf z_{i+1}-\mathbf z_i\|_2,
+ \quad \tau=\operatorname{median}(d)+3\operatorname{median}|d-\operatorname{median}(d)|.
+\]
+Values above this configurable threshold propose changes; they do not prove raag transitions. Missing windows and gaps matter.
+
+PCA fits axes on compatible fitting references and projects queries using those axes. With reference covariance $\Sigma$, eigenvectors satisfy $\Sigma v_j=\lambda_jv_j$. The two displayed coordinates are $((z-\mu)^\top v_1,(z-\mu)^\top v_2)$. A two-dimensional picture discards information. It does not define named musical dimensions or a calibrated acceptance radius.
+
+\section{Acoustic tools and musical proxies}
+Waveform and STFT reveal signal structure. Pitch histograms measure relative occupancy. Stable-note candidates support movement and transition summaries. Contour comparison uses gap-aware continuous-run DTW: align sequences by accumulating local cents costs along a constrained path, then report normalised distance and valid coverage. Small distance means alignment similarity under this procedure, not verified pakad identity.
+
+Percussive activity, onset strength, autocorrelation and pulse estimates provide rhythmic proxies. A pulse estimate alone does not identify taal or theka. Section candidates and informative-passage rankings use measured cues and remain heuristic. Detailed acoustic calls accept at most120 seconds. Plot availability is not evidence that the VLM has viewed its pixels; image inspection must occur explicitly.
+
+\section{Textual knowledge and citations}
+The local knowledge store contains two supplied books plus365 registered web-text files at the latest intake. PDF sources use real physical page citations. Plain text uses exact line ranges. SQLite FTS search retrieves source passages; source lookup verifies snapshot checksums. Content-addressed copies preserve citations when original downloads later change. Identical contents deduplicate; changed contents create new source IDs and earlier versions remain citable.
+
+The existing \texttt{search\_corpus}, \texttt{get\_source}, \texttt{get\_page} and source-backed concept tools expose these materials. Run
+\begin{verbatim}
+.venv/bin/python3 AI_system_v4/run.py --update-knowledge
+\end{verbatim}
+after adding files under \path{data/v4/knowledge/web_text/}. There is no automatic watcher or agent-triggered ingestion. Sources remain unreviewed and reviewed structured rules remain absent. A missing structured pakad lookup should lead to source search, not an invented rule. A textbook statement about a raag is not evidence that the query recording exhibits it.
+
+\section{Qwen and the evidence protocol}
+One local Qwen3-VL-4B-Instruct instance serves four logical roles sequentially. It uses pinned pretrained weights with NF4 quantisation, an8,192-token context, up to1,536 generated tokens per action and up to two requested images. Sampling is disabled. No raag-specific language-model fine-tuning occurred. Audio encoders and measurement tools process sound; Qwen reads results and explicitly requested plots.
+
+\begin{center}\begin{tabular}{lp{105mm}}\toprule
+Role&Responsibility\\\midrule
+Master&Plan, delegate, maintain hypotheses and combine cited evidence.\\
+Geometry&Inspect compatible vectors, references and trajectories.\\
+Acoustic&Measure selected-query passages and disclose estimator limitations.\\
+Knowledge&Retrieve attributable textbook/web evidence and review status.\\\bottomrule
+\end{tabular}\end{center}
+
+Qwen emits one typed JSON action. Python validates fields, role permissions and arguments, executes an allowlisted function and assigns an evidence ID. Specialists return concise role-owned observations. Only the master dispatches and finalises. Registered source/artifact links and numeric claims undergo validation; these checks do not prove free-text semantic entailment or musical truth. Arbitrary generated Python, unrestricted filesystem/network execution and autonomous feedback writes are unavailable.
+
+The shared default question requests geometry, acoustic and knowledge assessments, up to three candidate raags, distinguishing source characteristics and targeted acoustic follow-up. It is a prompt instruction, not a controller-enforced three-role completion gate. Model routing can still fail or ignore useful evidence.
+
+\subsection{Current budgets and failures}
+Overall time, total-tool and dispatch ceilings are unlimited. Each specialist task permits16 tool calls and invalid actions receive up to8 repairs. Context/output limits, duplicate-call/task guards and role/source checks remain. Unlimited runtime does not guarantee progress: repeated invalid cross-role citations can still terminate an investigation. A completed HTTP background job and a successful investigation are separate states.
+
+\section{Full coverage and Studio workflow}
+With Full coverage off, Qwen chooses its tools and passages from the question. Manual Start/End controls affect manual buttons only; they do not constrain Qwen's investigation.
+
+With Full coverage on, deterministic Python collection precedes Qwen:
+\begin{enumerate}
+\item Retrieve whole-recording fitting neighbours in the selected space.
+\item Attempt every prepared chronological embedding window without the ordinary200-window sampling cap. Record passage candidates, heuristic changes and failed windows.
+\item Measure waveform, pitch and absolute STFT for30-second start/middle/end passages. Short recordings deduplicate these intervals.
+\item Supply and display an authoritative coverage record independently of Qwen's prose.
+\end{enumerate}
+Embedding coverage is the union length $|\bigcup_i I_i|$, not the sum of overlapping durations. Detailed acoustic coverage is a separate union of successful passage intervals. Full embedding coverage does not mean exhaustive acoustic analysis or complete musical understanding. Partial inputs and failed tools remain visible.
+
+The user selects an encoder, adds query audio, prepares it, optionally requests direct reference matches, chooses Full coverage and investigates. Preparation computes reusable query features; it does not train. An encoder switch may require preparing that encoder's native query features. Existing references stay separate from uploads.
+
+\section{Corrections and learning}
+The human correction control stores recording ID, interval and label with \texttt{staged\_unreviewed} and \texttt{learning\_applied=False}. It changes neither the encoder nor the classifier, reference memory or Qwen weights. An identical future query can repeat the mistake.
+
+Reviewed/versioned reference admission, regression-tested periodic CNN updates and measured active-learning benefit are future work. Earlier systems' learning implementations must not be advertised as current V4 functionality.
+
+\section{Tool compatibility and complete permissions}
+Acoustic and book tools operate independently of encoder choice, subject to prepared/valid measurements and source availability. Vector, neighbour, trajectory, region and PCA tools require a compatible space/index. Melodic geometry additionally needs valid descriptor blocks. Matching classifier heads exist only for fitted CNN dimensions. Native CultureMERT/MuQ have no raag heads. The historical V2 pitch classifier is already exposed through the existing geometry classification control with \texttt{model\_version=v2\_pitch}; it returns top-five comparative predictions through a guarded subprocess. Its existing120-second timeout can make long fresh-audio extraction unavailable. V2 is a classifier control, not a common embedding coordinate system or a newly integrated multi-backbone workflow.
+
+The following70 registered P0 entries include reserved master actions and human-only correction staging. P1 proposals are excluded. Missing reviewed rules/contours can make a registered function unavailable. Every caller remains subject to these prerequisites. Studio's one-shot mode disables interactive user-confirmation actions.
+\small
+\begin{longtable}{@{}p{48mm}p{80mm}p{23mm}@{}}
+\toprule Tool & Function & Allowed caller\\\midrule\endhead
+\texttt{audio\_info} & Duration, sample rate, channels, decode status. & Acoustic\\
+\texttt{get\_global\_tonic} & Stored Sa, provenance and validity. & Acoustic\\
+\texttt{estimate\_tonic} & Estimate and cache whole-recording Sa. & Acoustic\\
+\texttt{waveform} & Timestamped waveform plot. & Acoustic\\
+\texttt{spectrogram} & Absolute or tonic-relative STFT plot. & Acoustic\\
+\texttt{pitch\_contour} & Predominant melody and voicing mask. & Acoustic\\
+\texttt{swara\_sequence} & Stable note candidates relative to estimated Sa. & Acoustic\\
+\texttt{pitch\_histogram} & Pitch occupancy with valid coverage. & Acoustic\\
+\texttt{register\_distribution} & Lower, middle and upper register fractions. & Acoustic\\
+\texttt{note\_transitions} & Transitions between stable swara events. & Acoustic\\
+\texttt{melodic\_direction} & Ascending, descending and stationary movement. & Acoustic\\
+\texttt{phrase\_candidates} & Propose phrases using pauses and contour changes. & Acoustic\\
+\texttt{match\_phrase} & Align passage against a stored notation or contour. & Acoustic\\
+\texttt{compare\_contours} & DTW contour distance and plot. & Acoustic\\
+\texttt{detect\_repetition} & Find recurring melodic or rhythmic intervals. & Acoustic\\
+\texttt{percussion\_activity} & Percussive onset and energy proxy. & Acoustic\\
+\texttt{tempo\_estimate} & Pulse and candidate tempo. & Acoustic\\
+\texttt{rhythmic\_periodicity} & Recurring rhythmic periods. & Acoustic\\
+\texttt{lead\_melody\_quality} & Pitch coverage and reliability proxy, not vocal proof. & Acoustic\\
+\texttt{section\_candidates} & Possible section boundaries from measured cues. & Acoustic\\
+\texttt{informative\_passages} & Rank windows by melodic coverage and reliability. & Acoustic\\
+\texttt{audio\_excerpt} & Timestamped audio artifact for user playback. & Acoustic\\
+\texttt{search\_corpus} & Source passages with page or line citations. & Knowledge\\
+\texttt{get\_source} & Bibliographic record and provenance. & Knowledge\\
+\texttt{get\_page} & Source page or text block and its provenance. & Knowledge\\
+\texttt{define\_concept} & Retrieve source-backed musical definition. & Knowledge\\
+\texttt{list\_raags} & List available knowledge entries. & Knowledge\\
+\texttt{get\_raag\_rules} & Retrieve structured characteristics and status. & Knowledge\\
+\texttt{get\_pakad} & Retrieve documented phrase variants. & Knowledge\\
+\texttt{get\_aroha\_avaroha} & Documented ascent and descent patterns. & Knowledge\\
+\texttt{get\_chalan} & Retrieve characteristic melodic movement. & Knowledge\\
+\texttt{get\_related\_raags} & Retrieve related or confusable raags. & Knowledge\\
+\texttt{compare\_raag\_rules} & Compare shared and distinguishing rules. & Knowledge\\
+\texttt{find\_raags\_by\_swaras} & Rank compatible note sets conservatively. & Knowledge\\
+\texttt{get\_taal\_rules} & Retrieve cycle and theka descriptions. & Knowledge\\
+\texttt{query\_relationships} & Search source-backed graph edges. & Knowledge\\
+\texttt{knowledge\_coverage} & Report missing and unreviewed knowledge. & Knowledge\\
+\texttt{list\_spaces} & List available versioned representations. & Geometry\\
+\texttt{encoder\_info} & Dimension, readiness and classifier compatibility. & Geometry\\
+\texttt{search\_dataset} & Retrieve fitting records by metadata. & Geometry\\
+\texttt{get\_performance} & Retrieve recording metadata and source identity. & Geometry\\
+\texttt{get\_chunks} & Retrieve timestamped chunks. & Geometry\\
+\texttt{get\_embedding} & Retrieve vector metadata and array artifact. & Geometry\\
+\texttt{resolve\_embedding} & Resolve vector to recording and interval. & Geometry\\
+\texttt{encode\_passage} & Encode selected interval in compatible space. & Geometry\\
+\texttt{nearest\_chunks} & Retrieve nearest fitting passages. & Geometry\\
+\texttt{nearest\_performances} & Retrieve nearest fitting performances. & Geometry\\
+\texttt{nearest\_melodic\_phrases} & Shortlist and align reference contours. & Geometry\\
+\texttt{compare\_embeddings} & Cosine and Euclidean distances in same space. & Geometry\\
+\texttt{raag\_neighbourhood} & Reference distribution and summary statistics. & Geometry\\
+\texttt{compare\_regions} & Compare support for competing reference regions. & Geometry\\
+\texttt{trajectory} & Chronological vectors and reference candidates. & Geometry\\
+\texttt{find\_changes} & Heuristic changes between adjacent vectors. & Geometry\\
+\texttt{project\_pca} & Fit reference PCA and plot query trajectory. & Geometry\\
+\texttt{plot\_dimensions} & Plot valid coordinate pair (zero-based). & Geometry\\
+\texttt{reference\_diversity} & Count distinct parent groups and known artists. & Geometry\\
+\texttt{embedding\_health} & Norms, variance, effective rank, cosine collapse. & Geometry\\
+\texttt{classification\_baseline} & Compatible CNN or historical V2 classifier control. & Geometry\\
+\texttt{dispatch} & Delegate a typed task to one specialist. & Master action\\
+\texttt{get\_capabilities} & Report actual available tools, models, corpus. & Master\\
+\texttt{get\_investigation\_state} & Retrieve current ledger state. & Master\\
+\texttt{add\_hypothesis} & Register candidate explanation. & Master\\
+\texttt{update\_hypothesis} & Revise candidate based on recorded evidence. & Master\\
+\texttt{compare\_hypotheses} & Retrieve supporting and contradictory evidence. & Master\\
+\texttt{get\_evidence} & Retrieve full evidence records. & Master\\
+\texttt{inspect\_artifact} & Load existing plot for VLM. & Master\\
+\texttt{check\_evidence} & Validate source, timestamp and measurement links. & Master\\
+\texttt{request\_user\_input} & Scope clarification in interactive API mode. & Master API only\\
+\texttt{stage\_correction} & Save an unreviewed label without applying learning. & Human UI only\\
+\texttt{finalise} & Submit a typed report with evidence and limitations. & Master action\\
+\bottomrule\end{longtable}\normalsize
+\section{End-to-end architecture}
+\begin{center}\begin{tikzpicture}[node distance=9mm]
+\node[box](audio){Query audio\\query-only identity};
+\node[box,right=of audio](prep){Preparation\\masks and timestamps};
+\node[box,right=of prep](vec){Selected encoder\\query vectors};
+\node[box,below=15mm of audio](sources){Fitting references\\and cited text sources};
+\node[box,below=15mm of prep](tools){Validated acoustic,\\geometry, knowledge tools};
+\node[box,below=15mm of vec](qwen){Qwen master\\and specialists};
+\node[box,below=12mm of tools](ledger){Evidence ledger\\coverage and validation};
+\node[box,right=of ledger](ui){Studio report\\plots and source playback};
+\draw[flow](audio)--(prep);\draw[flow](prep)--(vec);
+\draw[flow](vec.south)--++(0,-4mm)-|(tools.north);
+\draw[flow](sources)--(tools);\draw[flow,<->](tools)--(qwen);
+\draw[flow](tools)--(ledger);\draw[flow](qwen.south)|-(ledger.east);
+\draw[flow](ledger)--(ui);
+\end{tikzpicture}\end{center}
+
+Full coverage adds deterministic evidence collection before the Qwen stage. Human corrections remain a staged side channel, without a feedback arrow into model fitting or reference memory.
+
+\section{Implementation map and practical limits}
+\begin{itemize}
+\item \path{meikural/encoder.py, training.py}: scratch representation and fitting.
+\item \texttt{preprocessing.py, registry.py}: input identities, features and query roles.
+\item \texttt{pretrained.py, spaces.py, geometry.py}: frozen encoders and compatible spaces.
+\item \texttt{tools.py, acoustics.py}: typed measurements and reference operations.
+\item \texttt{knowledge.py}: indexed sources and verified citations.
+\item \texttt{orchestrator.py, coverage.py, llm.py}: state machine, forced collection and local model.
+\item \path{prompts/*.txt, configs/system.json}: task/role instructions and current limits.
+\item \path{studio.py, templates/, static/}: loopback interface and evidence display.
+\end{itemize}
+Run \path{.venv/bin/python3 AI_system_v4/run.py} and open \url{http://127.0.0.1:8769}. Restart/refresh after Python/template changes. The service processes one job at a time. Heavy preparation and multiple encoders can take time; limited GPU memory remains a deployment constraint.
+
+Current software tests verify mechanics, source preservation, masks, role restrictions and evidence access. They do not establish benchmark accuracy, independent pitch truth, reliable unknown detection, semantic musical grounding or learning from corrections. Local checkpoints, copyrighted audio, text databases and derived caches remain outside Git.
+
+\section{Sources for this guide}
+This guide describes the current V4 source and configuration, not the original build guide's historical defaults. Primary repository references are \path{AI_system_v4/docs/implementation.md}, \texttt{pretrained\_encoders.md}, \texttt{textbook\_intake.md}, \texttt{full\_coverage.md}, \path{configs/system.json}, the four role prompts and \path{prompts/default_question.txt}. The complete tool registry originates in \path{build_guide/MEIKURAL_V4_Implementation.md} with runtime restrictions in \texttt{tools.py} and \texttt{orchestrator.py}. Historical tool descriptions in the presentation manifest are supplemented here with current budget, source-intake and permission details. Existing exact check receipts distinguish synthetic/HTTP verification from real local-model runs.
+\end{document}
