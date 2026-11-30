@@ -33,9 +33,9 @@ def ingest_available_books():
 
 
 def readiness():
-    from meikural.geometry import Geometry
     from meikural.knowledge import Knowledge
     from meikural.registry import Registry
+    from meikural.spaces import Geometry
 
     registry = Registry()
     spaces = Geometry(registry).spaces()

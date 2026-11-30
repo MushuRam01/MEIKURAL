@@ -1,0 +1,119 @@
+{
+  "scope": "backend integration and bounded mechanics only; full native production reference indexes not built",
+  "system_version": "meikural_v4_002",
+  "technical_tests": {
+    "passed": 55,
+    "seconds": 4.95
+  },
+  "models": {
+    "culturemert": {
+      "seconds": 6.637686944013694,
+      "dimension": 768,
+      "reference_fixture_assets": 2,
+      "reference_fixture_chunks": 4,
+      "peak_gpu_mib": 493.056640625
+    },
+    "muq": {
+      "seconds": 7.163845421018777,
+      "dimension": 1024,
+      "reference_fixture_assets": 2,
+      "reference_fixture_chunks": 4,
+      "peak_gpu_mib": 1387.12548828125
+    }
+  },
+  "actual_tool_statuses": {
+    "culturemert": {
+      "encoder_info": "ok",
+      "get_embedding": "ok",
+      "encode_passage": "ok",
+      "nearest_performances": "ok",
+      "nearest_chunks": "ok",
+      "trajectory": "ok",
+      "embedding_health": "ok",
+      "project_pca": "ok",
+      "plot_dimensions": "ok",
+      "classification_baseline": "unavailable"
+    },
+    "muq": {
+      "encoder_info": "ok",
+      "get_embedding": "ok",
+      "encode_passage": "ok",
+      "nearest_performances": "ok",
+      "nearest_chunks": "ok",
+      "trajectory": "ok",
+      "embedding_health": "ok",
+      "project_pca": "ok",
+      "plot_dimensions": "ok",
+      "classification_baseline": "unavailable"
+    }
+  },
+  "cross_space_refused": true,
+  "preserved_cnn_releases": {
+    "D64": "f4141e85fee5fa2f8215eb5fa4a3ef4c7bf66a4ae72007b0cb17d2e3923fb393",
+    "D256": "53430a305ac7e279f29cf44a3aa44cf8d023d27af8199b55cc76174efb0ef14d",
+    "D128": "ae17ae508afd476651e369cda5810f60af9bcc5b78cc511d3492aa013953a13b"
+  },
+  "qwen": {
+    "checks": {
+      "complete": true,
+      "capability_tool": true,
+      "real_passage": true,
+      "real_neighbours": true,
+      "valid_citations": true
+    },
+    "status": "passed",
+    "seconds": 35.69632083599572,
+    "tools": 3,
+    "final": {
+      "candidates": [],
+      "conclusion": "Encoder muq is a frozen raw-audio encoder with 1024 dimensions, compatible with embeddings and neighbours, not classification_baseline. The passage from pid hf-2c27fa7321d20f2802883193 [0.0, 5.0] was encoded and matched to performance hf-9fc9dbbbbdacb6f66b3c1f74 with label Ahir bhairav, cosine similarity 0.676754891872406. Reference index is ready, but no artist or parent group metadata is available for the neighbour. PCA or trajectory analysis requires additional tools not yet dispatched.",
+      "evidence_ids": [
+        "E0001",
+        "E0002",
+        "E0003"
+      ],
+      "limitations": [
+        "Encoder muq has no fitted head, so classification_baseline is incompatible. Reference index is ready, but no artist or parent group metadata is available for the neighbour. PCA or trajectory analysis requires additional tools not yet dispatched."
+      ],
+      "status": "insufficient_evidence",
+      "type": "finalise"
+    },
+    "peak_gpu_mib": 4232.23095703125,
+    "scope": "actual Studio API, pinned Qwen and MuQ with two separate mechanics-only reference recordings; a real five-second MuQ forward while Qwen owns GPU; no accuracy claim"
+  },
+  "semantic_findings": [
+    "Whole-performance nearest_performances result was described as a match for the separately encoded five-second passage.",
+    "Final text claimed no parent-group metadata was available although the retrieved neighbour included parent_group_id."
+  ],
+  "status": "technical_integration_passed_with_known_free_text_grounding_errors",
+  "artifacts": {
+    "AI_system_v4/artifacts/verification/pretrained_001/tool_checks.json": "b43c2d34d0139ba5dc0030ee3159c78525e88959627ad35bc9f40a21d51d7f69",
+    "AI_system_v4/artifacts/verification/pretrained_001/qwen_check.json": "33ea00b749f85ca5072afab22b0fdc871b359b69b7ee8521c30e10deeea4484f",
+    "AI_system_v4/artifacts/verification/pretrained_001/qwen_ledger.json": "21fec4a6b7970a255cd8161178dccb70c93c19f03384c4ef2ead1ef2bd449c2d"
+  },
+  "studio_api": {
+    "status": "passed",
+    "scope": "fresh Flask API/template checks; no visual browser check",
+    "choices": {
+      "culturemert": {
+        "available": true,
+        "dimension": 768,
+        "full_index_ready": false,
+        "classifier": false
+      },
+      "muq": {
+        "available": true,
+        "dimension": 1024,
+        "full_index_ready": false,
+        "classifier": false
+      }
+    },
+    "cnn_choices_present": [
+      "D64",
+      "D128",
+      "D256",
+      "D512",
+      "D1024"
+    ]
+  }
+}

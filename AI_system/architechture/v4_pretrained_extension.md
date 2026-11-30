@@ -1,0 +1,9 @@
+# V4 pretrained-space integration decision
+
+The user authorised CultureMERT and MuQ in the existing V4 backend, shared tools except incompatible operations, documentation and then an evaluation/example phase. Implementation lives under `AI_system_v4/`; previous systems and raw sources remain frozen. The `meikural.spaces.Geometry` extension inherits the existing checksummed CNN geometry implementation rather than editing fitted numerical source files and invalidating D64/D128/D256.
+
+Pinned frozen models retain native dimensions: CultureMERT768 and MuQ1024. Raw mono24-kHz audio is continuously decoded, existing V4 windows are preserved, and real unpadded contexts at most5s are pooled into chunks and duration-weighted available-recording vectors. Each encoder has separate code/model/runtime/dataset-bound feature/index identities. Only complete fitting-role coverage can publish references; selection caches are separate nonreference evidence. No native supervised heads or fine-tuning are introduced.
+
+Shared geometry APIs remain. One new `encoder_info` capability tool distinguishes provisioned weights, pending reference indexes and unavailable classifier heads. Cross-space vector comparisons are refused. Native encoders do not depend on provided/estimated Sa and are not guaranteed tonic-invariant. Pretraining overlap is unknown, including possible CompMusic exposure. No independent recognition claim follows from pretrained availability.
+
+The software and bounded real checks are complete; full production frozen extraction/indexing remains user-launched. The two-reference verification indexes stay separate mechanics fixtures. Actual Qwen/tool I/O passed, but observed natural-language scope/metadata mistakes remain evaluation limitations. Usage and exact evidence: [V4 pretrained documentation](../../AI_system_v4/docs/pretrained_encoders.md), [checks](../../AI_system_v4/docs/pretrained_build_checks.json).

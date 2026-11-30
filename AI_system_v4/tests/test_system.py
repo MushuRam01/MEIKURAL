@@ -260,7 +260,7 @@ def tools():
 
 
 def test_all_p0_schemas_and_query_truth_hiding(tools):
-    assert len(tools.catalogue) == 69
+    assert len(tools.catalogue) == 70
     pid = "hf-2c27fa7321d20f2802883193"
     tools.query_pid = pid
     result = tools.call("get_performance", {"pid": pid})["measurements"]

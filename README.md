@@ -1,6 +1,6 @@
 # MEIKURAL
 
-**Current build: [V4](AI_system_v4/README.md).** Local Qwen3-VL investigation, small scratch CNNs and an encoder-selectable interface. D64 is trained/indexed; development recognition remains poor. Other encoders have [separate training launchers](AI_system_v4/docs/encoder_training.md).
+**Current build: [V4](AI_system_v4/README.md).** Local Qwen3-VL investigation, small scratch CNNs and an encoder-selectable interface. D64 is trained/indexed; development recognition remains poor. CNNs have [separate training launchers](AI_system_v4/docs/encoder_training.md); frozen [CultureMERT/MuQ backends](AI_system_v4/docs/pretrained_encoders.md) are integrated with explicit reference-encoding scripts.
 
 ```bash
 # Interface now: http://127.0.0.1:8769

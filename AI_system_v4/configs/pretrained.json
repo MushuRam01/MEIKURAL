@@ -1,0 +1,22 @@
+{
+  "version": "pretrained_v1",
+  "sample_rate": 24000,
+  "context_seconds": 5,
+  "minimum_seconds": 1,
+  "precision": "float32",
+  "pooling": "unpad_last_hidden_frame_mean_then_duration_mean_then_l2;overlap_weighted_unit_chunk_mean_then_l2",
+  "models": {
+    "culturemert": {
+      "model_id": "ntua-slp/CultureMERT-95M",
+      "revision": "ccf7140a8531cb6d48e6f12b947f235c6cc1bab6",
+      "dimension": 768,
+      "license": "CC-BY-NC-4.0"
+    },
+    "muq": {
+      "model_id": "OpenMuQ/MuQ-large-msd-iter",
+      "revision": "0562a57814f6f8bbd9fdea0a25921a2fce1a841a",
+      "dimension": 1024,
+      "license": "CC-BY-NC-4.0"
+    }
+  }
+}

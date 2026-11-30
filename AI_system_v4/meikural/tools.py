@@ -19,9 +19,9 @@ from meikural.common import (
     safe_id,
     save_json,
 )
-from meikural.geometry import Geometry
 from meikural.knowledge import Knowledge
 from meikural.preprocessing import load_payload
+from meikural.spaces import Geometry
 
 
 def catalogue():
@@ -625,7 +625,7 @@ class Tools:
         return result
 
     def embedding(self, pid, space, start=None, end=None):
-        selected, _, _ = self.geo.memory(space)
+        selected = self.geo.space(space)
         vector, valid = self.geo.encode(pid, space, start, end)
         eid = (
             "embedding-"
@@ -667,6 +667,8 @@ class Tools:
         return result, data
 
     def geometry(self, name, **a):
+        if name == "encoder_info":
+            return self.geo.encoder_info(a["space"])
         if name == "list_spaces":
             return {
                 "spaces": self.geo.spaces(),
@@ -858,6 +860,12 @@ class Tools:
                     }
                 return json.loads(result.stdout)
             spaces = {s["choice"]: s for s in self.geo.spaces()}
+            if choice in ("culturemert", "muq"):
+                return {
+                    "status": "unavailable",
+                    "reason": "Frozen pretrained encoder has no supervised classifier; use nearest_performances or nearest_chunks",
+                    "encoder": choice,
+                }
             if choice not in spaces or choice == "melodic":
                 raise FileNotFoundError("Selected trained CNN classifier unavailable")
             vector, _ = self.geo.encode(a["pid"], choice)
@@ -984,7 +992,7 @@ class Tools:
                 "heuristic_threshold": threshold,
                 "sampled_chunks": len(vectors),
                 "total_chunks": len(chunks),
-                "warning": "At most64 distributed windows; candidate changes are not verified raag transitions",
+                "warning": f"At most {config()['tools']['trajectory_max_chunks']} distributed windows; candidate changes are not verified raag transitions",
             }
         if name in (
             "raag_neighbourhood",

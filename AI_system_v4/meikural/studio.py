@@ -115,7 +115,16 @@ def create_app(registry=None, model=None):
                     "available": choice in choices,
                     "detail": choices.get(choice),
                 }
-                for choice in ["melodic", "D64", "D128", "D256", "D512", "D1024"]
+                for choice in [
+                    "melodic",
+                    "D64",
+                    "D128",
+                    "D256",
+                    "D512",
+                    "D1024",
+                    "culturemert",
+                    "muq",
+                ]
             ],
             default_encoder=default,
             recordings=[
@@ -175,9 +184,31 @@ def create_app(registry=None, model=None):
 
     @app.post("/api/prepare")
     def prepare():
-        pid = request.get_json()["pid"]
+        body = request.get_json()
+        pid = body["pid"]
+        space = body.get("space", "melodic")
+        if space not in (
+            "melodic",
+            "D64",
+            "D128",
+            "D256",
+            "D512",
+            "D1024",
+            "culturemert",
+            "muq",
+        ):
+            raise ValueError("Unknown encoder choice")
         registry.row(pid)
-        return submit(lambda progress: registry.prepare(pid, progress))
+
+        def prepare_selected(progress):
+            result = registry.prepare(pid, progress)
+            if space in ("culturemert", "muq"):
+                result["encoder_features"] = tools.geo.prepare_encoder(
+                    pid, space, progress
+                )
+            return result
+
+        return submit(prepare_selected)
 
     @app.post("/api/investigate")
     def investigate():
@@ -188,7 +219,16 @@ def create_app(registry=None, model=None):
         space = body.get("space", "melodic")
         if not question or len(question) > 8000:
             raise ValueError("Supply a question under8000 characters")
-        if space not in ("melodic", "D64", "D128", "D256", "D512", "D1024"):
+        if space not in (
+            "melodic",
+            "D64",
+            "D128",
+            "D256",
+            "D512",
+            "D1024",
+            "culturemert",
+            "muq",
+        ):
             raise ValueError("Unknown encoder choice")
         from meikural.orchestrator import Orchestrator
 

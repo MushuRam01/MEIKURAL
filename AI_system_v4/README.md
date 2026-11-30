@@ -2,7 +2,7 @@
 
 A local Hindustani music investigator with a small scratch CNN, source-backed acoustic/geometry tools, one Qwen3-VL-4B serving four logical roles, and an encoder-selectable Studio.
 
-**D64 is trained and indexed under `meikural_v4_002`.** All 1,586 fitting/selection assets are prepared. The user-launched D64 run stopped after six epochs and its saved model scored only 1/28 correct on grouped development selection; recognition quality is poor. D128/D256/D512/D1024 are prepared for separate user-launched runs. See [individual encoder training and Studio budgets](docs/encoder_training.md).
+**D64 is trained and indexed under `meikural_v4_002`.** All 1,586 fitting/selection assets are prepared. The user-launched D64 run stopped after six epochs and its saved model scored only 1/28 correct on grouped development selection; recognition quality is poor. D128 and D256 are also complete; D256 scored2/28 on grouped selection. D512/D1024 remain optional separate runs. Frozen CultureMERT and MuQ are now integrated and provisioned; their full reference indexes require the [one-time encoding scripts](docs/pretrained_encoders.md). See [individual encoder training and Studio budgets](docs/encoder_training.md).
 
 From the repository root:
 
@@ -25,7 +25,7 @@ The five encoder dimensions are **64, 128, 256, 512 and 1024**, using the same t
 
 The existing workstation dependencies and pinned VLM have been provisioned. On another checkout, use `bash AI_system_v4/scripts/setup_runtime.sh` after restoring the original local corpus and dataset artifacts. V4-only dependencies live under ignored `artifacts/runtime/`; the root CUDA Torch and V1–V3 installations are preserved. Release Qwen GPU memory or stop Studio before training.
 
-[Training efficiency and fresh-run details](docs/training_efficiency.md) · [Full implementation, architecture, parameters and commands](docs/implementation.md) · [Exact build checks](docs/build_checks.json) · [Music preprocessing](docs/music_preparation.md) · [Original dataset report](docs/dataset_preparation.json) · [Book intake](docs/textbook_intake.md) · [Implementation contract](build_guide/MEIKURAL_V4_Implementation.md)
+[CultureMERT/MuQ setup and compatibility](docs/pretrained_encoders.md) · [Training efficiency and fresh-run details](docs/training_efficiency.md) · [Full implementation, architecture, parameters and commands](docs/implementation.md) · [Exact build checks](docs/build_checks.json) · [Music preprocessing](docs/music_preparation.md) · [Original dataset report](docs/dataset_preparation.json) · [Book intake](docs/textbook_intake.md) · [Implementation contract](build_guide/MEIKURAL_V4_Implementation.md)
 
 Data live under `data/v4/`: relative read-only source links, versioned metadata and roles, masks/chunk indexes, isolated derived music caches and the knowledge store. The source view retains all 2,068 corpus assets plus 20 protected external assets. Only the inherited 1,450 fitting assets/332 parents/61 concepts enter fitting or reference memory. Other roles remain separate, including sealed tests; no chunk-random split or hidden class reduction is used. Keep the original raw trees in place.
 

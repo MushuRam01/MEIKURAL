@@ -2,6 +2,9 @@
 
 V4 is a local musical investigation prototype. All 1,586 fitting/selection assets are prepared and D64 is trained/indexed under profile002. Its saved model scored only 1/28 on grouped development selection after six epochs/early stopping. The remaining dimensions have [independent training launchers](encoder_training.md). Source audio, V1–V3 code, saved V3 weights and protected experiment roles remain unchanged. V3 remains stopped.
 
+
+Frozen CultureMERT and MuQ are integrated through a separate native-space backend; see [setup, reference encoding and compatibility](pretrained_encoders.md). D128/D256 are now also complete. Their existing numerical sources and checkpoints were preserved. New encoders use raw audio, not the CNN STFT images; their supervised classifiers are explicitly unavailable. Full native indexes remain user-launched.
+
 ## Run now
 
 From the repository root:
@@ -95,7 +98,7 @@ The official [Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Inst
 
 The root environment's Transformers4.53.2 cannot load this VLM. `bootstrap.py` puts V4-only Transformers4.57.6, Tokenizers0.22.2, Pydantic2.12.5 and matching Torchvision0.24.0+cu126 ahead of the existing environment. These files live in ignored `artifacts/runtime/`; root CUDA Torch2.9.0+cu126 and earlier systems' installed packages remain untouched. The historical V2 control runs in a clean native subprocess, checks its own original feature protocol/weights and writes new caches only under V4.
 
-All69 P0 entries from the guide have typed allowlists and real computation/lookups or data-dependent unavailability. P1 entries are not advertised. Missing reviewed pakad/taal/swara rules are unavailable knowledge, not fabricated implementations. Named roles remain hypotheses; HPSS, onset peaks, stable notes, repetitions and change points are explicitly proxies. Neighbours use original-space vectors; PCA fits only complete compatible fitting references and is visualization only. Continuous-run DTW preserves missing data and reports coverage.
+All70 P0 entries from the guide have typed allowlists and real computation/lookups or data-dependent unavailability. P1 entries are not advertised. Missing reviewed pakad/taal/swara rules are unavailable knowledge, not fabricated implementations. Named roles remain hypotheses; HPSS, onset peaks, stable notes, repetitions and change points are explicitly proxies. Neighbours use original-space vectors; PCA fits only complete compatible fitting references and is visualization only. Continuous-run DTW preserves missing data and reports coverage.
 
 One physical VLM serves master, acoustic, knowledge and geometry roles sequentially. Specialists cannot delegate or finalise. Role-specific prompts, actual action/result history, duplicate-call/task refusal and bounded context excerpts prevent uncontrolled loops. Generation stops at the first complete JSON action. Python rejects unknown fields/tools and permits at most two repair attempts,12 dispatches,60 tool calls and eight calls per specialist task. A900-second budget is checked between calls and passed to Transformers generation; a single underlying numerical/CUDA operation can finish slightly beyond a deadline. Detailed plots/DTW intervals are capped at120 seconds. Long unprepared audio must be explicitly prepared outside the bounded investigation.
 

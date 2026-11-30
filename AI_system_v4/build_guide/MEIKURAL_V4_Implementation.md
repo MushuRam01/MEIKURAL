@@ -205,6 +205,7 @@ All tools are allowlisted, typed Pydantic functions. `pid` = performance ID, `ci
 | Tool signature | One-line responsibility | Priority |
 |---|---|---|
 | `list_spaces()` | List available versioned representations. | P0 |
+| `encoder_info(space)` | Inspect the selected encoder, native dimension, pretrained context, reference readiness and unsupported classifiers. | P0 |
 | `search_dataset(raag=None,artist=None,k=10)` | Retrieve fitting records by metadata. | P0 |
 | `get_performance(pid)` | Retrieve recording metadata and source identity. | P0 |
 | `get_chunks(pid)` | Retrieve timestamped chunks. | P0 |
