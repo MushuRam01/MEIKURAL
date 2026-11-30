@@ -1,0 +1,45 @@
+{
+  "scope": "Synthetic/CPU logic and Flask HTTP wiring; no new real-audio extraction or local-Qwen generation",
+  "coverage_cases": [
+    "All prepared windows attempted in chronological order beyond the normal 200-window cap",
+    "Skipped/corrupt windows remain explicit and create union-coverage gaps",
+    "Overlapping intervals are not double-counted",
+    "Failed acoustic tools prevent complete collection",
+    "Start/middle/end passages are inside the recording; short recordings deduplicate",
+    "Absolute STFT avoids requiring a global tonic for this plot",
+    "Coverage collected before first model call; off mode performs no forced calls",
+    "API boolean is strict and reaches the orchestrator",
+    "Unlimited time reaches model after old deadline; configured finite deadline still respected",
+    "Only actual measured intervals count; summary does not turn task objectives into coverage"
+  ],
+  "limits": {
+    "max_dispatches": null,
+    "max_tool_calls": null,
+    "calls_per_task": 8,
+    "json_retries": 4,
+    "wall_seconds": null
+  },
+  "unchanged_numerical_source_sha256": {
+    "AI_system_v4/meikural/encoder.py": "e0f5003036ee38c47e87dd0af2645835467cebcd5d5b7ac661fbb91f87748e6b",
+    "AI_system_v4/meikural/training.py": "687aeb17e0cb04e16c5e8610bbca22f740f3ec86829d3549a3ce0b2031ba5fa8",
+    "AI_system_v4/meikural/geometry.py": "347a88fa78eca876825a50c8e49ee8002fa950a48f58f565092b9e05e86b2b5d",
+    "AI_system_v4/meikural/preprocessing.py": "dae465c448b8ae67e9a67b0c4bb1d002291a41fb0a015c8993809074ee449876",
+    "AI_system_v4/meikural/pretrained.py": "84d398ba6b3c9b120536bd88791ce1a9290c184b0e7032c27fab3d8616e2794c",
+    "AI_system_v4/meikural/spaces.py": "a5d7bc1c635face62b31a21f11c0c6ffd6c4ec64a148981663279cd4b21e3964"
+  },
+  "limitations": [
+    "No live long-recording/Qwen run or new recognition benchmark was performed.",
+    "Checkbox/frontend wiring and syntax were checked, but the new UI was not visually inspected in a browser.",
+    "Detailed acoustics cover three passages; broad embedding coverage is not exhaustive musical understanding.",
+    "No user service/process was restarted or stopped."
+  ],
+  "verification": {
+    "pytest_command": ".venv/bin/python3 -m pytest AI_system_v4/tests -q",
+    "passed": 82,
+    "seconds": 9.91,
+    "ruff_check": "passed",
+    "ruff_format_check": "8 files already formatted",
+    "node_check": "passed",
+    "git_diff_check": "passed"
+  }
+}

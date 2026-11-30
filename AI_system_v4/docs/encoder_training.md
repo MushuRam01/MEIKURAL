@@ -28,9 +28,9 @@ Failed commands return a nonzero shell exit status even with log capture. Fix th
 
 | Setting | Value |
 | --- | --- |
-| Investigation wall time | 900 seconds / 15 minutes |
-| Maximum specialist dispatches | 12 |
-| Maximum total tool calls | 60 |
+| Investigation wall time | Unlimited (`null`) |
+| Maximum specialist dispatches | Unlimited (`null`) |
+| Maximum total tool calls | Unlimited (`null`) |
 | Calls per specialist task | 8 |
 | JSON/schema repair attempts | 4 (five attempts including the original action) |
 | Maximum generated tokens per JSON action | 1,536 |
@@ -50,3 +50,7 @@ For short passages, the existing Start/End boxes control manual tools only. Incl
 All 44 focused V4 tests passed, including eight shell-launcher checks using a fake Python executable (four dimensions × success/failure), with correct arguments, separate logs, stderr capture and propagated failures. A mocked pipeline check verified that `--reuse-existing` skips preparation, writes its D128 campaign separately and leaves the old root journal untouched. Shell syntax, Ruff check/format and `git diff --check` passed.
 
 Read-only real checks verified all 1,586 required source/receipt sets, all61 fitting concepts, the saved D64 model/checkpoint/source identity, unchanged encoder settings and matching 1,450-performance / 9,051-chunk D64 index. Exact values and checkpoint/index hashes: [preparation receipt](encoder_preparation_002.json). No real other-encoder fitting, full comparative evaluation or larger-budget Qwen generation was launched by this preparation.
+
+## Full coverage and unlimited investigations
+
+The current Full coverage toggle and unlimited overall time/tool/dispatch limits supersede the earlier budget/recovery notes above. Four repair attempts, eight tool calls per specialist task, the per-action token/context bounds, duplicate guards and read-only permissions remain. See [full_coverage.md](full_coverage.md) for coverage semantics, restart instructions and limitations.

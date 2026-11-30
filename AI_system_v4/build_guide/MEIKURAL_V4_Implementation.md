@@ -218,8 +218,8 @@ All tools are allowlisted, typed Pydantic functions. `pid` = performance ID, `ci
 | `compare_embeddings(eid_a,eid_b)` | Cosine and Euclidean distances in same space. | P0 |
 | `raag_neighbourhood(raag,space)` | Reference distribution and summary statistics. | P0 |
 | `compare_regions(pid,raags,space)` | Compare support for competing reference regions. | P0 |
-| `trajectory(pid,space)` | Chronological vectors and candidate support. | P0 |
-| `find_changes(pid,space)` | Candidate changes via adjacent vector distances. | P0 |
+| `trajectory(pid,space,all_chunks=False)` | Chronological vectors and candidate support. | P0 |
+| `find_changes(pid,space,all_chunks=False)` | Candidate changes via adjacent vector distances. | P0 |
 | `project_pca(pid,space,raags=None)` | Fit reference PCA and plot query trajectory. | P0 |
 | `plot_dimensions(space,dim_x,dim_y,pid=None)` | Plot valid coordinate pair (zero-based). | P0 |
 | `reference_diversity(evidence_ids)` | Count distinct parent groups and known artists. | P0 |

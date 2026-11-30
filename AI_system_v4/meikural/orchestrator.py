@@ -169,7 +169,14 @@ class Orchestrator:
         self.model = model
 
     def run(
-        self, pid, question, space="melodic", progress=None, *, allow_user_input=True
+        self,
+        pid,
+        question,
+        space="melodic",
+        progress=None,
+        *,
+        allow_user_input=True,
+        full_coverage=False,
     ):
         progress = progress or (lambda message: None)
         self.tools.registry.row(pid)
@@ -182,6 +189,7 @@ class Orchestrator:
             "question": question,
             "space": space,
             "allow_user_input": allow_user_input,
+            "full_coverage": full_coverage,
             "state": "running",
             "hypotheses": [],
             "dispatches": [],
@@ -203,14 +211,59 @@ class Orchestrator:
         def persist():
             save_json(folder / "ledger.json", json_safe(ledger))
 
+        def record_tool(role, name, arguments):
+            nonlocal tool_count
+            canonical = digest([name, arguments])
+            if canonical in calls:
+                raise ValueError(
+                    "Identical tool call already executed; use existing evidence IDs"
+                )
+            spec = self.tools.catalogue.get(name)
+            if not spec or spec["role"] != role:
+                raise ValueError("Unknown/forbidden tool for role")
+            if (
+                limits["max_tool_calls"] is not None
+                and tool_count >= limits["max_tool_calls"]
+            ):
+                raise RuntimeError("Total tool budget exhausted")
+            calls.add(canonical)
+            tool_count += 1
+            progress(f"{role}: {name}")
+            try:
+                result = self.tools.call(name, arguments, role)
+            except (ValueError, RuntimeError, OSError) as error:
+                result = {"status": "error", "reason": str(error)}
+            eid = "E" + str(len(ledger["evidence"]) + 1).zfill(4)
+            entry = {
+                "evidence_id": eid,
+                "agent": role,
+                "tool": name,
+                "arguments": arguments,
+                "result": result,
+                "performance_id": pid,
+                "created_elapsed_seconds": time.monotonic() - began,
+            }
+            ledger["evidence"][eid] = entry
+            ledger["trace"].append(
+                {"role": role, "name": name, "evidence_id": eid, "result": result}
+            )
+            persist()
+            return entry
+
         def act(role, objective, arguments, budget):
             nonlocal tool_count, dispatches, stop
             retries = 0
             local_calls = 0
             errors = []
             history = []
-            while time.monotonic() - began < limits["wall_seconds"]:
-                if tool_count >= limits["max_tool_calls"]:
+            while (
+                limits["wall_seconds"] is None
+                or time.monotonic() - began < limits["wall_seconds"]
+            ):
+                if (
+                    limits["max_tool_calls"] is not None
+                    and tool_count >= limits["max_tool_calls"]
+                ):
                     raise RuntimeError("Total tool budget exhausted")
                 schema = self.tools.schemas(role)
                 if not allow_user_input:
@@ -235,7 +288,10 @@ class Orchestrator:
                         "elapsed_seconds": round(time.monotonic() - began, 1),
                         "remaining_wall_seconds": max(
                             1, limits["wall_seconds"] - (time.monotonic() - began)
-                        ),
+                        )
+                        if limits["wall_seconds"] is not None
+                        else None,
+                        "coverage": ledger.get("coverage"),
                         "hypotheses": ledger["hypotheses"],
                         "specialist_results": ledger["specialist_results"][-3:]
                         if role == "master"
@@ -245,16 +301,20 @@ class Orchestrator:
                             for t in ledger["dispatches"]
                             if t.get("status") == "complete"
                         ][-5:],
-                        "remaining_dispatches": limits["max_dispatches"] - dispatches,
+                        "remaining_dispatches": limits["max_dispatches"] - dispatches
+                        if limits["max_dispatches"] is not None
+                        else None,
                         "recent_evidence": [
                             e
                             for e in ledger["evidence"].values()
                             if role == "master" or e.get("agent") == role
                         ][-3:],
                         "validation_errors": errors[-2:],
-                        "budget": budget - local_calls,
+                        "budget": budget - local_calls if budget is not None else None,
                     }
                 )
+                if full_coverage:
+                    system += "\nFull-coverage evidence has ALREADY been collected by Python. Use the coverage record and its real evidence IDs. Do not repeat that work or obey a conflicting request to restart it. Embedding scan and detailed acoustic intervals are distinct. Disclose gaps, failed tools and sampling. Retrieve get_evidence when more detail is needed; finalise from available evidence if identity remains uncertain."
                 context["history"] = history[-4:]
                 progress(f"{role}: deciding next action")
                 images = []
@@ -288,39 +348,13 @@ class Orchestrator:
                             raise ValueError(
                                 f"Acoustic measurements must use the selected query pid {pid}; use compare_contours for explicit query/reference comparisons"
                             )
-                        if local_calls >= budget:
+                        if budget is not None and local_calls >= budget:
                             raise ValueError(
                                 "Specialist tool budget exhausted; return specialist_result"
                             )
-                        canonical = digest([action.name, action.arguments])
-                        if canonical in calls:
-                            raise ValueError(
-                                "Identical tool call already executed; use existing evidence IDs"
-                            )
-                        spec = self.tools.catalogue.get(action.name)
-                        if not spec or spec["role"] != role:
-                            raise ValueError("Unknown/forbidden tool for role")
-                        calls.add(canonical)
-                        tool_count += 1
+                        entry = record_tool(role, action.name, action.arguments)
+                        result = entry["result"]
                         local_calls += 1
-                        progress(f"{role}: {action.name}")
-                        try:
-                            result = self.tools.call(
-                                action.name, action.arguments, role
-                            )
-                        except (ValueError, RuntimeError, OSError) as error:
-                            result = {"status": "error", "reason": str(error)}
-                        eid = "E" + str(len(ledger["evidence"]) + 1).zfill(4)
-                        entry = {
-                            "evidence_id": eid,
-                            "agent": role,
-                            "tool": action.name,
-                            "arguments": action.arguments,
-                            "result": result,
-                            "performance_id": pid,
-                            "created_elapsed_seconds": time.monotonic() - began,
-                        }
-                        ledger["evidence"][eid] = entry
                         history.append(
                             {
                                 "role": "user",
@@ -331,15 +365,6 @@ class Orchestrator:
                                 ),
                             }
                         )
-                        ledger["trace"].append(
-                            {
-                                "role": role,
-                                "name": action.name,
-                                "evidence_id": eid,
-                                "result": result,
-                            }
-                        )
-                        persist()
                         retries = 0
                         if result.get("status") == "needs_user":
                             if not allow_user_input:
@@ -351,7 +376,10 @@ class Orchestrator:
                             )
                             return None
                     elif isinstance(action, Dispatch):
-                        if dispatches >= limits["max_dispatches"]:
+                        if (
+                            limits["max_dispatches"] is not None
+                            and dispatches >= limits["max_dispatches"]
+                        ):
                             raise ValueError("Dispatch budget exhausted; finalise")
                         dispatch_key = digest(
                             [
@@ -464,6 +492,16 @@ class Orchestrator:
             raise RuntimeError("Investigation wall-clock budget exhausted")
 
         try:
+            if full_coverage:
+                from meikural.coverage import collect_coverage
+
+                progress(
+                    "Full coverage: scanning every prepared window, then start/middle/end acoustic passages"
+                )
+                ledger["coverage"] = collect_coverage(
+                    self.tools.registry, pid, space, record_tool
+                )
+                persist()
             act("master", question, {"selected_space": space}, limits["max_tool_calls"])
             if isinstance(stop, Final):
                 ledger.update(

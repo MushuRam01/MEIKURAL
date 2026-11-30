@@ -85,7 +85,13 @@ def test_evaluation_source_or_prompt_change_invalidates_cache(tmp_path, monkeypa
     root = tmp_path / "AI_system_v4"
     (root / "meikural").mkdir(parents=True)
     (root / "prompts").mkdir()
-    for name in ("evaluation.py", "orchestrator.py", "llm.py", "tools.py"):
+    for name in (
+        "evaluation.py",
+        "orchestrator.py",
+        "coverage.py",
+        "llm.py",
+        "tools.py",
+    ):
         (root / "meikural" / name).write_text("fixture")
     prompt = root / "prompts/master.txt"
     prompt.write_text("first")

@@ -216,6 +216,9 @@ def create_app(registry=None, model=None):
         pid = body["pid"]
         registry.row(pid)
         question = body.get("question", "").strip()
+        full_coverage = body.get("full_coverage", False)
+        if type(full_coverage) is not bool:
+            raise ValueError("full_coverage must be a boolean")
         space = body.get("space", "melodic")
         if not question or len(question) > 8000:
             raise ValueError("Supply a question under8000 characters")
@@ -234,7 +237,12 @@ def create_app(registry=None, model=None):
 
         return submit(
             lambda progress: Orchestrator(tools, model).run(
-                pid, question, space, progress, allow_user_input=False
+                pid,
+                question,
+                space,
+                progress,
+                allow_user_input=False,
+                full_coverage=full_coverage,
             )
         )
 

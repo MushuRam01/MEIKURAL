@@ -55,7 +55,7 @@ def catalogue():
                 kind = Annotated[int, Field(ge=1, le=120)]
             elif key in ("dim_x", "dim_y"):
                 kind = Annotated[int, Field(ge=0, le=1023)]
-            elif key in ("relative",):
+            elif key in ("relative", "all_chunks"):
                 kind = bool
             elif key in (
                 "raags",
@@ -898,27 +898,40 @@ class Tools:
         if name in ("trajectory", "find_changes"):
             pid = a["pid"]
             chunks = self.registry.chunk_map[pid]
-            indices = np.unique(
-                np.linspace(
-                    0,
-                    max(0, len(chunks) - 1),
-                    min(config()["tools"]["trajectory_max_chunks"], len(chunks)),
-                    dtype=int,
+            indices = (
+                range(len(chunks))
+                if a.get("all_chunks", False)
+                else np.unique(
+                    np.linspace(
+                        0,
+                        max(0, len(chunks) - 1),
+                        min(config()["tools"]["trajectory_max_chunks"], len(chunks)),
+                        dtype=int,
+                    )
                 )
             )
             vectors = []
             intervals = []
+            skipped = []
             for i in indices:
                 c = chunks[i]
                 try:
                     v, valid = self.geo.encode(
                         pid, a["space"], c["start_seconds"], c["end_seconds"]
                     )
-                except ValueError:
+                except (ValueError, FileNotFoundError) as error:
+                    skipped.append({"chunk_id": c["chunk_id"], "reason": str(error)})
                     continue
                 if valid.all():
                     vectors.append(v)
                     intervals.append([c["start_seconds"], c["end_seconds"]])
+                else:
+                    skipped.append(
+                        {
+                            "chunk_id": c["chunk_id"],
+                            "reason": "Invalid embedding blocks",
+                        }
+                    )
             if not vectors:
                 return {
                     "status": "insufficient_evidence",
@@ -997,7 +1010,11 @@ class Tools:
                 "heuristic_threshold": threshold,
                 "sampled_chunks": len(vectors),
                 "total_chunks": len(chunks),
-                "warning": f"At most {config()['tools']['trajectory_max_chunks']} distributed windows; candidate changes are not verified raag transitions",
+                "all_chunks_requested": a.get("all_chunks", False),
+                "skipped_chunks": skipped,
+                "warning": "Every prepared window attempted; candidate changes are not verified raag transitions"
+                if a.get("all_chunks", False)
+                else f"At most {config()['tools']['trajectory_max_chunks']} distributed windows; candidate changes are not verified raag transitions",
             }
         if name in (
             "raag_neighbourhood",

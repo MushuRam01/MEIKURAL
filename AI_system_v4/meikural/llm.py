@@ -252,7 +252,7 @@ class LocalModel:
                 **inputs,
                 max_new_tokens=maximum,
                 do_sample=False,
-                max_time=float(context.get("remaining_wall_seconds", 300)),
+                max_time=context.get("remaining_wall_seconds"),
                 use_cache=True,
                 stopping_criteria=StoppingCriteriaList([OneAction()]),
             )

@@ -24,7 +24,7 @@ Keep the terminal open and visit **http://127.0.0.1:8769**. Processing runs loca
 1. Select a local recording, or upload audio and click **Add as query**.
 2. Choose the **Encoder / reference space**.
 3. Click **Prepare audio + selected encoder** and wait for completion. Prepare again after switching pretrained encoders.
-4. Enter a question and click **Investigate with Qwen**.
+4. Enter a question, optionally enable **Full coverage**, and click **Investigate with Qwen**. Full coverage scans every prepared window and measures start/middle/end passages before Qwen reasons; [coverage details and limits](AI_system_v4/docs/full_coverage.md). Investigations now have no overall time limit.
 5. Inspect **Evidence, plots & references** and **Dispatch trace and raw report**. The ledger can be downloaded.
 
 Example question, once the selected encoder's reference index is ready:

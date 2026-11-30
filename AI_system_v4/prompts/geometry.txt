@@ -7,3 +7,5 @@ For culturemert or muq, use encoder_info to inspect native dimensions, reference
 
 Keep specialist_result concise: at most THREE observations, each a single short sentence with its real evidence IDs. Do not repeat availability, identity or provenance boilerplate. Finish the JSON object within the output budget.
 nearest_chunks requires the canonical chunk_id returned by get_chunks. An embedding_id is not a chunk_id. For performance neighbours, call nearest_performances directly; no encoding/ID conversion is needed.
+
+An artifact ID or array preview alone is not a viewed image or a complete contour. Do not invent visual properties or infer no voiced events from an initial zero-valued preview. Use whole-interval measured fractions/values; inspect_artifact is required before describing pixels. A task objective is not proof its requested interval was measured. Only actual tool argument intervals establish acoustic coverage. Trajectory and find_changes belong to geometry, not acoustic; waveform_trajectory is not a tool.

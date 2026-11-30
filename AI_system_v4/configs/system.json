@@ -36,11 +36,11 @@
     "max_images": 2
   },
   "investigation": {
-    "max_dispatches": 12,
-    "max_tool_calls": 60,
+    "max_dispatches": null,
+    "max_tool_calls": null,
     "calls_per_task": 8,
     "json_retries": 4,
-    "wall_seconds": 900
+    "wall_seconds": null
   },
   "uploads": {
     "maximum_mib": 2048,

@@ -68,7 +68,13 @@ def rules_baseline(tools, pid):
 def evaluation_protocol():
     files = [
         ROOT / "AI_system_v4/meikural" / name
-        for name in ("evaluation.py", "orchestrator.py", "llm.py", "tools.py")
+        for name in (
+            "evaluation.py",
+            "orchestrator.py",
+            "coverage.py",
+            "llm.py",
+            "tools.py",
+        )
     ]
     files += sorted((ROOT / "AI_system_v4/prompts").glob("*.txt"))
     return {
