@@ -248,3 +248,69 @@ def test_all_chunks_schema_is_optional_strict_boolean():
     assert model.model_validate({"pid": "Q", "space": "muq"}).all_chunks is False
     with pytest.raises(ValueError):
         model.model_validate({"pid": "Q", "space": "muq", "all_chunks": "true"})
+
+
+def test_initial_knowledge_reuses_refs_and_searches_without_invented_notes():
+    from meikural.coverage import collect_initial_knowledge
+
+    refs = {
+        "tool": "nearest_performances",
+        "arguments": {"pid": "Q", "space": "muq"},
+        "result": {
+            "measurements": {
+                "neighbours": [
+                    {"label_name": "Bhairav", "label_id": "r1"},
+                    {"label_name": "Todi", "label_id": "r2"},
+                ]
+            }
+        },
+    }
+    calls = []
+
+    def record(role, name, args):
+        calls.append((role, name, args))
+        return {"evidence_id": f"E{len(calls)}", "result": {"status": "unavailable"}}
+
+    result = collect_initial_knowledge({"E0": refs}, "Q", "muq", record)
+    assert len(calls) == 17 and all(c[0] == "knowledge" for c in calls)
+    assert result["candidates"] == ["Bhairav", "Todi"]
+    assert sum(c[1] == "search_corpus" for c in calls) == 2
+    assert not any(c[1] in ("find_raags_by_swaras", "get_taal_rules") for c in calls)
+    assert len(result["evidence_ids"]) == 17
+    assert next(c[2] for c in calls if c[1] == "compare_raag_rules") == {
+        "raags": ["r1", "r2"]
+    }
+
+
+def test_initial_knowledge_uses_real_passage_alternatives():
+    from meikural.coverage import collect_initial_knowledge
+
+    evidence = {
+        "E1": {
+            "tool": "nearest_performances",
+            "arguments": {"pid": "Q", "space": "muq"},
+            "result": {
+                "measurements": {"neighbours": [{"label_name": "A", "label_id": "a"}]}
+            },
+        },
+        "E2": {
+            "tool": "trajectory",
+            "arguments": {"pid": "Q", "space": "muq"},
+            "result": {
+                "measurements": {
+                    "support": [
+                        {"reference_candidates": [{"label_name": "B", "label_id": "b"}]}
+                    ]
+                }
+            },
+        },
+    }
+    calls = []
+
+    def record(role, name, args):
+        calls.append(name)
+        return {"evidence_id": str(len(calls))}
+
+    result = collect_initial_knowledge(evidence, "Q", "muq", record)
+    assert result["candidates"] == ["A", "B"] and len(calls) == 17
+    assert len(evidence["E1"]["result"]["measurements"]["neighbours"]) == 1

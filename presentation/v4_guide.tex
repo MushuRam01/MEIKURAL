@@ -139,7 +139,7 @@ Knowledge&Retrieve attributable textbook/web evidence and review status.\\\botto
 
 Qwen emits one typed JSON action. Python validates fields, role permissions and arguments, executes an allowlisted function and assigns an evidence ID. Specialists return concise role-owned observations. Only the master dispatches and finalises. Registered source/artifact links and numeric claims undergo validation; these checks do not prove free-text semantic entailment or musical truth. Arbitrary generated Python, unrestricted filesystem/network execution and autonomous feedback writes are unavailable.
 
-The shared default question requests geometry, acoustic and knowledge assessments, up to three candidate raags, distinguishing source characteristics and targeted acoustic follow-up. It is a prompt instruction, not a controller-enforced three-role completion gate. Model routing can still fail or ignore useful evidence.
+The shared default question requests geometry, acoustic and knowledge assessments, up to three candidate raags, distinguishing source characteristics and targeted acoustic follow-up. The three-role reasoning instruction remains model-driven. Studio and CLI now enforce an initial Python knowledge-tool pass before model delegation: reuse the nearest candidates, call candidate rules/pakad/ascent/descent/chalan/related/coverage tools, query relationships, compare rules and search cited source text. Swara and taal tools require measured notes or a justified named taal hypothesis and remain available for follow-up. Missing structured knowledge stays unavailable. Full mixed coverage metadata is reserved for the master; specialists receive their role-filtered evidence. Model routing can still fail or ignore useful evidence.
 
 \subsection{Current budgets and failures}
 Overall time, total-tool and dispatch ceilings are unlimited. Each specialist task permits16 tool calls and invalid actions receive up to8 repairs. Context/output limits, duplicate-call/task guards and role/source checks remain. Unlimited runtime does not guarantee progress: repeated invalid cross-role citations can still terminate an investigation. A completed HTTP background job and a successful investigation are separate states.
@@ -258,7 +258,7 @@ The following70 registered P0 entries include reserved master actions and human-
 \draw[flow](ledger)--(ui);
 \end{tikzpicture}\end{center}
 
-Full coverage adds deterministic evidence collection before the Qwen stage. Human corrections remain a staged side channel, without a feedback arrow into model fitting or reference memory.
+Full coverage adds deterministic acoustic/geometry collection before the Qwen stage. Studio and CLI additionally enforce the initial candidate knowledge-tool pass regardless of that toggle. Human corrections remain a staged side channel, without a feedback arrow into model fitting or reference memory.
 
 \section{Implementation map and practical limits}
 \begin{itemize}

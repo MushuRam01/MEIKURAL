@@ -38,7 +38,7 @@
 \vspace{9mm}
 {\large Audio measurements, reference recordings\\and a local language model\par}
 \vfill
-{\small\color{Muted}Project history and V4 prototype\hfill 30 November 2026}
+{\small\color{Muted}V4 architecture and investigation\hfill 30 November 2026}
 \end{frame}
 
 \begin{frame}{Motivation}
@@ -48,7 +48,7 @@
 \item Similar note sets can belong to different raags. Movement and context matter.
 \item A useful assistant should identify informative passages, compare references and explain uncertainty.
 \end{itemize}
-\source{Project brief; V3 target design; V4 implementation guide}
+\source{Project brief; V4 implementation guide}
 \end{frame}
 
 \begin{frame}{The intended system}
@@ -67,138 +67,6 @@
 \small\color{Muted}Learning from reviewed corrections remains an intended capability. V4 currently saves corrections without applying them.
 \end{columns}
 \source{User project goals; AI\_system\_v4/README.md; meikural/tools.py}
-\end{frame}
-
-\begin{frame}{Four earlier attempts}
-\smalltable
-\begin{tabularx}{\textwidth}{@{}P{1.4cm}P{4.0cm}X@{}}
-\toprule
-Attempt & Main representation & Unresolved part of the goal\\\midrule
-STFT & Tonic-aligned spectrum and CNN & Limited closed-set experiment\\
-AI V1 & Frozen MERT, retrieval and small heads & Weak raag discrimination\\
-AI V2 & Estimated pitch and a small MLP & Better development results, limited generalisation evidence\\
-AI V3 & Acoustic, melody and rhythm hierarchy & Heavy campaign and incomplete downstream evaluation\\\bottomrule
-\end{tabularx}\par\medskip
-\medskip
-Each left important requirements unresolved. The versions are preserved as experiments and controls.
-\source{STFT\_trial/README.md; AI\_system*/README.md; V3 master recovery and stop receipts}
-\end{frame}
-
-\begin{frame}{Historical STFT classifier}
-\begin{center}
-\begin{tikzpicture}[node distance=8mm]
-\node[stage] (audio) {30-second\\audio excerpt};
-\node[stage,right=of audio] (spec) {STFT aligned\\to estimated Sa};
-\node[stage,right=of spec] (cnn) {Small CNN};
-\node[stage,right=of cnn] (class) {Scores for\\known classes};
-\draw[flow] (audio)--(spec);\draw[flow] (spec)--(cnn);\draw[flow] (cnn)--(class);
-\end{tikzpicture}
-\end{center}
-\medskip
-\begin{itemize}\setlength\itemsep{5pt}
-\item Time runs across the image. Relative pitch runs vertically.
-\item Convolutions learn local patterns from the spectral image.
-\item The original tonic-aligned configuration covered seven raags.
-\end{itemize}
-\source{STFT\_trial/src/ver1/config.json; STFT\_trial/docs/ver1.tex}
-\end{frame}
-
-\begin{frame}{Tonic normalisation and the limits of classification}
-\begin{columns}[T,onlytextwidth]
-\column{.48\textwidth}
-\statement{Pitch relative to Sa}
-\[
- c(f)=1200\log_2\left(\frac{f}{f_{\mathrm{Sa}}}\right)
-\]
-\small
-An octave spans 1,200 cents. The original aligned image uses 240 relative-frequency bins and 1,292 time frames.
-\column{.46\textwidth}
-\begin{itemize}\setlength\itemsep{6pt}
-\item Tonic errors shift the representation.
-\item The mixture includes voice, instruments and drone.
-\item A closed-set score alone does not establish novelty or an explanation.
-\item A successful passage does not validate an entire performance.
-\end{itemize}
-\end{columns}
-\source{Historical ver1 configuration; project scope. STFT internal versions are separate from AI V1--V4}
-\end{frame}
-
-\begin{frame}{AI V1: pretrained features and small supervised heads}
-\begin{center}
-\begin{tikzpicture}[node distance=8mm]
-\node[stage] (a) {Audio windows};
-\node[stage,right=of a] (b) {Frozen MERT\\features};
-\node[stage,right=of b] (c) {Retrieval and\\linear heads};
-\node[stage,right=of c] (d) {Candidates and\\abstention};
-\draw[flow](a)--(b);\draw[flow](b)--(c);\draw[flow](c)--(d);
-\end{tikzpicture}
-\end{center}
-\smalltable
-\begin{tabularx}{\textwidth}{@{}Xr@{}}\toprule
-Historical external development result & Correct performances\\\midrule
-Frozen retrieval, either reference profile & 4/20\\
-Fitted strict head, leading candidate & 6/20\\
-Fitted combined head, leading candidate & 4/20\\\bottomrule
-\end{tabularx}\par\medskip
-\small The combined profile abstained on all 20. General music features and lightweight heads did not establish dependable recognition.
-\source{AI\_system/architechture/14\_full\_retrieval\_results.md; AI\_system/README.md}
-\end{frame}
-
-\begin{frame}{AI V2: direct melodic features}
-\statement{The next hypothesis focused on pitch movement}
-\begin{itemize}\setlength\itemsep{6pt}
-\item Estimate predominant pitch and Sa from the original audio.
-\item Build 724 pitch and movement features per usable window.
-\item Fit a small pitch MLP and aggregate evidence over performances.
-\end{itemize}
-\medskip
-\smalltable
-\begin{tabularx}{\textwidth}{@{}Xr@{}}\toprule
-Selected pitch MLP & 227,133 parameters\\
-External development top-1 & 11/20\\
-External development top-3 & 15/20\\\bottomrule
-\end{tabularx}\par\medskip
-\source{AI\_system\_v2/README.md; docs/method.md; docs/results.md}
-\end{frame}
-
-\begin{frame}{What V2 left unresolved}
-\begin{itemize}\setlength\itemsep{9pt}
-\item Automatic pitch and tonic remain experimental evidence in a mixed recording.
-\item The external set had already been explored in earlier systems.
-\item Sparse calibration did not support verified whole-file identities.
-\item Broad musical reasoning and measured improvement from feedback remained open.
-\end{itemize}
-\medskip
-V2 improved this development result. It did not settle the original goal of a reliable, adaptable musical investigator.
-\source{AI\_system\_v2/README.md and docs/results.md; root AGENTS.md historical V2 section}
-\end{frame}
-
-\begin{frame}{AI V3: a hierarchy of musical evidence}
-\begin{center}
-\begin{tikzpicture}[node distance=6mm]
-\node[stage,text width=3cm] (a) {MERT frame\\tokens};
-\node[stage,text width=3cm,below=of a] (b) {Estimated melody};
-\node[stage,text width=3cm,below=of b] (c) {Rhythm features};
-\node[stage,text width=3cm,right=13mm of b] (d) {Fusion and local\\phrase hierarchy};
-\node[stage,text width=3cm,right=10mm of d] (e) {Performance\\hierarchy\\and memory};
-\draw[flow](a.east)--(d.west);\draw[flow](b.east)--(d.west);\draw[flow](c.east)--(d.west);\draw[flow](d)--(e);
-\end{tikzpicture}
-\end{center}
-\small Width 384, six attention heads, six local layers and four performance layers. Three hierarchy seeds followed by real MERT LoRA warm starts.
-\small Intended outputs included identity, novelty and musical-role evidence. Missing reviewed task labels kept several heads unavailable.
-\source{AI\_system\_v3/configs/system.json; docs/master\_003.md}
-\end{frame}
-
-\begin{frame}{Why the V3 campaign stopped}
-\begin{itemize}\setlength\itemsep{8pt}
-\item All three hierarchy members and all three adapter members finished fitting.
-\item Reference-memory creation hit a GPU-memory failure from duplicate ensemble loading.
-\item Deployment staging repaired that failure, but added CPU/GPU transfers.
-\item The user stopped the campaign during memory creation because of runtime.
-\end{itemize}
-\medskip
-The six fitted checkpoints remain intact. Downstream completion and final recognition quality were not established by this campaign.
-\source{V3 master recovery docs; master/recovery/user\_stop.json; root AGENTS.md}
 \end{frame}
 
 {\setbeamercolor{background canvas}{bg=Ink}\setbeamercolor{normal text}{fg=white}
@@ -427,6 +295,17 @@ Knowledge & Retrieve attributable source text and rule status\\\bottomrule
 \source{V4 meikural/orchestrator.py; tools.py; measured-percentage and coverage checks}
 \end{frame}
 
+\begin{frame}{Enforced initial knowledge pass}
+\begin{enumerate}
+\item Reuse retrieved candidates, or retrieve three nearest references.
+\item Run candidate rule, pakad, ascent/descent, chalan, related-raag and coverage lookups.
+\item Query candidate relationships and compare candidate rules.
+\item Search cited textbook/web passages even when structured rules are absent.
+\end{enumerate}
+\small Python records this evidence before Qwen delegation. Later agents may propose more candidates. Swara matching requires measured notes; taal lookup requires a justified named hypothesis. Missing information stays unavailable.
+\source{V4 coverage.py; Studio and CLI initial\_knowledge stage}
+\end{frame}
+
 \begin{frame}{Full coverage mode}
 \smalltable
 \begin{tabularx}{\textwidth}{@{}P{2.2cm}X@{}}\toprule
@@ -498,12 +377,12 @@ These reference tables give the exact registered name, one-line function and all
 
 \begin{frame}{Sources and editable material}
 \begin{itemize}\setlength\itemsep{7pt}
-\item Historical architecture and results: each version's README and implementation reports.
+\item Current V4 implementation, source provenance and measured limitations.
 \item Current architecture: V4 implementation, native-encoder and Full coverage guides.
 \item Tool appendix: generated from the current P0 registry and role restrictions.
 \item Exact prompt snapshot: \texttt{presentation/prompts.md}.
 \item Source map and plan coverage: \texttt{presentation/README.md} and \texttt{sources.json}.
 \end{itemize}
-\small The LaTeX source remains editable. Historical results use different experiments and must not be read as a common benchmark leaderboard.
+\small The LaTeX source remains editable. Current development results do not establish reliable recognition.
 \end{frame}
 \end{document}

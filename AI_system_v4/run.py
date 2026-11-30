@@ -85,7 +85,11 @@ def main():
             print(
                 json.dumps(
                     Orchestrator(Tools(Registry()), model).run(
-                        args.investigate, args.question, args.space, print
+                        args.investigate,
+                        args.question,
+                        args.space,
+                        print,
+                        initial_knowledge=True,
                     ),
                     indent=2,
                 )

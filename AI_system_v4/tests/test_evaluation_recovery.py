@@ -101,7 +101,11 @@ def test_evaluation_source_or_prompt_change_invalidates_cache(tmp_path, monkeypa
     assert digest(evaluation.evaluation_protocol()) != before
 
 
-def test_studio_one_click_investigation_finishes_without_confirmation():
+def test_studio_one_click_investigation_finishes_without_confirmation(monkeypatch):
+    monkeypatch.setattr(
+        "meikural.coverage.collect_initial_knowledge",
+        lambda *args: {"status": "fixture", "evidence_ids": []},
+    )
     import time
 
     from meikural.studio import create_app
@@ -130,6 +134,7 @@ def test_studio_one_click_investigation_finishes_without_confirmation():
         assert job["state"] == "complete"
         assert job["result"]["state"] == "complete"
         assert job["result"]["allow_user_input"] is False
+        assert job["result"]["knowledge_initial"]["status"] == "fixture"
     finally:
         app.extensions["v4"]["executor"].shutdown(wait=True)
 
@@ -236,7 +241,7 @@ def test_cli_shared_default_and_custom_question_are_forwarded(monkeypatch, capsy
     monkeypatch.setattr(
         Orchestrator,
         "run",
-        lambda self, pid, question, *args: (
+        lambda self, pid, question, *args, **kwargs: (
             captured.append(question) or {"state": "fixture"}
         ),
     )

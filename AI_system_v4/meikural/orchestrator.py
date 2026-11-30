@@ -177,6 +177,7 @@ class Orchestrator:
         *,
         allow_user_input=True,
         full_coverage=False,
+        initial_knowledge=False,
     ):
         progress = progress or (lambda message: None)
         self.tools.registry.row(pid)
@@ -190,6 +191,7 @@ class Orchestrator:
             "space": space,
             "allow_user_input": allow_user_input,
             "full_coverage": full_coverage,
+            "initial_knowledge": initial_knowledge,
             "state": "running",
             "hypotheses": [],
             "dispatches": [],
@@ -291,7 +293,12 @@ class Orchestrator:
                         )
                         if limits["wall_seconds"] is not None
                         else None,
-                        "coverage": ledger.get("coverage"),
+                        "coverage": ledger.get("coverage")
+                        if role == "master"
+                        else None,
+                        "initial_knowledge": ledger.get("knowledge_initial")
+                        if role in ("master", "knowledge")
+                        else None,
                         "hypotheses": ledger["hypotheses"],
                         "specialist_results": ledger["specialist_results"][-3:]
                         if role == "master"
@@ -500,6 +507,16 @@ class Orchestrator:
                 )
                 ledger["coverage"] = collect_coverage(
                     self.tools.registry, pid, space, record_tool
+                )
+                persist()
+            if initial_knowledge:
+                from meikural.coverage import collect_initial_knowledge
+
+                progress(
+                    "Initial knowledge: candidate rules, relationships and cited source search"
+                )
+                ledger["knowledge_initial"] = collect_initial_knowledge(
+                    ledger["evidence"], pid, space, record_tool
                 )
                 persist()
             act("master", question, {"selected_space": space}, limits["max_tool_calls"])

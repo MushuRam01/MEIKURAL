@@ -249,6 +249,7 @@ def create_app(registry=None, model=None):
                 progress,
                 allow_user_input=False,
                 full_coverage=full_coverage,
+                initial_knowledge=True,
             )
         )
 
