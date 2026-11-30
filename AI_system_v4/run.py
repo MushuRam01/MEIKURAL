@@ -11,6 +11,11 @@ def main():
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--prepare-model", action="store_true")
     parser.add_argument("--status", action="store_true")
+    parser.add_argument(
+        "--update-knowledge",
+        action="store_true",
+        help="Index current local web_text sources without audio preparation or training",
+    )
     parser.add_argument("--port", type=int)
     parser.add_argument("--investigate")
     parser.add_argument(
@@ -19,6 +24,16 @@ def main():
     )
     parser.add_argument("--space", default="melodic")
     args = parser.parse_args()
+    if args.update_knowledge:
+        from meikural.common import artifacts, digest, save_json
+        from meikural.knowledge import Knowledge
+
+        report = Knowledge().ingest_web_text()
+        path = artifacts() / "knowledge" / ("web_text_" + digest(report) + ".json")
+        save_json(path, report)
+        print(json.dumps({k: v for k, v in report.items() if k != "sources"}, indent=2))
+        print("Saved import receipt:", path)
+        raise SystemExit(1 if report["errors"] else 0)
     if args.self_test:
         import subprocess
         import sys

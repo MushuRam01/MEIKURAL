@@ -1,10 +1,11 @@
 """Local source-backed search. Text files use line citations, never invented PDF pages."""
 
+import hashlib
 import re
-import shutil
 import sqlite3
 import subprocess
 
+from ragsense.common import atomic_text
 from scripts.ingest_books import initialise
 
 from meikural.common import ROOT, artifacts, file_hash
@@ -25,24 +26,36 @@ class Knowledge:
         db.execute("PRAGMA foreign_keys=ON")
         return db
 
-    def ingest_text(self, path, title, source_id):
+    def ingest_text(self, path, title, source_id=None):
         path = path.resolve()
-        sha = file_hash(path)
-        lines = path.read_text(encoding="utf-8").splitlines()
+        raw = path.read_bytes()
+        sha = hashlib.sha256(raw).hexdigest()
+        text = raw.decode("utf-8")
+        lines = text.splitlines()
+        if not text.strip():
+            raise ValueError("Text source is empty; retry after download completes")
+        if file_hash(path) != sha:
+            raise ValueError("Text source changed during ingestion; retry")
+        source_id = source_id or "text-" + sha[:24]
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,100}", source_id):
+            raise ValueError("Use a simple stable source ID")
         with self.connect() as db:
             old = db.execute(
                 "SELECT * FROM sources WHERE checksum=?", (sha,)
             ).fetchone()
             if old:
+                if file_hash(self.folder / old["path"]) != sha:
+                    raise ValueError("Registered text source changed")
                 return {"status": "already_registered", "source_id": old["source_id"]}
             if db.execute(
                 "SELECT 1 FROM sources WHERE source_id=?", (source_id,)
             ).fetchone():
                 raise ValueError("Changed text source requires new source ID")
             target = self.folder / "sources" / (sha + ".txt")
-            shutil.copyfile(path, target)
+            if not target.exists():
+                atomic_text(target, text)
             if file_hash(target) != sha:
-                raise ValueError("Text source changed")
+                raise ValueError("Registered text snapshot changed")
             db.execute(
                 "INSERT INTO sources VALUES(?,?,?,?,?,?,?,?,?,?)",
                 (
@@ -110,6 +123,29 @@ class Knowledge:
             "status": "registered_unreviewed",
             "source_id": source_id,
             "line_blocks": number,
+            "rules_created": 0,
+        }
+
+    def ingest_web_text(self):
+        results, errors = [], []
+        for path in sorted((self.folder / "web_text").rglob("*.txt")):
+            relative = path.relative_to(self.folder).as_posix()
+            try:
+                if path.is_symlink():
+                    raise ValueError("Web-text intake requires regular files")
+                result = self.ingest_text(path, relative)
+                results.append({"file": relative, **result})
+            except (OSError, ValueError) as error:
+                errors.append({"file": relative, "reason": str(error)})
+        return {
+            "status": "partial" if errors else "ok",
+            "scanned_files": len(results) + len(errors),
+            "imported": sum(r["status"] == "registered_unreviewed" for r in results),
+            "already_registered": sum(
+                r["status"] == "already_registered" for r in results
+            ),
+            "sources": results,
+            "errors": errors,
             "rules_created": 0,
         }
 

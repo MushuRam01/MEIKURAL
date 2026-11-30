@@ -33,3 +33,13 @@ The existing workstation dependencies and pinned VLM have been provisioned. On a
 Data live under `data/v4/`: relative read-only source links, versioned metadata and roles, masks/chunk indexes, isolated derived music caches and the knowledge store. The source view retains all 2,068 corpus assets plus 20 protected external assets. Only the inherited 1,450 fitting assets/332 parents/61 concepts enter fitting or reference memory. Other roles remain separate, including sealed tests; no chunk-random split or hidden class reduction is used. Keep the original raw trees in place.
 
 The supplied PDF is page-indexed; the supplied text book is indexed with real line citations. There are no reviewed structured musical rules yet. Unreviewed text, notation, Sa/pitch and heuristic musical candidates are never promoted to gold automatically. Feedback is staged only; no automatic admission, memory update or model fitting occurs. V3 remains stopped with its trained weights preserved.
+
+## Update local knowledge
+
+Text files under `data/v4/knowledge/web_text/` use the same knowledge-agent search/source/page tools as the books, with local line citations. Index current additions without training or audio work:
+
+```bash
+.venv/bin/python3 AI_system_v4/run.py --update-knowledge
+```
+
+The current intake registered365 web-text files alongside the two original books. Rerun after adding files. Registered snapshots remain immutable and changed contents get new source IDs. Refresh Studio/start a new investigation to use the current corpus; the text index itself does not require a service restart. See [intake and citation behavior](docs/textbook_intake.md#local-web-text-corpus). Source claims remain unreviewed; no structured musical rules or learned weights are created.

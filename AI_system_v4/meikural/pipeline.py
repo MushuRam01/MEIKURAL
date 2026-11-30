@@ -23,6 +23,7 @@ def ingest_available_books():
                 "bor_raga_guide_text",
             )
         )
+    result.append(books.ingest_web_text())
     labels = [
         r
         for r in json.loads((ROOT / "data/v4/labels.json").read_text())

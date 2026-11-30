@@ -114,7 +114,7 @@ Use `--space muq` or an available CNN choice for another space. This is developm
 
 The canonical V4 dataset is under `data/v4/`, with versioned metadata, role assignments and read-only links to the original sources. The catalogue retains 2,068 corpus assets plus 20 protected external recordings. Fitting/reference eligibility covers **1,450 assets / 332 parent groups / 61 concepts**; 136 selection assets remain separate. Native index publication requires complete fitting coverage. Do not fit or build references by recursively combining raw and linked dataset views.
 
-Saraga/HF metadata and supplied tonic/pitch are retained with their provenance. Automatic Sa, pitch, rhythmic and section measurements are experimental evidence, not independently reviewed musical truth. Unknown artist identities remain unresolved. Two supplied textbooks support actual page/line citations; structured musical rules remain unreviewed.
+Saraga/HF metadata and supplied tonic/pitch are retained with their provenance. Automatic Sa, pitch, rhythmic and section measurements are experimental evidence, not independently reviewed musical truth. Unknown artist identities remain unresolved. Two supplied textbooks and registered local web-text excerpts support actual page/line citations; structured musical rules remain unreviewed. To index additions under `data/v4/knowledge/web_text/`, run `.venv/bin/python3 AI_system_v4/run.py --update-knowledge`. Existing knowledge-agent search/source/page tools expose them immediately.
 
 Uploads stay nonlearning queries. Corrections are **staged for review**; they do not trigger automatic retraining, reference admission or model updates. Protected evaluation material remains outside fitting and reference memory.
 

@@ -1,0 +1,116 @@
+{
+  "scope": "Real existing knowledge-agent tool calls and local Flask source route; no audio or Qwen generation",
+  "counts": {
+    "sources": 367,
+    "documents": 1551,
+    "blocks": 1541,
+    "corpus_fts": 1541,
+    "raag_rules": 0
+  },
+  "all_prior_rows_preserved": {
+    "sources": true,
+    "documents": true,
+    "blocks": true,
+    "corpus_fts": true,
+    "raag_rules": true,
+    "source_links": true,
+    "locations": true,
+    "concepts": true,
+    "relationships": true,
+    "raags": true,
+    "review_queue": true
+  },
+  "verified_registered_source_files": 367,
+  "search_and_citation_probes": [
+    {
+      "query": "Yaman",
+      "source_id": "text-d98c03b8d749ff4a228bf2c7",
+      "local_title": "web_text/ragajunglism_ragas_yaman_51da8208.txt",
+      "citation": {
+        "kind": "lines",
+        "start": 1,
+        "end": 41
+      },
+      "exact_snapshot_lines_verified": true
+    },
+    {
+      "query": "Bhairav",
+      "source_id": "text-1ac855c580699df83841e9d9",
+      "local_title": "web_text/ragajunglism_ragas_search_34abb103.txt",
+      "citation": {
+        "kind": "lines",
+        "start": 68,
+        "end": 71
+      },
+      "exact_snapshot_lines_verified": true
+    },
+    {
+      "query": "Deshkar",
+      "source_id": "text-2ffcaa66f7b845faf0e582a6",
+      "local_title": "web_text/tanarang_raag_deshkar_3abda136.txt",
+      "citation": {
+        "kind": "lines",
+        "start": 1,
+        "end": 21
+      },
+      "exact_snapshot_lines_verified": true
+    },
+    {
+      "query": "Bihag",
+      "source_id": "text-4fe7effdcad4758905b2a263",
+      "local_title": "web_text/ragajunglism_ragas_megalist_bff85db8.txt",
+      "citation": {
+        "kind": "lines",
+        "start": 914,
+        "end": 926
+      },
+      "exact_snapshot_lines_verified": true
+    },
+    {
+      "query": "Todi",
+      "source_id": "text-4fe7effdcad4758905b2a263",
+      "local_title": "web_text/ragajunglism_ragas_megalist_bff85db8.txt",
+      "citation": {
+        "kind": "lines",
+        "start": 11,
+        "end": 11
+      },
+      "exact_snapshot_lines_verified": true
+    }
+  ],
+  "source_download_http_status": 200,
+  "source_download_sha256_verified": true,
+  "foreign_keys_valid": true,
+  "rules_created": 0,
+  "verification": {
+    "pytest_command": ".venv/bin/python3 -m pytest AI_system_v4/tests -q",
+    "passed": 88,
+    "seconds": 10.09,
+    "ruff_check": "passed",
+    "ruff_format_check": "4 files formatted",
+    "node_syntax_check": "passed",
+    "git_diff_check": "passed",
+    "local_document_links": "passed",
+    "second_import": {
+      "scanned_files": 365,
+      "imported": 0,
+      "already_registered": 365,
+      "errors": []
+    },
+    "unchanged_numerical_source_sha256": {
+      "AI_system_v4/meikural/encoder.py": "e0f5003036ee38c47e87dd0af2645835467cebcd5d5b7ac661fbb91f87748e6b",
+      "AI_system_v4/meikural/training.py": "687aeb17e0cb04e16c5e8610bbca22f740f3ec86829d3549a3ce0b2031ba5fa8",
+      "AI_system_v4/meikural/geometry.py": "347a88fa78eca876825a50c8e49ee8002fa950a48f58f565092b9e05e86b2b5d",
+      "AI_system_v4/meikural/preprocessing.py": "dae465c448b8ae67e9a67b0c4bb1d002291a41fb0a015c8993809074ee449876",
+      "AI_system_v4/meikural/pretrained.py": "84d398ba6b3c9b120536bd88791ce1a9290c184b0e7032c27fab3d8616e2794c",
+      "AI_system_v4/meikural/spaces.py": "a5d7bc1c635face62b31a21f11c0c6ffd6c4ec64a148981663279cd4b21e3964"
+    },
+    "v2_unchanged": true
+  },
+  "limitations": [
+    "No fresh Qwen generation, audio inference or training was run.",
+    "Web text remains unreviewed source evidence; no structured musical rules were created.",
+    "Source data/database remain local ignored data; Git contains importer code and documentation.",
+    "Files added after the import require rerunning --update-knowledge."
+  ]
+}
