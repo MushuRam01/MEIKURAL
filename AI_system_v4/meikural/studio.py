@@ -234,7 +234,7 @@ def create_app(registry=None, model=None):
 
         return submit(
             lambda progress: Orchestrator(tools, model).run(
-                pid, question, space, progress
+                pid, question, space, progress, allow_user_input=False
             )
         )
 

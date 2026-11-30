@@ -70,7 +70,7 @@ def test_noninteractive_run_rejects_user_requests_then_finalises():
     )
 
 
-def test_studio_default_still_allows_real_scope_clarification():
+def test_orchestrator_default_still_allows_real_scope_clarification():
     model = Replies(
         {"type": "request_user_input", "question": "Which interval should I inspect?"}
     )
@@ -92,3 +92,53 @@ def test_evaluation_source_or_prompt_change_invalidates_cache(tmp_path, monkeypa
     before = digest(evaluation.evaluation_protocol())
     prompt.write_text("changed")
     assert digest(evaluation.evaluation_protocol()) != before
+
+
+def test_studio_one_click_investigation_finishes_without_confirmation():
+    import time
+
+    from meikural.studio import create_app
+
+    model = Replies(
+        {"type": "request_user_input", "question": "Should I proceed?"}, final()
+    )
+    app = create_app(model=model)
+    client = app.test_client()
+    try:
+        response = client.post(
+            "/api/investigate",
+            json={
+                "pid": "hf-2c27fa7321d20f2802883193",
+                "space": "muq",
+                "question": "Inspect this prepared recording.",
+            },
+            headers={"X-V4-Token": app.extensions["v4"]["token"]},
+        )
+        assert response.status_code == 202
+        for _ in range(100):
+            job = client.get("/api/jobs/" + response.get_json()["job_id"]).get_json()
+            if job["state"] not in ("queued", "running"):
+                break
+            time.sleep(0.01)
+        assert job["state"] == "complete"
+        assert job["result"]["state"] == "complete"
+        assert job["result"]["allow_user_input"] is False
+    finally:
+        app.extensions["v4"]["executor"].shutdown(wait=True)
+
+
+def test_autonomous_agents_cannot_stage_corrections():
+    import pytest
+
+    tools = Tools(Registry())
+    assert "stage_correction" not in {s["name"] for s in tools.schemas("master")}
+    with pytest.raises(ValueError, match="explicit human UI action"):
+        tools.call(
+            "stage_correction",
+            {
+                "pid": "hf-00ac0a4488dc955f17436c3f",
+                "interval": [10.0, 20.0],
+                "label": "not_a_human_label",
+            },
+            role="master",
+        )

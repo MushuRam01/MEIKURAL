@@ -101,7 +101,8 @@ class Tools:
                 "arguments": spec["model"].model_json_schema(),
             }
             for name, spec in self.catalogue.items()
-            if spec["role"] == role and name not in ("dispatch", "finalise")
+            if spec["role"] == role
+            and name not in ("dispatch", "finalise", "stage_correction")
         ]
 
     def artifact(self, path, kind):
@@ -197,6 +198,10 @@ class Tools:
         if name not in self.catalogue:
             raise ValueError("Unknown or unimplemented tool")
         spec = self.catalogue[name]
+        if role and name == "stage_correction":
+            raise ValueError(
+                "Staging corrections requires an explicit human UI action; autonomous agents are read-only"
+            )
         if role and spec["role"] != role:
             raise ValueError("Tool forbidden for this role")
         args = spec["model"].model_validate(args).model_dump()
@@ -1140,7 +1145,9 @@ class Tools:
                     "SELECT COUNT(*) FROM raag_rules WHERE review_status='reviewed'"
                 ).fetchone()[0]
             return {
-                "tools": list(self.catalogue),
+                "tools": [
+                    name for name in self.catalogue if name != "stage_correction"
+                ],
                 "spaces": self.geo.spaces(),
                 "source_count": sources,
                 "reviewed_musical_rules": rules,

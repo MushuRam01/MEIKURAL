@@ -1,0 +1,17 @@
+slide 1: MEIKURAL title slide 
+2 explain motivation and what meikural is intended to be 
+3 mention that we had 4 failed attempts before using this one. 
+4 explainer aid for the stft based classifier as found in /home/mushu-cislab/GitHub/MEIKURAL/STFT_trial
+5 what was the initial AI arcitechture /home/mushu-cislab/GitHub/MEIKURAL/AI_system
+whay it failed 
+6 what was the architechture in /home/mushu-cislab/GitHub/MEIKURAL/AI_system_v2 what motivated it 
+why it failes/dropped
+7 what was the architechture for v3 /home/mushu-cislab/GitHub/MEIKURAL/AI_system_v3 why we built it, whay it failed and why we dropped it 
+
+slide break : current genration v4 
+overview of the philosophy and idea of v4 as foudn in /home/mushu-cislab/GitHub/MEIKURAL/AI_system_v4
+the architechture of v4
+breakdown of each part of v4 and how it works
+a list o all avilable tools for each encoder setup, the sytem prompts used etc. tool name, 1 line secruiption of it and who is allowed to call it 
+ then a demo 
+limitations and issues (will fill later but we will mention it.)
