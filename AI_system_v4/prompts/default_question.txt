@@ -1,0 +1,23 @@
+Investigate the likely raag of this recording. Consider competing explanations using geometry, acoustic measurements and musical sources.
+
+Reuse existing coverage results and evidence IDs. Do not repeat completed measurements.
+
+Before finalising, obtain a focused assessment from each specialist:
+
+1. Geometry: inspect whole-recording and passage neighbours in the selected space. Identify up to three distinct raag candidates and any changes in support over time. Summarise only geometry evidence.
+
+2. Acoustic: inspect the available passages for reliable pitch, tonic and melodic-movement evidence. State what was actually measured, its timestamps and limitations. Summarise only acoustic evidence.
+
+3. Knowledge: search the registered textbooks and local web-text corpus for the candidate raags. Retrieve cited passages describing distinguishing characteristics. If structured rules are unavailable, use search_corpus. Preserve source disagreements and unreviewed status.
+
+Each specialist must cite evidence from its own role. The master combines their findings.
+
+Where feasible, request a targeted acoustic check of a distinguishing characteristic suggested by the sources. A textbook description alone does not establish that the recording contains that characteristic.
+
+Return a concise report containing:
+- Leading candidates and supporting or contradictory evidence.
+- Source IDs with page or line citations.
+- Actual acoustic intervals inspected and remaining coverage gaps.
+- An explicit statement when evidence cannot establish identity.
+
+Cosine similarities are not identity probabilities. Copy measured numbers accurately. Do not invent confidence percentages, musical observations or source citations. Do not request routine confirmation.

@@ -96,7 +96,13 @@ def create_app(registry=None, model=None):
 
     @app.get("/")
     def index():
-        return render_template("studio.html", token=token)
+        return render_template(
+            "studio.html",
+            token=token,
+            default_question=(ROOT / "AI_system_v4/prompts/default_question.txt")
+            .read_text()
+            .strip(),
+        )
 
     @app.get("/api/state")
     def state():

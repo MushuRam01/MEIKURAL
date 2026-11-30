@@ -38,8 +38,8 @@
   "investigation": {
     "max_dispatches": null,
     "max_tool_calls": null,
-    "calls_per_task": 8,
-    "json_retries": 4,
+    "calls_per_task": 16,
+    "json_retries": 8,
     "wall_seconds": null
   },
   "uploads": {

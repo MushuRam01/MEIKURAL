@@ -5,6 +5,8 @@ import bootstrap  # noqa: F401
 
 
 def main():
+    from meikural.common import ROOT
+
     parser = argparse.ArgumentParser(
         description="MEIKURAL V4 local investigation studio"
     )
@@ -20,7 +22,9 @@ def main():
     parser.add_argument("--investigate")
     parser.add_argument(
         "--question",
-        default="Investigate the recording with actual acoustic and source evidence; report uncertainty.",
+        default=(ROOT / "AI_system_v4/prompts/default_question.txt")
+        .read_text()
+        .strip(),
     )
     parser.add_argument("--space", default="melodic")
     args = parser.parse_args()
@@ -37,8 +41,6 @@ def main():
     if args.self_test:
         import subprocess
         import sys
-
-        from meikural.common import ROOT
 
         raise SystemExit(
             subprocess.run(

@@ -183,3 +183,69 @@ def test_acoustic_worker_cannot_measure_a_different_recording():
         "selected query pid" in entry.get("validation_error", "")
         for entry in result["trace"]
     )
+
+
+def test_studio_loads_shared_three_specialist_default_question():
+    import html
+    import re
+
+    from meikural.common import ROOT
+    from meikural.studio import create_app
+
+    expected = (ROOT / "AI_system_v4/prompts/default_question.txt").read_text().strip()
+    app = create_app(model=Replies())
+    try:
+        response = app.test_client().get("/")
+        assert response.status_code == 200
+        match = re.search(
+            r'<textarea id="question"[^>]*>(.*?)</textarea>',
+            response.get_data(as_text=True),
+            re.DOTALL,
+        )
+        assert match and html.unescape(match[1]).strip() == expected
+        assert all(
+            f"{n}. {role}:" in expected
+            for n, role in enumerate(("Geometry", "Acoustic", "Knowledge"), 1)
+        )
+        assert "search_corpus" in expected and "page or line citations" in expected
+        assert "Summarise only geometry evidence" in expected
+    finally:
+        app.extensions["v4"]["executor"].shutdown(wait=True)
+
+
+def test_cli_shared_default_and_custom_question_are_forwarded(monkeypatch, capsys):
+    import importlib.util
+    import sys
+
+    from meikural.common import ROOT
+
+    spec = importlib.util.spec_from_file_location(
+        "v4_default_cli", ROOT / "AI_system_v4/run.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    captured = []
+
+    class StubModel:
+        def unload(self):
+            pass
+
+    monkeypatch.setattr("meikural.llm.LocalModel", StubModel)
+    monkeypatch.setattr("meikural.registry.Registry", object)
+    monkeypatch.setattr("meikural.tools.Tools", lambda registry: object())
+    monkeypatch.setattr(
+        Orchestrator,
+        "run",
+        lambda self, pid, question, *args: (
+            captured.append(question) or {"state": "fixture"}
+        ),
+    )
+    for custom in (None, "Inspect only the selected evidence."):
+        argv = ["run.py", "--investigate", "fixture"]
+        if custom:
+            argv.extend(["--question", custom])
+        monkeypatch.setattr(sys, "argv", argv)
+        module.main()
+    expected = (ROOT / "AI_system_v4/prompts/default_question.txt").read_text().strip()
+    assert captured == [expected, "Inspect only the selected evidence."]
+    assert "fixture" in capsys.readouterr().out
