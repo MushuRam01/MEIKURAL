@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "scope": "one prepared 20-second selection audio, real browser click and actual Qwen/MuQ; no accuracy benchmark",
+  "seconds": 32.247,
+  "recording": "hf-00ac0a4488dc955f17436c3f",
+  "encoder": "muq",
+  "investigation_id": "INV-5378f9837ca34398bf6b3e4dcd62c42d",
+  "report_state": "complete",
+  "identity_status": "insufficient_evidence",
+  "tool_calls": 3,
+  "preview_matches_rendered": 5,
+  "successful_tools": [
+    "nearest_performances",
+    "waveform",
+    "spectrogram"
+  ],
+  "plots_rendered": 1,
+  "audio_range_status": 206,
+  "mobile_overflow": false,
+  "browser_errors": [],
+  "acoustic_query_scope_verified": true,
+  "focused_tests": {
+    "passed": 8,
+    "seconds": 5.61
+  },
+  "full_audio_evaluation_run": false,
+  "limitations": [
+    "One query recording only; failed repair attempts retained.",
+    "Final identity insufficient_evidence; no accuracy or general grounding claim."
+  ],
+  "artifacts": {
+    "AI_system_v4/artifacts/verification/studio_demo/ledger.json": "15eace8390ed8f105b104f0f199a6b3af872046fdfd31648dca3e39ab6aac703",
+    "AI_system_v4/artifacts/verification/studio_demo/desktop.png": "a6ad5fc17a1268b025c306c5bad7ca2ff0359b8bfd474d0d2deb96a4a0c3f798",
+    "AI_system_v4/artifacts/verification/studio_demo/mobile.png": "abf60d8afd72f2c48acefa824b38772146dec3107cdaab8c4c0cccf37e591275"
+  }
+}

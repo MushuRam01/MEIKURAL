@@ -4,6 +4,9 @@ A local Hindustani music investigator with a small scratch CNN, source-backed ac
 
 **D64 is trained and indexed under `meikural_v4_002`.** All 1,586 fitting/selection assets are prepared. The user-launched D64 run stopped after six epochs and its saved model scored only 1/28 correct on grouped development selection; recognition quality is poor. D128 and D256 are also complete; D256 scored2/28 on grouped selection. D512/D1024 remain optional separate runs. Frozen CultureMERT and MuQ are integrated and provisioned; the user has completed both full fitting indexes and separate selection feature sets. See [reference encoding](docs/pretrained_encoders.md) and [development evaluation](docs/evaluation.md). See [individual encoder training and Studio budgets](docs/encoder_training.md).
 
+
+For a quick working demonstration, use the [prepared MuQ demo and short guide](docs/demo.md). No full evaluation is required. **Find reference matches** returns real encoder evidence directly; Qwen can then investigate and explain it.
+
 From the repository root:
 
 ```bash

@@ -142,3 +142,37 @@ def test_autonomous_agents_cannot_stage_corrections():
             },
             role="master",
         )
+
+
+def test_acoustic_worker_cannot_measure_a_different_recording():
+    pid = "hf-00ac0a4488dc955f17436c3f"
+    model = Replies(
+        {
+            "type": "dispatch",
+            "agent": "acoustic",
+            "objective": "Read query metadata",
+            "arguments": {},
+        },
+        {
+            "type": "tool_call",
+            "name": "audio_info",
+            "arguments": {"pid": "hf-2c27fa7321d20f2802883193"},
+        },
+        {"type": "tool_call", "name": "audio_info", "arguments": {"pid": pid}},
+        {
+            "type": "specialist_result",
+            "observations": [
+                {"statement": "Query metadata read", "evidence_ids": ["E0001"]}
+            ],
+        },
+        dict(final(), evidence_ids=["E0001"]),
+    )
+    result = Orchestrator(Tools(Registry()), model).run(
+        pid, "Query scope fixture", allow_user_input=False
+    )
+    assert result["state"] == "complete" and result["tool_calls"] == 1
+    assert result["evidence"]["E0001"]["arguments"]["pid"] == pid
+    assert any(
+        "selected query pid" in entry.get("validation_error", "")
+        for entry in result["trace"]
+    )

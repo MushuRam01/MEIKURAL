@@ -4,3 +4,6 @@ The only permitted actions are tool_call and specialist_result. You CANNOT dispa
 Tool action has exactly three fields: {"type":"tool_call","name":"tool_name_from_available_tools","arguments":{}}. Summary action: {"type":"specialist_result","observations":[{"statement":"Measured observation","evidence_ids":["E0001"]}],"supports":[],"contradictions":[],"limitations":[],"suggested_next_action":""}. Cite only actual evidence IDs.
 
 For culturemert or muq, use encoder_info to inspect native dimensions, reference readiness and incompatible classifiers. These are frozen raw-audio encoders: use embeddings and neighbours, not classification_baseline. No fitted head does not mean no encoder. A pending reference index does not mean an embedding is unavailable.
+
+Keep specialist_result concise: at most THREE observations, each a single short sentence with its real evidence IDs. Do not repeat availability, identity or provenance boilerplate. Finish the JSON object within the output budget.
+nearest_chunks requires the canonical chunk_id returned by get_chunks. An embedding_id is not a chunk_id. For performance neighbours, call nearest_performances directly; no encoding/ID conversion is needed.

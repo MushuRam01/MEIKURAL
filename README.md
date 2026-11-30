@@ -6,6 +6,10 @@ A local workspace for investigating **Hindustani classical music** through audio
 
 **This is an experimental research system.** Current CNN development recognition is poor. Pretrained encoder integration and tool communication have passed bounded checks; their raag-recognition quality still needs evaluation. LLM explanations can misstate evidence scope even when their tool calls and citations are valid.
 
+## Quick demo
+
+No full evaluation is required to try the prototype. [Open the prepared MuQ demo](http://127.0.0.1:8769/?encoder=muq&recording=hf-00ac0a4488dc955f17436c3f), click **Find reference matches**, then **Investigate with Qwen**. See the [short demo guide](AI_system_v4/docs/demo.md) for the verified one-recording workflow and limits. Studio must be running locally.
+
 ## Open Studio
 
 On the prepared project workstation:

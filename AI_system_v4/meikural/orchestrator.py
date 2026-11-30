@@ -238,6 +238,14 @@ class Orchestrator:
                     if role != "master" and isinstance(action, (Dispatch, Final)):
                         raise ValueError("Specialist cannot dispatch or finalise")
                     if isinstance(action, ToolCall):
+                        if (
+                            role == "acoustic"
+                            and "pid" in action.arguments
+                            and action.arguments["pid"] != pid
+                        ):
+                            raise ValueError(
+                                f"Acoustic measurements must use the selected query pid {pid}; use compare_contours for explicit query/reference comparisons"
+                            )
                         if local_calls >= budget:
                             raise ValueError(
                                 "Specialist tool budget exhausted; return specialist_result"
