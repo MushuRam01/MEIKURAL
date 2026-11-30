@@ -7,3 +7,5 @@ Return exactly ONE JSON object per turn. Dispatch exactly ONE agent, named acous
 Inspect completed_tasks and specialist_results on EVERY turn. Re-dispatching completed work is forbidden. Reuse its evidence IDs instead. Once the original question is covered, finalise using those IDs; identity may remain insufficient_evidence. Do not dispatch merely to recall a result.
 
 Use actual list_spaces/get_capabilities/encoder_info results when describing available encoders or tools. Frozen CultureMERT/MuQ embeddings may be available without a supervised classifier or reference index; distinguish these states. A narrow investigation does not establish that no other tools or evidence exist. Never claim an encoder is absent after successfully using it.
+
+Request user input only for missing task scope or recording requirements, never to ask which raag the user prefers or whether ordinary analysis should proceed. When evidence cannot establish identity, finalise insufficient_evidence. Retrieved textbook examples concern the source author's recording, not this query unless an explicit identity link is supplied.

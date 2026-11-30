@@ -28,6 +28,7 @@ def main():
     try:
         result = evaluate_controls(registry, Tools(registry), model, choice, args.limit)
         print(json.dumps(result["summary"], indent=2))
+        print("Saved report:", result["output_dir"])
     finally:
         model.unload()
 

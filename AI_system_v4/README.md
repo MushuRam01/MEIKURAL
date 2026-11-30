@@ -2,7 +2,7 @@
 
 A local Hindustani music investigator with a small scratch CNN, source-backed acoustic/geometry tools, one Qwen3-VL-4B serving four logical roles, and an encoder-selectable Studio.
 
-**D64 is trained and indexed under `meikural_v4_002`.** All 1,586 fitting/selection assets are prepared. The user-launched D64 run stopped after six epochs and its saved model scored only 1/28 correct on grouped development selection; recognition quality is poor. D128 and D256 are also complete; D256 scored2/28 on grouped selection. D512/D1024 remain optional separate runs. Frozen CultureMERT and MuQ are now integrated and provisioned; their full reference indexes require the [one-time encoding scripts](docs/pretrained_encoders.md). See [individual encoder training and Studio budgets](docs/encoder_training.md).
+**D64 is trained and indexed under `meikural_v4_002`.** All 1,586 fitting/selection assets are prepared. The user-launched D64 run stopped after six epochs and its saved model scored only 1/28 correct on grouped development selection; recognition quality is poor. D128 and D256 are also complete; D256 scored2/28 on grouped selection. D512/D1024 remain optional separate runs. Frozen CultureMERT and MuQ are integrated and provisioned; the user has completed both full fitting indexes and separate selection feature sets. See [reference encoding](docs/pretrained_encoders.md) and [development evaluation](docs/evaluation.md). See [individual encoder training and Studio budgets](docs/encoder_training.md).
 
 From the repository root:
 

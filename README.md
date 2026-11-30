@@ -136,6 +136,7 @@ Both pretrained encoder weight releases use **CC-BY-NC 4.0**; source-data rights
 - [CNN training, logs and Studio budgets](AI_system_v4/docs/encoder_training.md)
 - [Dataset preparation](AI_system_v4/docs/dataset_preparation.json) and [music preprocessing](AI_system_v4/docs/music_preparation.md)
 - [Textbook intake](AI_system_v4/docs/textbook_intake.md)
+- [Development evaluation and LLM error recovery](AI_system_v4/docs/evaluation.md)
 - [Pretrained integration checks](AI_system_v4/docs/pretrained_build_checks.json) and [original V4 build checks](AI_system_v4/docs/build_checks.json)
 
 ## Repository history

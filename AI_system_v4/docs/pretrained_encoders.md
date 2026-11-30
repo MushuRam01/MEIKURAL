@@ -2,7 +2,7 @@
 
 The backend now supports frozen **CultureMERT** and **MuQ** alongside the existing CNN and melodic spaces. Both pinned models and their optional runtime packages have been downloaded and verified on this workstation. No encoder fine-tuning or supervised head is added. Existing CNN checkpoints and their four numerical source files remain unchanged.
 
-**Software integration is complete. Full production reference encoding has not run.** The bounded two-reference verification indexes are isolated mechanics fixtures, never production memory. Before evaluating native neighbour retrieval on the full fitting corpus, run the two encoding scripts below. These are frozen feature/index jobs, not training or new software work.
+**Software integration is complete. The user subsequently completed both full fitting indexes and selection-query encoding jobs.** The no-full-extraction statements in the original build verification describe that build pass. The bounded two-reference verification indexes are isolated mechanics fixtures, never production memory. On another installation, run the two encoding scripts below before full-corpus native retrieval. These are frozen feature/index jobs, not training or new software work.
 
 ## One-time reference encoding
 
@@ -101,3 +101,6 @@ Real GPU checks used two existing20-second fitting recordings in a separate mech
 An actual Studio API test with pinned local Qwen and MuQ made three genuine tools calls in35.70s: capability lookup, five-second passage encoding and performance retrieval. It used the same small reference fixture; a real MuQ forward ran while Qwen owned the GPU. Peak Torch allocation was4,232.23MiB. Tool calls/citations passed, **but free-text grounding still had errors**: the response conflated whole-performance retrieval with the separately encoded passage and incorrectly claimed parent-group metadata was absent. Numeric/ID verification is not semantic entailment. These are evaluation targets, not evidence of reliable musical reasoning.
 
 No production full index, full selection evaluation, external/blind test, native classifier training or fine-tuning was run in this integration. Pretraining overlap with the local/CompMusic corpora is unknown; do not claim pristine independence. Recognition quality, musical correctness and long-recording throughput remain to be evaluated. Exact technical evidence and semantic findings are in [pretrained_build_checks.json](pretrained_build_checks.json).
+
+
+For current evaluation commands, cache identities and recovery from malformed/interactive LLM outputs, see [development evaluation](evaluation.md).

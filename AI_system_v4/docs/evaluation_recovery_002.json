@@ -1,0 +1,50 @@
+{
+  "scope": "repair of model JSON and noninteractive evaluation on same one-case development checks; no fitting or extraction",
+  "protocol": "controls_v2",
+  "focused_tests": 60,
+  "test_seconds": 6.96,
+  "models": {
+    "culturemert": {
+      "report_path": "/home/mushu-cislab/GitHub/MEIKURAL/AI_system_v4/artifacts/evaluations/meikural_v4_002/101dd97b5df47f49b76bab0511c8c96f4af465c4b9f8afb3074509b943509540/report.json",
+      "report_sha256": "7f0a631ac7367728a2eff919c72b8518b462387aac75a9ff3786209ab7f30b8e",
+      "case_id": "hf-00ac0a4488dc955f17436c3f",
+      "single_status": "ok",
+      "single_attempts": 1,
+      "single_report_status": "insufficient_evidence",
+      "single_seconds": 11.684337356011383,
+      "orchestrated_status": "complete",
+      "orchestrated_report_status": "insufficient_evidence",
+      "orchestrated_seconds": 26.56337645999156,
+      "orchestrated_tool_ok_fraction": 1.0,
+      "selected_encoder_retrieval_tools": [
+        "nearest_performances"
+      ],
+      "nearest_vector_top1": 0.0,
+      "scope": "same exposed single selection case; not overall accuracy"
+    },
+    "muq": {
+      "report_path": "/home/mushu-cislab/GitHub/MEIKURAL/AI_system_v4/artifacts/evaluations/meikural_v4_002/e29d045ed4e3b5d207b009a74f9a179aa02b8d3000805599b3e6a157ed7b14f9/report.json",
+      "report_sha256": "fe5f2c51432170145cea1f7bad474a8a06e3f69e605e63bc8f73254054fa06db",
+      "case_id": "hf-00ac0a4488dc955f17436c3f",
+      "single_status": "ok",
+      "single_attempts": 1,
+      "single_report_status": "insufficient_evidence",
+      "single_seconds": 11.673492158995941,
+      "orchestrated_status": "complete",
+      "orchestrated_report_status": "insufficient_evidence",
+      "orchestrated_seconds": 27.273379666003166,
+      "orchestrated_tool_ok_fraction": 1.0,
+      "selected_encoder_retrieval_tools": [
+        "nearest_performances"
+      ],
+      "nearest_vector_top1": 0.0,
+      "scope": "same exposed single selection case; not overall accuracy"
+    }
+  },
+  "limitations": [
+    "Both LLMs abstained; retrieval was wrong on this case.",
+    "ID/numeric verification is not semantic truth.",
+    "No full28-case or blind evaluation was run.",
+    "Original failed reports preserved in their original namespaces."
+  ]
+}

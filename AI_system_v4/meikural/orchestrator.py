@@ -126,7 +126,9 @@ class Orchestrator:
         self.tools = tools
         self.model = model
 
-    def run(self, pid, question, space="melodic", progress=None):
+    def run(
+        self, pid, question, space="melodic", progress=None, *, allow_user_input=True
+    ):
         progress = progress or (lambda message: None)
         self.tools.registry.row(pid)
         self.tools.query_pid = pid
@@ -137,6 +139,7 @@ class Orchestrator:
             "performance_id": pid,
             "question": question,
             "space": space,
+            "allow_user_input": allow_user_input,
             "state": "running",
             "hypotheses": [],
             "dispatches": [],
@@ -168,15 +171,22 @@ class Orchestrator:
                 if tool_count >= limits["max_tool_calls"]:
                     raise RuntimeError("Total tool budget exhausted")
                 schema = self.tools.schemas(role)
+                if not allow_user_input:
+                    schema = [
+                        spec for spec in schema if spec["name"] != "request_user_input"
+                    ]
                 system = (
                     (ROOT / f"AI_system_v4/prompts/{role}.txt").read_text()
                     + "\nAvailable tools: "
                     + json.dumps(schema, separators=(",", ":"))
                 )
+                if not allow_user_input:
+                    system += "\nThis is noninteractive evaluation. Never ask the user to choose a raag, approve further analysis or provide a preferred answer. Use evidence and finalise with uncertainty when needed. request_user_input is unavailable."
                 context = bounded_packet(
                     {
                         "objective": objective,
                         "current_role": role,
+                        "allow_user_input": allow_user_input,
                         "performance_id": pid,
                         "space": space,
                         "arguments": arguments,
@@ -282,6 +292,10 @@ class Orchestrator:
                         persist()
                         retries = 0
                         if result.get("status") == "needs_user":
+                            if not allow_user_input:
+                                raise ValueError(
+                                    "Noninteractive evaluation cannot request input; finalise with uncertainty instead"
+                                )
                             stop = Ask(
                                 type="request_user_input", question=result["question"]
                             )
@@ -372,6 +386,10 @@ class Orchestrator:
                         stop = action
                         return None
                     else:
+                        if not allow_user_input:
+                            raise ValueError(
+                                "Noninteractive evaluation cannot request input; finalise with uncertainty instead"
+                            )
                         stop = action
                         return None
                 except (ValueError, TypeError) as error:
