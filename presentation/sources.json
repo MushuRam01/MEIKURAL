@@ -1,0 +1,2000 @@
+{
+  "technical_base_commit": "bfe1c7e6912f65213d68da77f0e5815019909cbb",
+  "sources": {
+    "presentation/plan.txt": "3a87577278ab0c2bf1d3484e773cd096031a92d450e0b2d8a5b7381c28bc9911",
+    "STFT_trial/README.md": "9556f9dde6d9dc7baf22313f3c260e580c951279d74a77984a0c6bb22dde8f3c",
+    "STFT_trial/src/ver1/config.json": "932af875f435d9dbae3622e614206f8ebece8b6002d368ccd5e7b82fc14de2e8",
+    "AI_system/README.md": "fbd779dcc227c8928c7bb917743c6eb0b11e12bf0724bf6b95d1bab4037eff9b",
+    "AI_system/architechture/14_full_retrieval_results.md": "cafdf884d093b7bef0cb47cf5f2efe40b78ffde4f8c175038c6c017b4925c751",
+    "AI_system_v2/README.md": "254572322b62d91b8d4e1f756fe89c4c44dde5bbd052a87f9d2105bef4d2b5c4",
+    "AI_system_v2/docs/method.md": "5720ec64656fb64eaa0c2106eaa3ad682338cea4da63484a78560a1f8beebbc5",
+    "AI_system_v2/docs/results.md": "d68d816bb78cd5cf0738f2cafe2bff4be73d0d784c7233e7fb5bf76a3b9de21e",
+    "AI_system_v3/docs/master_003.md": "cd73ee67578ca7bee1b899dfc7dc405c40934eacfa0ca39f5e6f71eba79a4a22",
+    "AI_system_v3/configs/system.json": "af256aee84a217f31803e2586bd52fce66105f7bb54e0e244b76144be0ee0b30",
+    "AGENTS.md": "873d4f711f4924835b4192d9e6704eac195e44cbf923edf0168c7b7ead88364d",
+    "AI_system_v4/README.md": "ce2d6b2652fcfed11ffee6ca2f69f48ef7e18860d19fb76a66b353870a0bcd1b",
+    "AI_system_v4/docs/implementation.md": "ec2a49f0d3fdf1205f9eb109f9a8947bb95bc7e33f727be19a25d326de89d202",
+    "AI_system_v4/docs/pretrained_encoders.md": "2e5d291bcec23bb9e5c318b6dc4b9fa9f9502fedeed1385a87774a571a1ff0c3",
+    "AI_system_v4/docs/textbook_intake.md": "e63428d9b85d0a98501f980bc98d3d6f0c95026b494978b498f7ab20410a95b0",
+    "AI_system_v4/docs/full_coverage.md": "a279bd349b65c6bbd3c0c1cd58af6379306bcce7e5c9c9633ba3d20c8aa78525",
+    "AI_system_v4/docs/full_coverage_checks.json": "be47cced3b8b2d2dba735e5c93592e69e8da3fd49b35111576544b88da89def1",
+    "AI_system_v4/build_guide/MEIKURAL_V4_Implementation.md": "53c8e161bb7ba80ec0b89d9fc98c1ba21283b974ee3e9fa3820567c501201e24",
+    "AI_system_v4/configs/system.json": "58e9471f4eb43d7c0894ef44fd793bdd9ed88e6ed439748ea9c04a3ed6a9b920",
+    "AI_system_v4/configs/pretrained.json": "57014f56b4a104cdc1899289e8c3127293fe97d386898328f426a4c9ac60b6ab",
+    "AI_system_v4/meikural/tools.py": "3c331f371570535e957b40318d62acd3c7704851c3ab43917bd6ac34e635fef0",
+    "AI_system_v4/meikural/coverage.py": "d6aa823146f04cea7abc66f88ac0a10add1059b4d202f02ce3a5c51f13096af3",
+    "AI_system_v4/meikural/orchestrator.py": "478729a1ccf264d39ce0816fa8b4ca6bca57c15f0a32397d80151639effbd838",
+    "AI_system_v4/prompts/master.txt": "45af655dcd492f371336f8242d4c70e7d265cf7fb8277c39a8370ab351ac626a",
+    "AI_system_v4/prompts/acoustic.txt": "533a10e8cf1b9c4c08dea4e80017284a82a5b77fcd96dd0c98aebd0c7779abb8",
+    "AI_system_v4/prompts/knowledge.txt": "fd9bea50e4f1b25b03d7d76bf560a6f38024443d132c540195672f7eec46a14a",
+    "AI_system_v4/prompts/geometry.txt": "670fc19cdda023b709cb50cd8aedb3a870c342d43db3110c1c29eb8b0fbde63f"
+  },
+  "registered_entry_count": 70,
+  "by_role": {
+    "acoustic": 22,
+    "knowledge": 15,
+    "geometry": 21,
+    "master": 12
+  },
+  "tools": [
+    {
+      "name": "audio_info",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "Duration, sample rate, channels, decode status.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pid"
+        ],
+        "title": "audio_infoArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_global_tonic",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "Stored Sa, provenance and validity.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pid"
+        ],
+        "title": "get_global_tonicArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "estimate_tonic",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "Estimate and cache whole-recording Sa.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pid"
+        ],
+        "title": "estimate_tonicArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "waveform",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "Timestamped waveform plot.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "number"
+          },
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "number"
+          }
+        },
+        "required": [
+          "pid",
+          "start",
+          "end"
+        ],
+        "title": "waveformArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "spectrogram",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "Absolute or tonic-relative STFT plot.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "number"
+          },
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "number"
+          },
+          "relative": {
+            "default": true,
+            "title": "Relative",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "pid",
+          "start",
+          "end"
+        ],
+        "title": "spectrogramArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "pitch_contour",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "Predominant melody and voicing mask.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "number"
+          },
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "number"
+          }
+        },
+        "required": [
+          "pid",
+          "start",
+          "end"
+        ],
+        "title": "pitch_contourArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "swara_sequence",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "Stable note candidates relative to estimated Sa.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "number"
+          },
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "number"
+          }
+        },
+        "required": [
+          "pid",
+          "start",
+          "end"
+        ],
+        "title": "swara_sequenceArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "pitch_histogram",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "Pitch occupancy with valid coverage.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "number"
+          },
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "number"
+          },
+          "bins": {
+            "default": 120,
+            "maximum": 120,
+            "minimum": 1,
+            "title": "Bins",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "pid",
+          "start",
+          "end"
+        ],
+        "title": "pitch_histogramArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "register_distribution",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "Lower, middle and upper register fractions.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "number"
+          },
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "number"
+          }
+        },
+        "required": [
+          "pid",
+          "start",
+          "end"
+        ],
+        "title": "register_distributionArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "note_transitions",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "Transitions between stable swara events.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "number"
+          },
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "number"
+          }
+        },
+        "required": [
+          "pid",
+          "start",
+          "end"
+        ],
+        "title": "note_transitionsArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "melodic_direction",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "Ascending, descending and stationary movement.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "number"
+          },
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "number"
+          }
+        },
+        "required": [
+          "pid",
+          "start",
+          "end"
+        ],
+        "title": "melodic_directionArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "phrase_candidates",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "Propose phrases using pauses and contour changes.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "number"
+          },
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "number"
+          }
+        },
+        "required": [
+          "pid",
+          "start",
+          "end"
+        ],
+        "title": "phrase_candidatesArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "match_phrase",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "Align passage against a stored notation or contour.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "number"
+          },
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "number"
+          },
+          "pattern_id": {
+            "maxLength": 4000,
+            "title": "Pattern Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pid",
+          "start",
+          "end",
+          "pattern_id"
+        ],
+        "title": "match_phraseArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "compare_contours",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "DTW contour distance and plot.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid_a": {
+            "maxLength": 4000,
+            "title": "Pid A",
+            "type": "string"
+          },
+          "interval_a": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Interval A",
+            "type": "array"
+          },
+          "pid_b": {
+            "maxLength": 4000,
+            "title": "Pid B",
+            "type": "string"
+          },
+          "interval_b": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Interval B",
+            "type": "array"
+          }
+        },
+        "required": [
+          "pid_a",
+          "interval_a",
+          "pid_b",
+          "interval_b"
+        ],
+        "title": "compare_contoursArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "detect_repetition",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "Find recurring melodic or rhythmic intervals.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "number"
+          },
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "number"
+          }
+        },
+        "required": [
+          "pid",
+          "start",
+          "end"
+        ],
+        "title": "detect_repetitionArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "percussion_activity",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "Percussive onset and energy proxy.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "number"
+          },
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "number"
+          }
+        },
+        "required": [
+          "pid",
+          "start",
+          "end"
+        ],
+        "title": "percussion_activityArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "tempo_estimate",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "Pulse and candidate tempo.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "number"
+          },
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "number"
+          }
+        },
+        "required": [
+          "pid",
+          "start",
+          "end"
+        ],
+        "title": "tempo_estimateArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "rhythmic_periodicity",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "Recurring rhythmic periods.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "number"
+          },
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "number"
+          }
+        },
+        "required": [
+          "pid",
+          "start",
+          "end"
+        ],
+        "title": "rhythmic_periodicityArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "lead_melody_quality",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "Pitch coverage and reliability proxy, not vocal proof.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "number"
+          },
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "number"
+          }
+        },
+        "required": [
+          "pid",
+          "start",
+          "end"
+        ],
+        "title": "lead_melody_qualityArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "section_candidates",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "Possible section boundaries from measured cues.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pid"
+        ],
+        "title": "section_candidatesArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "informative_passages",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "Rank windows by melodic coverage and reliability.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "k": {
+            "default": 5,
+            "maximum": 120,
+            "minimum": 1,
+            "title": "K",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "pid"
+        ],
+        "title": "informative_passagesArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "audio_excerpt",
+      "role": "acoustic",
+      "caller": "Acoustic",
+      "description": "Timestamped audio artifact for user playback.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "number"
+          },
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "number"
+          }
+        },
+        "required": [
+          "pid",
+          "start",
+          "end"
+        ],
+        "title": "audio_excerptArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_corpus",
+      "role": "knowledge",
+      "caller": "Knowledge",
+      "description": "Source passages with page or line citations.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "maxLength": 4000,
+            "title": "Query",
+            "type": "string"
+          },
+          "k": {
+            "default": 5,
+            "maximum": 120,
+            "minimum": 1,
+            "title": "K",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "search_corpusArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_source",
+      "role": "knowledge",
+      "caller": "Knowledge",
+      "description": "Bibliographic record and provenance.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "source_id": {
+            "maxLength": 4000,
+            "title": "Source Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id"
+        ],
+        "title": "get_sourceArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_page",
+      "role": "knowledge",
+      "caller": "Knowledge",
+      "description": "Source page or text block and its provenance.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "document_id": {
+            "maxLength": 4000,
+            "title": "Document Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "document_id"
+        ],
+        "title": "get_pageArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "define_concept",
+      "role": "knowledge",
+      "caller": "Knowledge",
+      "description": "Retrieve source-backed musical definition.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "concept": {
+            "maxLength": 4000,
+            "title": "Concept",
+            "type": "string"
+          }
+        },
+        "required": [
+          "concept"
+        ],
+        "title": "define_conceptArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_raags",
+      "role": "knowledge",
+      "caller": "Knowledge",
+      "description": "List available knowledge entries.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "list_raagsArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_raag_rules",
+      "role": "knowledge",
+      "caller": "Knowledge",
+      "description": "Retrieve structured characteristics and status.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "raag": {
+            "maxLength": 4000,
+            "title": "Raag",
+            "type": "string"
+          }
+        },
+        "required": [
+          "raag"
+        ],
+        "title": "get_raag_rulesArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_pakad",
+      "role": "knowledge",
+      "caller": "Knowledge",
+      "description": "Retrieve documented phrase variants.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "raag": {
+            "maxLength": 4000,
+            "title": "Raag",
+            "type": "string"
+          }
+        },
+        "required": [
+          "raag"
+        ],
+        "title": "get_pakadArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_aroha_avaroha",
+      "role": "knowledge",
+      "caller": "Knowledge",
+      "description": "Documented ascent and descent patterns.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "raag": {
+            "maxLength": 4000,
+            "title": "Raag",
+            "type": "string"
+          }
+        },
+        "required": [
+          "raag"
+        ],
+        "title": "get_aroha_avarohaArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_chalan",
+      "role": "knowledge",
+      "caller": "Knowledge",
+      "description": "Retrieve characteristic melodic movement.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "raag": {
+            "maxLength": 4000,
+            "title": "Raag",
+            "type": "string"
+          }
+        },
+        "required": [
+          "raag"
+        ],
+        "title": "get_chalanArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_related_raags",
+      "role": "knowledge",
+      "caller": "Knowledge",
+      "description": "Retrieve related or confusable raags.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "raag": {
+            "maxLength": 4000,
+            "title": "Raag",
+            "type": "string"
+          }
+        },
+        "required": [
+          "raag"
+        ],
+        "title": "get_related_raagsArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "compare_raag_rules",
+      "role": "knowledge",
+      "caller": "Knowledge",
+      "description": "Compare shared and distinguishing rules.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "raags": {
+            "items": {},
+            "title": "Raags",
+            "type": "array"
+          }
+        },
+        "required": [
+          "raags"
+        ],
+        "title": "compare_raag_rulesArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "find_raags_by_swaras",
+      "role": "knowledge",
+      "caller": "Knowledge",
+      "description": "Rank compatible note sets conservatively.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "swaras": {
+            "items": {},
+            "title": "Swaras",
+            "type": "array"
+          }
+        },
+        "required": [
+          "swaras"
+        ],
+        "title": "find_raags_by_swarasArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_taal_rules",
+      "role": "knowledge",
+      "caller": "Knowledge",
+      "description": "Retrieve cycle and theka descriptions.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "taal": {
+            "maxLength": 4000,
+            "title": "Taal",
+            "type": "string"
+          }
+        },
+        "required": [
+          "taal"
+        ],
+        "title": "get_taal_rulesArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "query_relationships",
+      "role": "knowledge",
+      "caller": "Knowledge",
+      "description": "Search source-backed graph edges.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "concept": {
+            "maxLength": 4000,
+            "title": "Concept",
+            "type": "string"
+          },
+          "relation": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Relation"
+          }
+        },
+        "required": [
+          "concept"
+        ],
+        "title": "query_relationshipsArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "knowledge_coverage",
+      "role": "knowledge",
+      "caller": "Knowledge",
+      "description": "Report missing and unreviewed knowledge.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "raag": {
+            "maxLength": 4000,
+            "title": "Raag",
+            "type": "string"
+          }
+        },
+        "required": [
+          "raag"
+        ],
+        "title": "knowledge_coverageArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_spaces",
+      "role": "geometry",
+      "caller": "Geometry",
+      "description": "List available versioned representations.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "list_spacesArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "encoder_info",
+      "role": "geometry",
+      "caller": "Geometry",
+      "description": "Dimension, readiness and classifier compatibility.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "space": {
+            "maxLength": 4000,
+            "title": "Space",
+            "type": "string"
+          }
+        },
+        "required": [
+          "space"
+        ],
+        "title": "encoder_infoArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_dataset",
+      "role": "geometry",
+      "caller": "Geometry",
+      "description": "Retrieve fitting records by metadata.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "raag": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Raag"
+          },
+          "artist": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Artist"
+          },
+          "k": {
+            "default": 10,
+            "maximum": 120,
+            "minimum": 1,
+            "title": "K",
+            "type": "integer"
+          }
+        },
+        "title": "search_datasetArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_performance",
+      "role": "geometry",
+      "caller": "Geometry",
+      "description": "Retrieve recording metadata and source identity.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pid"
+        ],
+        "title": "get_performanceArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_chunks",
+      "role": "geometry",
+      "caller": "Geometry",
+      "description": "Retrieve timestamped chunks.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pid"
+        ],
+        "title": "get_chunksArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_embedding",
+      "role": "geometry",
+      "caller": "Geometry",
+      "description": "Retrieve vector metadata and array artifact.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "cid": {
+            "maxLength": 4000,
+            "title": "Cid",
+            "type": "string"
+          },
+          "space": {
+            "maxLength": 4000,
+            "title": "Space",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cid",
+          "space"
+        ],
+        "title": "get_embeddingArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "resolve_embedding",
+      "role": "geometry",
+      "caller": "Geometry",
+      "description": "Resolve vector to recording and interval.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "eid": {
+            "maxLength": 4000,
+            "title": "Eid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "eid"
+        ],
+        "title": "resolve_embeddingArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "encode_passage",
+      "role": "geometry",
+      "caller": "Geometry",
+      "description": "Encode selected interval in compatible space.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "number"
+          },
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "number"
+          },
+          "space": {
+            "maxLength": 4000,
+            "title": "Space",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pid",
+          "start",
+          "end",
+          "space"
+        ],
+        "title": "encode_passageArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "nearest_chunks",
+      "role": "geometry",
+      "caller": "Geometry",
+      "description": "Retrieve nearest fitting passages.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "cid": {
+            "maxLength": 4000,
+            "title": "Cid",
+            "type": "string"
+          },
+          "space": {
+            "maxLength": 4000,
+            "title": "Space",
+            "type": "string"
+          },
+          "k": {
+            "default": 10,
+            "maximum": 120,
+            "minimum": 1,
+            "title": "K",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "cid",
+          "space"
+        ],
+        "title": "nearest_chunksArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "nearest_performances",
+      "role": "geometry",
+      "caller": "Geometry",
+      "description": "Retrieve nearest fitting performances.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "space": {
+            "maxLength": 4000,
+            "title": "Space",
+            "type": "string"
+          },
+          "k": {
+            "default": 10,
+            "maximum": 120,
+            "minimum": 1,
+            "title": "K",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "pid",
+          "space"
+        ],
+        "title": "nearest_performancesArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "nearest_melodic_phrases",
+      "role": "geometry",
+      "caller": "Geometry",
+      "description": "Shortlist and align reference contours.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "number"
+          },
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "number"
+          },
+          "k": {
+            "default": 10,
+            "maximum": 120,
+            "minimum": 1,
+            "title": "K",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "pid",
+          "start",
+          "end"
+        ],
+        "title": "nearest_melodic_phrasesArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "compare_embeddings",
+      "role": "geometry",
+      "caller": "Geometry",
+      "description": "Cosine and Euclidean distances in same space.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "eid_a": {
+            "maxLength": 4000,
+            "title": "Eid A",
+            "type": "string"
+          },
+          "eid_b": {
+            "maxLength": 4000,
+            "title": "Eid B",
+            "type": "string"
+          }
+        },
+        "required": [
+          "eid_a",
+          "eid_b"
+        ],
+        "title": "compare_embeddingsArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "raag_neighbourhood",
+      "role": "geometry",
+      "caller": "Geometry",
+      "description": "Reference distribution and summary statistics.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "raag": {
+            "maxLength": 4000,
+            "title": "Raag",
+            "type": "string"
+          },
+          "space": {
+            "maxLength": 4000,
+            "title": "Space",
+            "type": "string"
+          }
+        },
+        "required": [
+          "raag",
+          "space"
+        ],
+        "title": "raag_neighbourhoodArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "compare_regions",
+      "role": "geometry",
+      "caller": "Geometry",
+      "description": "Compare support for competing reference regions.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "raags": {
+            "items": {},
+            "title": "Raags",
+            "type": "array"
+          },
+          "space": {
+            "maxLength": 4000,
+            "title": "Space",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pid",
+          "raags",
+          "space"
+        ],
+        "title": "compare_regionsArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "trajectory",
+      "role": "geometry",
+      "caller": "Geometry",
+      "description": "Chronological vectors and reference candidates.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "space": {
+            "maxLength": 4000,
+            "title": "Space",
+            "type": "string"
+          },
+          "all_chunks": {
+            "default": false,
+            "title": "All Chunks",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "pid",
+          "space"
+        ],
+        "title": "trajectoryArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "find_changes",
+      "role": "geometry",
+      "caller": "Geometry",
+      "description": "Heuristic changes between adjacent vectors.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "space": {
+            "maxLength": 4000,
+            "title": "Space",
+            "type": "string"
+          },
+          "all_chunks": {
+            "default": false,
+            "title": "All Chunks",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "pid",
+          "space"
+        ],
+        "title": "find_changesArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "project_pca",
+      "role": "geometry",
+      "caller": "Geometry",
+      "description": "Fit reference PCA and plot query trajectory.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "space": {
+            "maxLength": 4000,
+            "title": "Space",
+            "type": "string"
+          },
+          "raags": {
+            "anyOf": [
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Raags"
+          }
+        },
+        "required": [
+          "pid",
+          "space"
+        ],
+        "title": "project_pcaArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "plot_dimensions",
+      "role": "geometry",
+      "caller": "Geometry",
+      "description": "Plot valid coordinate pair (zero-based).",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "space": {
+            "maxLength": 4000,
+            "title": "Space",
+            "type": "string"
+          },
+          "dim_x": {
+            "maximum": 1023,
+            "minimum": 0,
+            "title": "Dim X",
+            "type": "integer"
+          },
+          "dim_y": {
+            "maximum": 1023,
+            "minimum": 0,
+            "title": "Dim Y",
+            "type": "integer"
+          },
+          "pid": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Pid"
+          }
+        },
+        "required": [
+          "space",
+          "dim_x",
+          "dim_y"
+        ],
+        "title": "plot_dimensionsArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "reference_diversity",
+      "role": "geometry",
+      "caller": "Geometry",
+      "description": "Count distinct parent groups and known artists.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_ids": {
+            "items": {},
+            "title": "Evidence Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "evidence_ids"
+        ],
+        "title": "reference_diversityArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "embedding_health",
+      "role": "geometry",
+      "caller": "Geometry",
+      "description": "Norms, variance, effective rank, cosine collapse.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "space": {
+            "maxLength": 4000,
+            "title": "Space",
+            "type": "string"
+          }
+        },
+        "required": [
+          "space"
+        ],
+        "title": "embedding_healthArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "classification_baseline",
+      "role": "geometry",
+      "caller": "Geometry",
+      "description": "Compatible CNN or historical V2 classifier control.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "model_version": {
+            "maxLength": 4000,
+            "title": "Model Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pid",
+          "model_version"
+        ],
+        "title": "classification_baselineArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "dispatch",
+      "role": "master",
+      "caller": "Master action",
+      "description": "Delegate a typed task to one specialist.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "agent": {
+            "maxLength": 4000,
+            "title": "Agent",
+            "type": "string"
+          },
+          "objective": {
+            "maxLength": 4000,
+            "title": "Objective",
+            "type": "string"
+          },
+          "arguments": {
+            "additionalProperties": true,
+            "title": "Arguments",
+            "type": "object"
+          },
+          "budget": {
+            "additionalProperties": true,
+            "title": "Budget",
+            "type": "object"
+          }
+        },
+        "required": [
+          "agent",
+          "objective",
+          "arguments",
+          "budget"
+        ],
+        "title": "dispatchArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_capabilities",
+      "role": "master",
+      "caller": "Master",
+      "description": "Report actual available tools, models, corpus.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "get_capabilitiesArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_investigation_state",
+      "role": "master",
+      "caller": "Master",
+      "description": "Retrieve current ledger state.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "get_investigation_stateArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "add_hypothesis",
+      "role": "master",
+      "caller": "Master",
+      "description": "Register candidate explanation.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "maxLength": 4000,
+            "title": "Label",
+            "type": "string"
+          },
+          "justification": {
+            "maxLength": 4000,
+            "title": "Justification",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "justification"
+        ],
+        "title": "add_hypothesisArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "update_hypothesis",
+      "role": "master",
+      "caller": "Master",
+      "description": "Revise candidate based on recorded evidence.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 4000,
+            "title": "Id",
+            "type": "string"
+          },
+          "status": {
+            "maxLength": 4000,
+            "title": "Status",
+            "type": "string"
+          },
+          "evidence_ids": {
+            "items": {},
+            "title": "Evidence Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "evidence_ids"
+        ],
+        "title": "update_hypothesisArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "compare_hypotheses",
+      "role": "master",
+      "caller": "Master",
+      "description": "Retrieve supporting and contradictory evidence.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "ids": {
+            "items": {},
+            "title": "Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "title": "compare_hypothesesArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_evidence",
+      "role": "master",
+      "caller": "Master",
+      "description": "Retrieve full evidence records.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_ids": {
+            "items": {},
+            "title": "Evidence Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "evidence_ids"
+        ],
+        "title": "get_evidenceArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "inspect_artifact",
+      "role": "master",
+      "caller": "Master",
+      "description": "Load existing plot for VLM.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "maxLength": 4000,
+            "title": "Artifact Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifact_id"
+        ],
+        "title": "inspect_artifactArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "check_evidence",
+      "role": "master",
+      "caller": "Master",
+      "description": "Validate source, timestamp and measurement links.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_ids": {
+            "items": {},
+            "title": "Evidence Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "evidence_ids"
+        ],
+        "title": "check_evidenceArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "request_user_input",
+      "role": "master",
+      "caller": "Master API only",
+      "description": "Scope clarification in interactive API mode.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "question": {
+            "maxLength": 4000,
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "title": "request_user_inputArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "stage_correction",
+      "role": "master",
+      "caller": "Human UI only",
+      "description": "Save an unreviewed label without applying learning.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "maxLength": 4000,
+            "title": "Pid",
+            "type": "string"
+          },
+          "interval": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Interval",
+            "type": "array"
+          },
+          "label": {
+            "maxLength": 4000,
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pid",
+          "interval",
+          "label"
+        ],
+        "title": "stage_correctionArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "finalise",
+      "role": "master",
+      "caller": "Master action",
+      "description": "Submit a typed report with evidence and limitations.",
+      "arguments": {
+        "additionalProperties": false,
+        "properties": {
+          "conclusion": {
+            "maxLength": 4000,
+            "title": "Conclusion",
+            "type": "string"
+          },
+          "hypotheses": {
+            "items": {},
+            "title": "Hypotheses",
+            "type": "array"
+          },
+          "evidence_ids": {
+            "items": {},
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {},
+            "title": "Limitations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "conclusion",
+          "hypotheses",
+          "evidence_ids",
+          "limitations"
+        ],
+        "title": "finaliseArgs",
+        "type": "object"
+      }
+    }
+  ]
+}

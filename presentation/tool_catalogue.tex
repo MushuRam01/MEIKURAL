@@ -1,0 +1,166 @@
+\begin{frame}{Acoustic tools 1/4}
+\smalltable
+\begin{tabularx}{\textwidth}{@{}P{4.0cm}XP{2.0cm}@{}}
+\toprule Name & Function & Caller\\\midrule
+\texttt{audio\_info} & Duration, sample rate, channels, decode status. & Acoustic\\
+\texttt{get\_global\_tonic} & Stored Sa, provenance and validity. & Acoustic\\
+\texttt{estimate\_tonic} & Estimate and cache whole-recording Sa. & Acoustic\\
+\texttt{waveform} & Timestamped waveform plot. & Acoustic\\
+\texttt{spectrogram} & Absolute or tonic-relative STFT plot. & Acoustic\\
+\texttt{pitch\_contour} & Predominant melody and voicing mask. & Acoustic\\
+\bottomrule\end{tabularx}
+\source{Current V4 P0 registry. Availability depends on prepared data, references and reviewed sources.}
+\end{frame}
+
+\begin{frame}{Acoustic tools 2/4}
+\smalltable
+\begin{tabularx}{\textwidth}{@{}P{4.0cm}XP{2.0cm}@{}}
+\toprule Name & Function & Caller\\\midrule
+\texttt{swara\_sequence} & Stable note candidates relative to estimated Sa. & Acoustic\\
+\texttt{pitch\_histogram} & Pitch occupancy with valid coverage. & Acoustic\\
+\texttt{register\_distribution} & Lower, middle and upper register fractions. & Acoustic\\
+\texttt{note\_transitions} & Transitions between stable swara events. & Acoustic\\
+\texttt{melodic\_direction} & Ascending, descending and stationary movement. & Acoustic\\
+\texttt{phrase\_candidates} & Propose phrases using pauses and contour changes. & Acoustic\\
+\bottomrule\end{tabularx}
+\source{Current V4 P0 registry. Availability depends on prepared data, references and reviewed sources.}
+\end{frame}
+
+\begin{frame}{Acoustic tools 3/4}
+\smalltable
+\begin{tabularx}{\textwidth}{@{}P{4.0cm}XP{2.0cm}@{}}
+\toprule Name & Function & Caller\\\midrule
+\texttt{match\_phrase} & Align passage against a stored notation or contour. & Acoustic\\
+\texttt{compare\_contours} & DTW contour distance and plot. & Acoustic\\
+\texttt{detect\_repetition} & Find recurring melodic or rhythmic intervals. & Acoustic\\
+\texttt{percussion\_activity} & Percussive onset and energy proxy. & Acoustic\\
+\texttt{tempo\_estimate} & Pulse and candidate tempo. & Acoustic\\
+\texttt{rhythmic\_periodicity} & Recurring rhythmic periods. & Acoustic\\
+\bottomrule\end{tabularx}
+\source{Current V4 P0 registry. Availability depends on prepared data, references and reviewed sources.}
+\end{frame}
+
+\begin{frame}{Acoustic tools 4/4}
+\smalltable
+\begin{tabularx}{\textwidth}{@{}P{4.0cm}XP{2.0cm}@{}}
+\toprule Name & Function & Caller\\\midrule
+\texttt{lead\_melody\_quality} & Pitch coverage and reliability proxy, not vocal proof. & Acoustic\\
+\texttt{section\_candidates} & Possible section boundaries from measured cues. & Acoustic\\
+\texttt{informative\_passages} & Rank windows by melodic coverage and reliability. & Acoustic\\
+\texttt{audio\_excerpt} & Timestamped audio artifact for user playback. & Acoustic\\
+\bottomrule\end{tabularx}
+\source{Current V4 P0 registry. Availability depends on prepared data, references and reviewed sources.}
+\end{frame}
+
+\begin{frame}{Knowledge tools 1/3}
+\smalltable
+\begin{tabularx}{\textwidth}{@{}P{4.0cm}XP{2.0cm}@{}}
+\toprule Name & Function & Caller\\\midrule
+\texttt{search\_corpus} & Source passages with page or line citations. & Knowledge\\
+\texttt{get\_source} & Bibliographic record and provenance. & Knowledge\\
+\texttt{get\_page} & Source page or text block and its provenance. & Knowledge\\
+\texttt{define\_concept} & Retrieve source-backed musical definition. & Knowledge\\
+\texttt{list\_raags} & List available knowledge entries. & Knowledge\\
+\bottomrule\end{tabularx}
+\source{Current V4 P0 registry. Availability depends on prepared data, references and reviewed sources.}
+\end{frame}
+
+\begin{frame}{Knowledge tools 2/3}
+\smalltable
+\begin{tabularx}{\textwidth}{@{}P{4.0cm}XP{2.0cm}@{}}
+\toprule Name & Function & Caller\\\midrule
+\texttt{get\_raag\_rules} & Retrieve structured characteristics and status. & Knowledge\\
+\texttt{get\_pakad} & Retrieve documented phrase variants. & Knowledge\\
+\texttt{get\_aroha\_avaroha} & Documented ascent and descent patterns. & Knowledge\\
+\texttt{get\_chalan} & Retrieve characteristic melodic movement. & Knowledge\\
+\texttt{get\_related\_raags} & Retrieve related or confusable raags. & Knowledge\\
+\bottomrule\end{tabularx}
+\source{Current V4 P0 registry. Availability depends on prepared data, references and reviewed sources.}
+\end{frame}
+
+\begin{frame}{Knowledge tools 3/3}
+\smalltable
+\begin{tabularx}{\textwidth}{@{}P{4.0cm}XP{2.0cm}@{}}
+\toprule Name & Function & Caller\\\midrule
+\texttt{compare\_raag\_rules} & Compare shared and distinguishing rules. & Knowledge\\
+\texttt{find\_raags\_by\_swaras} & Rank compatible note sets conservatively. & Knowledge\\
+\texttt{get\_taal\_rules} & Retrieve cycle and theka descriptions. & Knowledge\\
+\texttt{query\_relationships} & Search source-backed graph edges. & Knowledge\\
+\texttt{knowledge\_coverage} & Report missing and unreviewed knowledge. & Knowledge\\
+\bottomrule\end{tabularx}
+\source{Current V4 P0 registry. Availability depends on prepared data, references and reviewed sources.}
+\end{frame}
+
+\begin{frame}{Geometry tools 1/3}
+\smalltable
+\begin{tabularx}{\textwidth}{@{}P{4.0cm}XP{2.0cm}@{}}
+\toprule Name & Function & Caller\\\midrule
+\texttt{list\_spaces} & List available versioned representations. & Geometry\\
+\texttt{encoder\_info} & Dimension, readiness and classifier compatibility. & Geometry\\
+\texttt{search\_dataset} & Retrieve fitting records by metadata. & Geometry\\
+\texttt{get\_performance} & Retrieve recording metadata and source identity. & Geometry\\
+\texttt{get\_chunks} & Retrieve timestamped chunks. & Geometry\\
+\texttt{get\_embedding} & Retrieve vector metadata and array artifact. & Geometry\\
+\texttt{resolve\_embedding} & Resolve vector to recording and interval. & Geometry\\
+\bottomrule\end{tabularx}
+\source{Current V4 P0 registry. Availability depends on prepared data, references and reviewed sources.}
+\end{frame}
+
+\begin{frame}{Geometry tools 2/3}
+\smalltable
+\begin{tabularx}{\textwidth}{@{}P{4.0cm}XP{2.0cm}@{}}
+\toprule Name & Function & Caller\\\midrule
+\texttt{encode\_passage} & Encode selected interval in compatible space. & Geometry\\
+\texttt{nearest\_chunks} & Retrieve nearest fitting passages. & Geometry\\
+\texttt{nearest\_performances} & Retrieve nearest fitting performances. & Geometry\\
+\texttt{nearest\_melodic\_phrases} & Shortlist and align reference contours. & Geometry\\
+\texttt{compare\_embeddings} & Cosine and Euclidean distances in same space. & Geometry\\
+\texttt{raag\_neighbourhood} & Reference distribution and summary statistics. & Geometry\\
+\texttt{compare\_regions} & Compare support for competing reference regions. & Geometry\\
+\bottomrule\end{tabularx}
+\source{Current V4 P0 registry. Availability depends on prepared data, references and reviewed sources.}
+\end{frame}
+
+\begin{frame}{Geometry tools 3/3}
+\smalltable
+\begin{tabularx}{\textwidth}{@{}P{4.0cm}XP{2.0cm}@{}}
+\toprule Name & Function & Caller\\\midrule
+\texttt{trajectory} & Chronological vectors and reference candidates. & Geometry\\
+\texttt{find\_changes} & Heuristic changes between adjacent vectors. & Geometry\\
+\texttt{project\_pca} & Fit reference PCA and plot query trajectory. & Geometry\\
+\texttt{plot\_dimensions} & Plot valid coordinate pair (zero-based). & Geometry\\
+\texttt{reference\_diversity} & Count distinct parent groups and known artists. & Geometry\\
+\texttt{embedding\_health} & Norms, variance, effective rank, cosine collapse. & Geometry\\
+\texttt{classification\_baseline} & Compatible CNN or historical V2 classifier control. & Geometry\\
+\bottomrule\end{tabularx}
+\source{Current V4 P0 registry. Availability depends on prepared data, references and reviewed sources.}
+\end{frame}
+
+\begin{frame}{Master tools 1/2}
+\smalltable
+\begin{tabularx}{\textwidth}{@{}P{4.0cm}XP{2.0cm}@{}}
+\toprule Name & Function & Caller\\\midrule
+\texttt{dispatch} & Delegate a typed task to one specialist. & Master action\\
+\texttt{get\_capabilities} & Report actual available tools, models, corpus. & Master\\
+\texttt{get\_investigation\_state} & Retrieve current ledger state. & Master\\
+\texttt{add\_hypothesis} & Register candidate explanation. & Master\\
+\texttt{update\_hypothesis} & Revise candidate based on recorded evidence. & Master\\
+\texttt{compare\_hypotheses} & Retrieve supporting and contradictory evidence. & Master\\
+\bottomrule\end{tabularx}
+\source{Current V4 P0 registry. Availability depends on prepared data, references and reviewed sources.}
+\end{frame}
+
+\begin{frame}{Master tools 2/2}
+\smalltable
+\begin{tabularx}{\textwidth}{@{}P{4.0cm}XP{2.0cm}@{}}
+\toprule Name & Function & Caller\\\midrule
+\texttt{get\_evidence} & Retrieve full evidence records. & Master\\
+\texttt{inspect\_artifact} & Load existing plot for VLM. & Master\\
+\texttt{check\_evidence} & Validate source, timestamp and measurement links. & Master\\
+\texttt{request\_user\_input} & Scope clarification in interactive API mode. & Master API only\\
+\texttt{stage\_correction} & Save an unreviewed label without applying learning. & Human UI only\\
+\texttt{finalise} & Submit a typed report with evidence and limitations. & Master action\\
+\bottomrule\end{tabularx}
+\source{Current V4 P0 registry. Availability depends on prepared data, references and reviewed sources.}
+\end{frame}
+

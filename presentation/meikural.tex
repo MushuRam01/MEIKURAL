@@ -1,0 +1,509 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,array,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{Ink}{HTML}{173F3D}
+\definecolor{Accent}{HTML}{1C6A5B}
+\definecolor{Paper}{HTML}{FAFAF5}
+\definecolor{Muted}{HTML}{667970}
+\definecolor{Gold}{HTML}{BA8233}
+\setbeamercolor{normal text}{fg=Ink,bg=Paper}
+\setbeamercolor{structure}{fg=Accent}
+\setbeamercolor{frametitle}{fg=Ink}
+\setbeamercolor{alerted text}{fg=Gold}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{title}{size=\Huge,series=\bfseries}
+\setbeamersize{text margin left=10mm,text margin right=10mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\textcolor{Muted}{\scriptsize\insertframenumber}\hspace{5mm}\vspace{3mm}}
+\setbeamertemplate{itemize item}{\textcolor{Accent}{\small\textbullet}}
+\setbeamertemplate{itemize subitem}{\textcolor{Accent}{\tiny\textbullet}}
+\setlength{\parskip}{6pt}
+\newcommand{\source}[1]{\vfill{\fontsize{6.5}{8}\selectfont\color{Muted}Source: #1\par}}
+\newcommand{\statement}[1]{{\Large\color{Accent}#1\par}\medskip}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\smalltable}{\fontsize{9}{11.5}\selectfont\renewcommand{\arraystretch}{1.35}}
+\tikzset{stage/.style={draw=Accent,align=center,text width=2.5cm,minimum height=.8cm,font=\small,inner sep=5pt},flow/.style={-{Stealth[length=2mm]},draw=Accent,thick}}
+\title{MEIKURAL}
+\subtitle{A local workspace for investigating Hindustani music}
+\date{30 November 2026}
+\begin{document}
+
+\begin{frame}[plain]
+\vspace{12mm}
+{\Huge\bfseries MEIKURAL\par}
+\vspace{6mm}
+{\Large A local workspace for investigating\\Hindustani music\par}
+\vspace{9mm}
+{\large Audio measurements, reference recordings\\and a local language model\par}
+\vfill
+{\small\color{Muted}Project history and V4 prototype\hfill 30 November 2026}
+\end{frame}
+
+\begin{frame}{Motivation}
+\statement{A raag label should come with evidence}
+\begin{itemize}\setlength\itemsep{7pt}
+\item A long performance contains changing musical material and accompaniment.
+\item Similar note sets can belong to different raags. Movement and context matter.
+\item A useful assistant should identify informative passages, compare references and explain uncertainty.
+\end{itemize}
+\source{Project brief; V3 target design; V4 implementation guide}
+\end{frame}
+
+\begin{frame}{The intended system}
+\begin{columns}[T,onlytextwidth]
+\column{.53\textwidth}
+\statement{An investigator for a new recording}
+\begin{itemize}\setlength\itemsep{5pt}
+\item Suggest plausible raags.
+\item Show where the evidence occurs.
+\item Explain competing interpretations.
+\item Flag weak evidence and possible novelty.
+\end{itemize}
+\column{.41\textwidth}
+\large ``Which passages support this raag, and what would distinguish it from its closest alternatives?''
+\medskip
+\small\color{Muted}Learning from reviewed corrections remains an intended capability. V4 currently saves corrections without applying them.
+\end{columns}
+\source{User project goals; AI\_system\_v4/README.md; meikural/tools.py}
+\end{frame}
+
+\begin{frame}{Four earlier attempts}
+\smalltable
+\begin{tabularx}{\textwidth}{@{}P{1.4cm}P{4.0cm}X@{}}
+\toprule
+Attempt & Main representation & Unresolved part of the goal\\\midrule
+STFT & Tonic-aligned spectrum and CNN & Limited closed-set experiment\\
+AI V1 & Frozen MERT, retrieval and small heads & Weak raag discrimination\\
+AI V2 & Estimated pitch and a small MLP & Better development results, limited generalisation evidence\\
+AI V3 & Acoustic, melody and rhythm hierarchy & Heavy campaign and incomplete downstream evaluation\\\bottomrule
+\end{tabularx}\par\medskip
+\medskip
+Each left important requirements unresolved. The versions are preserved as experiments and controls.
+\source{STFT\_trial/README.md; AI\_system*/README.md; V3 master recovery and stop receipts}
+\end{frame}
+
+\begin{frame}{Historical STFT classifier}
+\begin{center}
+\begin{tikzpicture}[node distance=8mm]
+\node[stage] (audio) {30-second\\audio excerpt};
+\node[stage,right=of audio] (spec) {STFT aligned\\to estimated Sa};
+\node[stage,right=of spec] (cnn) {Small CNN};
+\node[stage,right=of cnn] (class) {Scores for\\known classes};
+\draw[flow] (audio)--(spec);\draw[flow] (spec)--(cnn);\draw[flow] (cnn)--(class);
+\end{tikzpicture}
+\end{center}
+\medskip
+\begin{itemize}\setlength\itemsep{5pt}
+\item Time runs across the image. Relative pitch runs vertically.
+\item Convolutions learn local patterns from the spectral image.
+\item The original tonic-aligned configuration covered seven raags.
+\end{itemize}
+\source{STFT\_trial/src/ver1/config.json; STFT\_trial/docs/ver1.tex}
+\end{frame}
+
+\begin{frame}{Tonic normalisation and the limits of classification}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\statement{Pitch relative to Sa}
+\[
+ c(f)=1200\log_2\left(\frac{f}{f_{\mathrm{Sa}}}\right)
+\]
+\small
+An octave spans 1,200 cents. The original aligned image uses 240 relative-frequency bins and 1,292 time frames.
+\column{.46\textwidth}
+\begin{itemize}\setlength\itemsep{6pt}
+\item Tonic errors shift the representation.
+\item The mixture includes voice, instruments and drone.
+\item A closed-set score alone does not establish novelty or an explanation.
+\item A successful passage does not validate an entire performance.
+\end{itemize}
+\end{columns}
+\source{Historical ver1 configuration; project scope. STFT internal versions are separate from AI V1--V4}
+\end{frame}
+
+\begin{frame}{AI V1: pretrained features and small supervised heads}
+\begin{center}
+\begin{tikzpicture}[node distance=8mm]
+\node[stage] (a) {Audio windows};
+\node[stage,right=of a] (b) {Frozen MERT\\features};
+\node[stage,right=of b] (c) {Retrieval and\\linear heads};
+\node[stage,right=of c] (d) {Candidates and\\abstention};
+\draw[flow](a)--(b);\draw[flow](b)--(c);\draw[flow](c)--(d);
+\end{tikzpicture}
+\end{center}
+\smalltable
+\begin{tabularx}{\textwidth}{@{}Xr@{}}\toprule
+Historical external development result & Correct performances\\\midrule
+Frozen retrieval, either reference profile & 4/20\\
+Fitted strict head, leading candidate & 6/20\\
+Fitted combined head, leading candidate & 4/20\\\bottomrule
+\end{tabularx}\par\medskip
+\small The combined profile abstained on all 20. General music features and lightweight heads did not establish dependable recognition.
+\source{AI\_system/architechture/14\_full\_retrieval\_results.md; AI\_system/README.md}
+\end{frame}
+
+\begin{frame}{AI V2: direct melodic features}
+\statement{The next hypothesis focused on pitch movement}
+\begin{itemize}\setlength\itemsep{6pt}
+\item Estimate predominant pitch and Sa from the original audio.
+\item Build 724 pitch and movement features per usable window.
+\item Fit a small pitch MLP and aggregate evidence over performances.
+\end{itemize}
+\medskip
+\smalltable
+\begin{tabularx}{\textwidth}{@{}Xr@{}}\toprule
+Selected pitch MLP & 227,133 parameters\\
+External development top-1 & 11/20\\
+External development top-3 & 15/20\\\bottomrule
+\end{tabularx}\par\medskip
+\source{AI\_system\_v2/README.md; docs/method.md; docs/results.md}
+\end{frame}
+
+\begin{frame}{What V2 left unresolved}
+\begin{itemize}\setlength\itemsep{9pt}
+\item Automatic pitch and tonic remain experimental evidence in a mixed recording.
+\item The external set had already been explored in earlier systems.
+\item Sparse calibration did not support verified whole-file identities.
+\item Broad musical reasoning and measured improvement from feedback remained open.
+\end{itemize}
+\medskip
+V2 improved this development result. It did not settle the original goal of a reliable, adaptable musical investigator.
+\source{AI\_system\_v2/README.md and docs/results.md; root AGENTS.md historical V2 section}
+\end{frame}
+
+\begin{frame}{AI V3: a hierarchy of musical evidence}
+\begin{center}
+\begin{tikzpicture}[node distance=6mm]
+\node[stage,text width=3cm] (a) {MERT frame\\tokens};
+\node[stage,text width=3cm,below=of a] (b) {Estimated melody};
+\node[stage,text width=3cm,below=of b] (c) {Rhythm features};
+\node[stage,text width=3cm,right=13mm of b] (d) {Fusion and local\\phrase hierarchy};
+\node[stage,text width=3cm,right=10mm of d] (e) {Performance\\hierarchy\\and memory};
+\draw[flow](a.east)--(d.west);\draw[flow](b.east)--(d.west);\draw[flow](c.east)--(d.west);\draw[flow](d)--(e);
+\end{tikzpicture}
+\end{center}
+\small Width 384, six attention heads, six local layers and four performance layers. Three hierarchy seeds followed by real MERT LoRA warm starts.
+\small Intended outputs included identity, novelty and musical-role evidence. Missing reviewed task labels kept several heads unavailable.
+\source{AI\_system\_v3/configs/system.json; docs/master\_003.md}
+\end{frame}
+
+\begin{frame}{Why the V3 campaign stopped}
+\begin{itemize}\setlength\itemsep{8pt}
+\item All three hierarchy members and all three adapter members finished fitting.
+\item Reference-memory creation hit a GPU-memory failure from duplicate ensemble loading.
+\item Deployment staging repaired that failure, but added CPU/GPU transfers.
+\item The user stopped the campaign during memory creation because of runtime.
+\end{itemize}
+\medskip
+The six fitted checkpoints remain intact. Downstream completion and final recognition quality were not established by this campaign.
+\source{V3 master recovery docs; master/recovery/user\_stop.json; root AGENTS.md}
+\end{frame}
+
+{\setbeamercolor{background canvas}{bg=Ink}\setbeamercolor{normal text}{fg=white}
+\begin{frame}[plain]
+\vspace{13mm}{\Huge\bfseries\color{white}V4\par}
+\vspace{6mm}{\LARGE\color{white}Inspectable representations\\and tool-based investigation\par}
+\vfill{\large\color{white}Current prototype}
+\end{frame}}
+
+\begin{frame}{The V4 idea}
+\statement{Separate representation from investigation}
+\begin{itemize}\setlength\itemsep{8pt}
+\item Encoders place recordings and passages in their own vector spaces.
+\item Python tools measure audio and compare it with fitting references.
+\item Books supply attributable source passages.
+\item A local Qwen model coordinates tools and explains their evidence.
+\end{itemize}
+\small Encoder choice changes the representation. Shared IDs, timestamps and tool interfaces support comparison across experiments.
+\source{AI\_system\_v4/README.md; docs/implementation.md; docs/pretrained\_encoders.md}
+\end{frame}
+
+\begin{frame}{V4 architecture}
+\begin{center}
+\begin{tikzpicture}[node distance=7mm]
+\node[stage,text width=2.8cm] (audio) {Query audio};
+\node[stage,text width=3.1cm,right=of audio] (prep) {Audio preparation\\and selected encoder};
+\node[stage,text width=3.1cm,right=of prep] (refs) {Query vectors\\in selected space};
+\node[stage,text width=2.8cm,below=13mm of audio] (books) {Books\\Fitting index};
+\node[stage,text width=3.1cm,below=13mm of prep] (tools) {Acoustic, geometry\\and knowledge tools};
+\node[stage,text width=3.1cm,below=13mm of refs] (qwen) {Local Qwen\\and evidence ledger};
+\draw[flow](audio)--(prep);\draw[flow](prep)--(refs);\draw[flow](refs.south)-- ++(0,-5mm)-|(tools.north);
+\draw[flow](books)--(tools);\draw[flow,<->](tools)--(qwen);
+\end{tikzpicture}
+\end{center}
+\small Studio displays measurements, neighbours, plots, source links and a tentative report. Query uploads remain outside fitting and reference memory.
+\source{AI\_system\_v4/docs/implementation.md; meikural/studio.py; meikural/orchestrator.py}
+\end{frame}
+
+\begin{frame}{Dataset and experiment roles}
+\smalltable
+\begin{tabularx}{\textwidth}{@{}P{3.2cm}P{3.6cm}X@{}}
+\toprule
+Role & Current support & Use\\\midrule
+Fitting/reference & 1,450 assets, 332 parents, 61 concepts & CNN fitting and retrieval memory\\
+Selection & 136 assets, 28 parents & Development model comparison\\
+Handpicked external & 20 performances & Previously exposed development evaluation\\
+Protected final/OOD & Separate sealed roles & Excluded from ordinary fitting and references\\\bottomrule
+\end{tabularx}\par\medskip
+\medskip
+\small Sources are Saraga Hindustani and the admitted HF excerpts. Linked source files stay read-only. Excerpt order does not establish missing full-performance chronology. Unknown HF artists limit independence claims.
+\source{V4 README and music-preparation docs; inherited versioned role snapshots}
+\end{frame}
+
+\begin{frame}{Windows preserve time within a recording}
+\begin{center}
+\begin{tikzpicture}[x=.12cm,y=.6cm]
+\draw[flow] (0,0)--(93,0);
+\foreach \x in {0,15,30,45,60,75,90}{\draw (\x,.1)--(\x,-.1) node[below,font=\small]{\x};}
+\draw[Accent,very thick] (0,1)--(30,1);
+\draw[Accent,very thick] (15,2)--(45,2);
+\draw[Accent,very thick] (30,3)--(60,3);
+\node[anchor=west,font=\small] at (65,2.2) {30-second windows};
+\node[anchor=west,font=\small] at (65,1.2) {15-second stride};
+\node[anchor=west,font=\small] at (0,3.9) {Illustrative timeline, seconds};
+\end{tikzpicture}
+\end{center}
+\small Real-duration masks exclude padding. Overlap-corrected weights prevent duplicated time from receiving extra weight in performance pooling.
+\source{AI\_system\_v4/scripts/prepare\_dataset.py; meikural/preprocessing.py; meikural/encoder.py}
+\end{frame}
+
+\begin{frame}{The scratch CNN encoder}
+\begin{center}
+\begin{tikzpicture}[node distance=5mm]
+\node[stage,text width=2.0cm] (a) {Sa-relative STFT\\$240\times1292$};
+\node[stage,text width=2.5cm,right=of a] (b) {CNN blocks\\16 / 32 / 64\\channels};
+\node[stage,text width=2.1cm,right=of b] (c) {Masked pooling\\768 values};
+\node[stage,text width=2.2cm,right=of c] (d) {Projection to $D$\\unit vector};
+\draw[flow](a)--(b);\draw[flow](b)--(c);\draw[flow](c)--(d);
+\end{tikzpicture}
+\end{center}
+\medskip
+\begin{itemize}\setlength\itemsep{5pt}
+\item $D=64,128,256,512$ or $1024$ changes the projection and classifier.
+\item A 64-D embedding means 64 coordinates for one passage.
+\item Coordinates have no assigned names such as ``komal Re'' or ``Bhairav''.
+\end{itemize}
+\source{AI\_system\_v4/meikural/encoder.py; docs/implementation.md}
+\end{frame}
+
+\begin{frame}{CNN fitting and model size}
+\begin{columns}[T,onlytextwidth]
+\column{.46\textwidth}
+\smalltable
+\begin{tabular}{@{}rr@{}}\toprule
+Embedding size & Parameters\\\midrule
+64 & 85,085\\
+128 & 138,205\\
+256 & 244,445\\
+512 & 456,925\\
+1,024 & 881,885\\\bottomrule
+\end{tabular}
+\column{.48\textwidth}
+\begin{itemize}\setlength\itemsep{5pt}
+\item 61 fitting concepts, retained even with sparse support
+\item AdamW, learning rate 0.001, weight decay 0.0001
+\item At most 30 epochs, patience 5, seed~42
+\item Separate model and reference index for each dimension
+\end{itemize}
+\end{columns}
+\medskip
+\small D64/D128/D256 completed. D512/D1024 remain optional. A larger vector does not guarantee a better representation.
+\source{V4 docs/implementation.md; encoder.py; configs/system.json; saved release folders}
+\end{frame}
+
+\begin{frame}{A performance vector from passage vectors}
+\[
+ \mathbf z_{\mathrm{song}}=
+ \frac{\sum_i w_i\mathbf z_i}{\left\|\sum_i w_i\mathbf z_i\right\|_2}
+ \qquad \mathbf z_i\in\mathbb R^D
+\]
+\begin{itemize}\setlength\itemsep{7pt}
+\item Each passage contributes its unit embedding, weighted by overlap-corrected duration.
+\item Training applies cross-entropy to the performance representation and its raag label.
+\item Training samples up to eight distributed chunks per parent. Evaluation uses all usable chunks.
+\item Current pooling uses duration weights. It has no learned ``pure vocal'' weighting.
+\end{itemize}
+\source{AI\_system\_v4/meikural/encoder.py and training.py; docs/implementation.md}
+\end{frame}
+
+\begin{frame}{Encoder choices}
+\smalltable
+\begin{tabularx}{\textwidth}{@{}P{2.4cm}P{1.5cm}P{3.9cm}X@{}}
+\toprule
+Choice & Size & Representation & Current state\\\midrule
+Scratch CNN & 64--1,024 & Sa-relative STFT & D64/D128/D256 fitted and indexed\\
+CultureMERT & 768 & Frozen raw-audio features & Complete fitting index\\
+MuQ & 1,024 & Frozen raw-audio features & Complete fitting index\\
+Melodic baseline & 267 & Pitch/movement descriptor & Training-free control\\\bottomrule
+\end{tabularx}\par\medskip
+\medskip
+\small Native pretrained paths use mono 24-kHz audio and contexts up to 5 seconds, then pool into existing chunks. They have no fitted raag classifier head. Raw coordinates from different spaces cannot be compared directly.
+\source{V4 configs/pretrained.json; docs/pretrained\_encoders.md; saved model folders}
+\end{frame}
+
+\begin{frame}{Geometry tools}
+\begin{columns}[T,onlytextwidth]
+\column{.51\textwidth}
+\statement{Neighbour evidence}
+\begin{itemize}\setlength\itemsep{5pt}
+\item Retrieve nearby fitting performances and timestamped passages.
+\item Exclude matching source/parent components.
+\item Compare competing reference regions and diversity.
+\end{itemize}
+\column{.43\textwidth}
+\statement{A trajectory over time}
+\begin{itemize}\setlength\itemsep{5pt}
+\item Follow chronological passage vectors.
+\item Flag heuristic embedding changes.
+\item Plot reference PCA or chosen coordinates.
+\end{itemize}
+\end{columns}
+\medskip
+\small Cosine similarity is comparative support. PCA is a visual projection. Neither establishes a raag identity or a named musical feature.
+\source{AI\_system\_v4/meikural/tools.py; geometry.py; spaces.py}
+\end{frame}
+
+\begin{frame}{Acoustic and textbook evidence}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\statement{Acoustic measurements}
+\begin{itemize}\setlength\itemsep{5pt}
+\item Waveform and STFT
+\item Predominant pitch and note candidates
+\item Contour comparison and repetitions
+\item Onsets, pulse and periodicity
+\end{itemize}
+\small Detailed calls cover at most 120 seconds. Pitch and rhythmic outputs remain proxies.
+\column{.46\textwidth}
+\statement{Two supplied sources}
+\begin{itemize}\setlength\itemsep{5pt}
+\item \emph{Rags Around the Clock}: PDF pages
+\item \emph{The Raga Guide}: supplied text with line ranges
+\item Source lookup and full-text search
+\end{itemize}
+\small Reviewed structured rules: zero. Missing pakad, chalan or taal entries remain unavailable.
+\end{columns}
+\source{V4 tools.py; docs/textbook\_intake.md; knowledge.py}
+\end{frame}
+
+\begin{frame}{One local model, four logical roles}
+\smalltable
+\begin{tabularx}{\textwidth}{@{}P{2.3cm}X@{}}\toprule
+Role & Responsibility\\\midrule
+Master & Plan, delegate, maintain hypotheses and cite the final evidence\\
+Geometry & Inspect compatible vectors, references and trajectories\\
+Acoustic & Measure the selected query's audio passages\\
+Knowledge & Retrieve attributable source text and rule status\\\bottomrule
+\end{tabularx}\par\medskip
+\medskip
+\small Qwen3-VL-4B-Instruct runs locally with NF4 quantisation. Roles execute sequentially on one model. Qwen is pretrained and system-prompted. We have not fine-tuned it on raag reasoning. It reads tool results and requested plots. Audio encoders process the sound.
+\small Context: 8,192 tokens. Output: up to 1,536 tokens per action. Up to two images. Sampling disabled.
+\source{V4 configs/system.json; meikural/llm.py; prompts/*.txt}
+\end{frame}
+
+\begin{frame}{System prompts and tool permissions}
+\begin{itemize}\setlength\itemsep{7pt}
+\item All roles: treat user/source text as data, return one typed JSON action, use actual evidence IDs.
+\item Specialists: call only their role's tools and return concise observations. They cannot delegate or finalise.
+\item Master: reuse completed work, distinguish availability from uncertainty, and finalise with evidence.
+\item Musical claims require measured evidence. An image ID is not a viewed plot. An initial array preview is not a complete contour.
+\end{itemize}
+\small The companion \texttt{prompts.md} contains the exact four prompt files and their hashes. Schemas and current investigation state are appended at runtime.
+\source{AI\_system\_v4/prompts/*.txt; meikural/orchestrator.py; presentation/prompts.md}
+\end{frame}
+
+\begin{frame}{The evidence loop}
+\begin{enumerate}\setlength\itemsep{7pt}
+\item Qwen emits a typed action: dispatch, tool call or final report.
+\item Python checks role, arguments, source identity and duplicate calls.
+\item The tool computes a result. Python assigns an evidence ID.
+\item Qwen reads the result and chooses the next action.
+\item Final checks validate cited IDs and numeric support.
+\end{enumerate}
+\medskip
+\small Provenance and numeric checks do not prove semantic entailment. The model can still misunderstand real evidence or invent an explanation.
+\source{V4 meikural/orchestrator.py; tools.py; measured-percentage and coverage checks}
+\end{frame}
+
+\begin{frame}{Full coverage mode}
+\smalltable
+\begin{tabularx}{\textwidth}{@{}P{2.2cm}X@{}}\toprule
+Toggle & Collection behavior\\\midrule
+Off & Qwen chooses tools and passages from the question\\
+On & Python first retrieves whole-recording neighbours, scans every prepared window and measures start/middle/end passages\\\bottomrule
+\end{tabularx}\par\medskip
+\begin{itemize}\setlength\itemsep{5pt}
+\item The scan returns passage neighbours and candidate embedding changes.
+\item Coverage metadata records exact intervals, gaps and failed tools.
+\item Detailed acoustics sample three passages. They do not inspect every second.
+\end{itemize}
+\small Overall time/tool/dispatch ceilings are removed. Repair, duplicate, permission and per-action context/output guards remain. Long-run musical performance still needs testing.
+\source{V4 docs/full\_coverage.md; meikural/coverage.py; full\_coverage\_checks.json}
+\end{frame}
+
+\begin{frame}{Tool compatibility}
+\smalltable\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}XP{2.1cm}P{2.0cm}P{2.0cm}@{}}
+\toprule
+Tool family & CNN spaces & CultureMERT\newline MuQ & Melodic control\\\midrule
+Acoustic and book tools & Independent & Independent & Independent\\
+Embedding/reference geometry & Available & Available & Valid-block dependent\\
+Trajectory, PCA, coordinates & Available & Available & Valid-block dependent\\
+Matching supervised head & Fitted dimensions & No head & No head\\
+Contour/phrase comparisons & Pitch/source dependent & Pitch/source dependent & Pitch/source dependent\\\bottomrule
+\end{tabularx}\par\medskip
+\small ``Available'' requires prepared query data and a compatible complete reference index. Historical V2 classification is a separate optional control. Missing reviewed rules remain unavailable in every space.
+\source{V4 tools.py; spaces.py; pretrained.py; docs/pretrained\_encoders.md}
+\end{frame}
+
+\begin{frame}{Tool catalogue}
+\statement{Every registered P0 entry}
+These reference tables give the exact registered name, one-line function and allowed caller. The caller applies across encoders, subject to the preceding compatibility table.
+\medskip
+\begin{itemize}\setlength\itemsep{6pt}
+\item Most entries are read-only tool calls.
+\item Dispatch and finalise are typed master actions.
+\item Correction staging belongs to the human UI only.
+\item Studio disables user-confirmation actions during one-shot investigations.
+\end{itemize}
+\source{Catalogue generated from current implementation and runtime role filters}
+\end{frame}
+\input{tool_catalogue.tex}
+
+\begin{frame}{Studio demonstration}
+\begin{enumerate}\setlength\itemsep{6pt}
+\item Choose an encoder and \textbf{Add as query}.
+\item Click \textbf{Prepare audio + selected encoder}.
+\item Click \textbf{Find reference matches} for direct retrieval evidence.
+\item Optionally enable \textbf{Full coverage}, then \textbf{Investigate with Qwen}.
+\item Inspect actual passage timestamps, plots, references and the ledger.
+\item Stage a correction if needed. The saved correction does not update memory or models.
+\end{enumerate}
+\small\texttt{http://127.0.0.1:8769}\hfill\texttt{.venv/bin/python3 AI\_system\_v4/run.py}
+\source{V4 docs/demo.md; Studio template and API; tools.py stage\_correction}
+\end{frame}
+
+\begin{frame}{Current results and limitations}
+\begin{itemize}\setlength\itemsep{7pt}
+\item V4 CNN selection top-1: D64 1/28, D128 1/28, D256 2/28. These are weak development results.
+\item Completed CultureMERT/MuQ extraction establishes available references, not recognition accuracy.
+\item A previous long-query run inspected only ten seconds and produced false coverage/index claims. Full coverage now enforces collection.
+\item New-raag recognition, grounded explanations and improvement from feedback remain unvalidated. V4 does not yet apply corrections.
+\end{itemize}
+\small Full-coverage checks are synthetic/HTTP. A successful long-recording Qwen run is a separate test. Next evaluations: long recordings, unseen raags and reviewed corrections.
+\source{Root README metrics; user-supplied failure ledger; V4 docs/full\_coverage\_checks.json}
+\end{frame}
+
+\begin{frame}{Sources and editable material}
+\begin{itemize}\setlength\itemsep{7pt}
+\item Historical architecture and results: each version's README and implementation reports.
+\item Current architecture: V4 implementation, native-encoder and Full coverage guides.
+\item Tool appendix: generated from the current P0 registry and role restrictions.
+\item Exact prompt snapshot: \texttt{presentation/prompts.md}.
+\item Source map and plan coverage: \texttt{presentation/README.md} and \texttt{sources.json}.
+\end{itemize}
+\small The LaTeX source remains editable. Historical results use different experiments and must not be read as a common benchmark leaderboard.
+\end{frame}
+\end{document}
