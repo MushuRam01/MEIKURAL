@@ -1,0 +1,18 @@
+\contentsline {section}{\numberline {1}Purpose and current capabilities}{2}{section.1}%
+\contentsline {section}{\numberline {2}Data and provenance}{2}{section.2}%
+\contentsline {section}{\numberline {3}Audio preparation and time}{2}{section.3}%
+\contentsline {section}{\numberline {4}Tonic, spectrum and melody}{2}{section.4}%
+\contentsline {section}{\numberline {5}Scratch CNN and supervised representation}{3}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Performance pooling and training}{3}{subsection.5.1}%
+\contentsline {section}{\numberline {6}Frozen pretrained alternatives}{4}{section.6}%
+\contentsline {section}{\numberline {7}Geometry and reference evidence}{4}{section.7}%
+\contentsline {section}{\numberline {8}Acoustic tools and musical proxies}{5}{section.8}%
+\contentsline {section}{\numberline {9}Textual knowledge and citations}{5}{section.9}%
+\contentsline {section}{\numberline {10}Qwen and the evidence protocol}{5}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Current budgets and failures}{6}{subsection.10.1}%
+\contentsline {section}{\numberline {11}Full coverage and Studio workflow}{6}{section.11}%
+\contentsline {section}{\numberline {12}Corrections and learning}{6}{section.12}%
+\contentsline {section}{\numberline {13}Tool compatibility and complete permissions}{7}{section.13}%
+\contentsline {section}{\numberline {14}End-to-end architecture}{8}{section.14}%
+\contentsline {section}{\numberline {15}Implementation map and practical limits}{9}{section.15}%
+\contentsline {section}{\numberline {16}Sources for this guide}{9}{section.16}%
