@@ -39,7 +39,7 @@
     "max_dispatches": 12,
     "max_tool_calls": 60,
     "calls_per_task": 8,
-    "json_retries": 2,
+    "json_retries": 4,
     "wall_seconds": 900
   },
   "uploads": {

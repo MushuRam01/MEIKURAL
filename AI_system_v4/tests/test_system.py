@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 import torch
 from meikural import acoustics
+from meikural.common import config
 from meikural.encoder import Encoder, pool
 from meikural.orchestrator import Final, parse_action, verify_final
 from meikural.training import groups, metrics, selected_chunks
@@ -384,7 +385,7 @@ def test_knowledge_cannot_cite_only_acoustic_evidence(tools):
                 ],
             }
         ]
-        * 3
+        * (config()["investigation"]["json_retries"] + 1)
     )
     result = Orchestrator(tools, model).run(
         "hf-2c27fa7321d20f2802883193", "Cross-role citation refusal fixture"

@@ -1,6 +1,7 @@
 """Bounded sequential specialist state machine with immutable tool evidence."""
 
 import json
+import math
 import re
 import time
 import uuid
@@ -72,9 +73,49 @@ def verify_final(action, evidence):
     if action.status == "tentative" and not action.evidence_ids:
         raise ValueError("Tentative conclusion needs evidence")
     cited = json.dumps([evidence[e] for e in action.evidence_ids], ensure_ascii=False)
-    if "%" in action.conclusion:
-        raise ValueError("Do not invent percentage confidence")
-    numbers = [float(x) for x in re.findall(r"[-+]?\d+(?:\.\d+)?", action.conclusion)]
+    fractions = []
+    for eid in action.evidence_ids:
+        entry = evidence[eid]
+        result = entry.get("result", {})
+        value = result.get("measurements", {}).get("voiced_proxy_fraction")
+        if (
+            entry.get("tool") == "pitch_contour"
+            and result.get("status") == "ok"
+            and type(value) in (int, float)
+            and math.isfinite(value)
+            and 0 <= value <= 1
+        ):
+            fractions.append(value)
+    percentage_count = 0
+
+    def measured_percentage(match):
+        nonlocal percentage_count
+        text, unit = match.group(1), match.group(2)
+        if not unit:
+            raise ValueError(
+                "Uncalibrated confidence percentages are forbidden. Only cited 'X% voiced proxy coverage' measurements are supported; otherwise use the raw measured fraction without %."
+            )
+        decimals = len(text.split(".")[1]) if "." in text else 0
+        tolerance = 0.5 * 10**-decimals + 1e-9
+        if not any(abs(float(text) - 100 * value) <= tolerance for value in fractions):
+            raise ValueError(
+                "Unsupported voiced-proxy percentage; copy or correctly round the cited pitch_contour.voiced_proxy_fraction measurement"
+            )
+        percentage_count += 1
+        # Already checked with its actual unit/precision; the stored report is unchanged.
+        return ""
+
+    checked_text = re.sub(
+        r"([-+]?\d+(?:\.\d+)?)\s*%(\s+voiced\s+proxy\s+(?:coverage|fraction)\b)?",
+        measured_percentage,
+        action.conclusion,
+        flags=re.IGNORECASE,
+    )
+    if "%" in checked_text:
+        raise ValueError("Unsupported percentage format; use raw measured fractions")
+    # A timestamp interval such as 120-240s contains two positive endpoints.
+    checked_text = re.sub(r"(?<=\d)[-–—](?=\d)", " ", checked_text)
+    numbers = [float(x) for x in re.findall(r"[-+]?\d+(?:\.\d+)?", checked_text)]
     allowed = [float(x) for x in re.findall(r"[-+]?\d+(?:\.\d+)?", cited)]
     for number in numbers:
         if not any(abs(number - v) <= max(0.01, abs(v) * 0.001) for v in allowed):
@@ -82,6 +123,7 @@ def verify_final(action, evidence):
     return {
         "evidence_ids_valid": True,
         "numeric_claims_checked": True,
+        "measurement_percentages_checked": percentage_count,
         "musical_truth_verified": False,
     }
 

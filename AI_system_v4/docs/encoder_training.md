@@ -32,12 +32,14 @@ Failed commands return a nonzero shell exit status even with log capture. Fix th
 | Maximum specialist dispatches | 12 |
 | Maximum total tool calls | 60 |
 | Calls per specialist task | 8 |
-| JSON/schema repair attempts | 2, unchanged |
+| JSON/schema repair attempts | 4 (five attempts including the original action) |
 | Maximum generated tokens per JSON action | 1,536 |
 | Context window | 8,192 tokens, unchanged |
 | Maximum trajectory chunks sampled | 200 |
 
 Budget settings are read from disk for a new investigation; a running investigation keeps the limit snapshot with which it started. Start a **new investigation** to use the new time/tool limits. Restarting Studio is also fine after current work finishes. No CNN retraining or checkpoint migration is needed: encoder settings, numerical source files, version and feature protocol are unchanged. More output tokens permit longer individual JSON actions; time/tool limits control the number of investigation steps. Limits are ceilings, not a guarantee that the model uses the whole budget or reaches a conclusion. A single numerical/tool operation may run beyond the nominal wall deadline.
+
+The latest pasted run stopped after50.40 seconds/four tool calls because its final answer exhausted the two-repair allowance, not the900-second investigation limit. The validator incorrectly treated measured `80% voiced proxy coverage` as invented identity confidence. It now accepts this explicitly named measurement only when correctly rounded from a cited successful `pitch_contour.voiced_proxy_fraction`; invented confidence percentages remain forbidden. Repair allowance is now four, with time/tool/context/output limits unchanged. **Restart Studio to load this Python fix**, then start a new investigation. All three saved rejected final answers passed offline replay; no fresh audio or model generation was needed. See [the exact check receipt](measurement_budget_fix_002.json).
 
 A 50-minute performance has about 200 overlapping 30-second windows at 15-second stride. Trajectory tools can now sample up to 200 chunks, but LLM context still receives bounded summaries rather than every result verbatim. More coverage costs time; a larger budget does not fix weak embeddings or an unhelpful model action.
 

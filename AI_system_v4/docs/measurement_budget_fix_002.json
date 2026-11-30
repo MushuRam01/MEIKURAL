@@ -1,0 +1,89 @@
+{
+  "scope": "Offline replay of user-supplied tool evidence and original final JSON; no new audio inference, model generation, training or extraction",
+  "attachment_sha256": "6390ae6fb0f8886db6612ba1c7b2f61981288c7c718be31357c36d3718137997",
+  "original": {
+    "state": "unavailable_or_budget_exhausted",
+    "elapsed_seconds": 50.40091341198422,
+    "tool_calls": 4,
+    "dispatch_count": 2,
+    "limits": {
+      "calls_per_task": 8,
+      "json_retries": 2,
+      "max_dispatches": 12,
+      "max_tool_calls": 60,
+      "wall_seconds": 900
+    },
+    "final_rejections": [
+      "Do not invent percentage confidence",
+      "Do not invent percentage confidence",
+      "Do not invent percentage confidence"
+    ],
+    "cited_voiced_proxy_fraction": 0.8047978332366028
+  },
+  "current_limits": {
+    "max_dispatches": 12,
+    "max_tool_calls": 60,
+    "calls_per_task": 8,
+    "json_retries": 4,
+    "wall_seconds": 900
+  },
+  "current_generation_limits": {
+    "context_tokens": 8192,
+    "max_new_tokens": 1536
+  },
+  "saved_final_replays": [
+    {
+      "saved_elapsed_seconds": 39.758021918998566,
+      "validation": {
+        "evidence_ids_valid": true,
+        "numeric_claims_checked": true,
+        "measurement_percentages_checked": 1,
+        "musical_truth_verified": false
+      }
+    },
+    {
+      "saved_elapsed_seconds": 44.96453264000593,
+      "validation": {
+        "evidence_ids_valid": true,
+        "numeric_claims_checked": true,
+        "measurement_percentages_checked": 1,
+        "musical_truth_verified": false
+      }
+    },
+    {
+      "saved_elapsed_seconds": 50.397878213989316,
+      "validation": {
+        "evidence_ids_valid": true,
+        "numeric_claims_checked": true,
+        "measurement_percentages_checked": 1,
+        "musical_truth_verified": false
+      }
+    }
+  ],
+  "tests": {
+    "command": ".venv/bin/python3 -m pytest AI_system_v4/tests/test_measured_percentages.py AI_system_v4/tests/test_evaluation_recovery.py AI_system_v4/tests/test_system.py::test_action_parser_and_numeric_citation_gate AI_system_v4/tests/test_system.py::test_knowledge_cannot_cite_only_acoustic_evidence -q",
+    "passed": 20,
+    "seconds": 6.41
+  },
+  "limitations": [
+    "Replaying saved JSON verifies validator recovery, not a fresh local-model run.",
+    "Voicing is an automatic proxy, not verified vocal purity or confidence in a raag.",
+    "Citation/numeric checks do not prove free-text semantic entailment or musical accuracy. The original final prose wrongly described a reference index as absent after successful retrieval; prompt guidance was strengthened, not semantically certified.",
+    "No running Studio process was restarted or stopped. Restart Studio to load the changed Python validator."
+  ],
+  "unchanged_numerical_source_sha256": {
+    "AI_system_v4/meikural/encoder.py": "e0f5003036ee38c47e87dd0af2645835467cebcd5d5b7ac661fbb91f87748e6b",
+    "AI_system_v4/meikural/training.py": "687aeb17e0cb04e16c5e8610bbca22f740f3ec86829d3549a3ce0b2031ba5fa8",
+    "AI_system_v4/meikural/geometry.py": "347a88fa78eca876825a50c8e49ee8002fa950a48f58f565092b9e05e86b2b5d",
+    "AI_system_v4/meikural/preprocessing.py": "dae465c448b8ae67e9a67b0c4bb1d002291a41fb0a015c8993809074ee449876",
+    "AI_system_v4/meikural/pretrained.py": "84d398ba6b3c9b120536bd88791ce1a9290c184b0e7032c27fab3d8616e2794c",
+    "AI_system_v4/meikural/spaces.py": "a5d7bc1c635face62b31a21f11c0c6ffd6c4ec64a148981663279cd4b21e3964"
+  },
+  "checks": {
+    "ruff_check": "passed",
+    "ruff_format_check": "4 files already formatted",
+    "git_diff_check": "passed",
+    "local_doc_links": "passed",
+    "config_change_only_json_retries_2_to_4": true
+  }
+}

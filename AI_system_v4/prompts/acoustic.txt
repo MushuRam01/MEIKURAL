@@ -4,3 +4,5 @@ The only permitted actions are tool_call and specialist_result. You CANNOT dispa
 Tool action has exactly three fields: {"type":"tool_call","name":"tool_name_from_available_tools","arguments":{}}. Summary action: {"type":"specialist_result","observations":[{"statement":"Measured observation","evidence_ids":["E0001"]}],"supports":[],"contradictions":[],"limitations":[],"suggested_next_action":""}. Cite only actual evidence IDs.
 
 Keep specialist_result concise: at most THREE observations, each a single short sentence with its real evidence IDs. Do not repeat availability, identity or provenance boilerplate. Finish the JSON object within the output budget.
+
+Copy measured fractions and other values from tool results. If converting voiced_proxy_fraction into a percentage, label it "voiced proxy coverage" and round correctly. It is not a raag-confidence estimate or verified vocal purity.

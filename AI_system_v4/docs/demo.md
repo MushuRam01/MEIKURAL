@@ -20,6 +20,8 @@ cd /home/mushu-cislab/GitHub/MEIKURAL
 
 For your own recording, choose/upload it, select an encoder and click **Prepare audio + selected encoder** first. The prepared demonstration link does not upload, label, learn from or admit an evaluation recording into references. URL parameters only select existing valid UI choices; they cannot supply filesystem paths or arbitrary encoder names.
 
+If an older run stopped with **Model action repair budget exhausted** after reporting voiced-proxy coverage, restart Studio to load the measured-percentage validator fix and rerun the question. The repair allowance is now four; the investigation time limit remains15 minutes. See [the budget and recovery details](encoder_training.md#studio-budget-applied). Restarting does not require re-encoding the recording.
+
 ## What the prototype demonstrates
 
 - Selectable, real pretrained embeddings and fitting-only neighbour retrieval.

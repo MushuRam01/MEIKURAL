@@ -3,7 +3,7 @@
 import json
 
 from meikural import evaluation
-from meikural.common import digest
+from meikural.common import config, digest
 from meikural.orchestrator import Orchestrator
 from meikural.registry import Registry
 from meikural.tools import Tools
@@ -47,9 +47,10 @@ def test_single_does_not_accept_unsupported_numbers_or_citations():
         conclusion="Tonic is 999 Hz.",
         evidence_ids=["E0001"],
     )
-    model = Replies(bad, bad, bad)
+    allowed = config()["investigation"]["json_retries"] + 1
+    model = Replies(*[bad] * allowed)
     result = evaluation.single_vlm(model, {"E0001": {"result": {"hz": 110}}})
-    assert result["status"] == "error" and len(result["attempts"]) == 3
+    assert result["status"] == "error" and len(result["attempts"]) == allowed
     assert all(
         "Unsupported numeric" in a["validation_error"] for a in result["attempts"]
     )
